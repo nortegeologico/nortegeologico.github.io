@@ -32,6 +32,10 @@
   "punto5": "Pozos con *bombeo mecánico*",
   "punto6": "Diseño de *sarta de varillas* y guías",
   "punto7": "Pozos con *historial de fallas* por desgaste",
+  "k_sim": "Simulador · Campos maduros",
+  "h_sim": "Simulá la intervención en tu campo maduro",
+  "t_sim": "Mirá cómo sería la intervención y el uso del gyro en tus pozos con bombeo mecánico, antes de planificar el trabajo.",
+  "b_sim": "Abrir simulador",
   "subtitulo4": "¿Necesitás un survey?",
   "texto6": "Elegí el servicio y la modalidad, y te cotizamos.",
   "fotos": []

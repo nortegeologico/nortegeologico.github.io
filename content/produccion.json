@@ -14,7 +14,6 @@
   "h_ej": "Cuánto recibe cada capa",
   "t_ej": "Ejemplo de un ILT que corrimos en un pozo inyector de salmuera, registrado a cinco caudales. Elegí el caudal y mirá cómo se reparte la inyección entre las 13 capas filtrantes.",
   "n_ej": "Datos reales, presentados sin identificación del pozo ni profundidades.",
-  "l_ej": "Registramos el pozo a varios caudales de inyección y entregamos la participación de cada zona. Elegí un caudal y mirá cómo cambia la distribución.",
   "subtitulo3": "¿Planificás una campaña de PLT o ILT?",
   "texto4": "Contanos cuántos pozos y el tipo de terminación.",
   "fotos": []

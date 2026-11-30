@@ -18,6 +18,9 @@ content:
       - name: "texto1"
         label: "«Medición en pozo que se adapta a tu operaci…»"
         type: text
+      - name: "micro"
+        label: "«Tiempo de respuesta en Neuquén: menos de 4 …»"
+        type: text
       - name: "chip1"
         label: "«Gyro North Seeking»"
         type: string
@@ -183,12 +186,63 @@ content:
       - name: "por4d"
         label: "«Altos Technologies fabrica las herramientas…»"
         type: text
+      - name: "faq_k"
+        label: "«Preguntas frecuentes»"
+        type: string
+      - name: "faq_h"
+        label: "«Lo que nos suelen preguntar»"
+        type: string
+      - name: "faq1q"
+        label: "«¿En qué zonas trabajan?»"
+        type: string
+      - name: "faq1a"
+        label: "«Nuestra base fija está en Neuquén y vamos d…»"
+        type: text
+      - name: "faq2q"
+        label: "«¿Cuál es el tiempo de respuesta?»"
+        type: string
+      - name: "faq2a"
+        label: "«En Neuquén, menos de 4 horas. En el resto d…»"
+        type: text
+      - name: "faq3q"
+        label: "«¿Necesito una unidad de wireline para medir…»"
+        type: string
+      - name: "faq3a"
+        label: "«No. Trabajamos con lo que tenga tu operació…»"
+        type: text
+      - name: "faq4q"
+        label: "«¿Multishot o continuo?»"
+        type: string
+      - name: "faq4a"
+        label: "«Trabajamos en continuo: registra un dato ca…»"
+        type: text
+      - name: "faq5q"
+        label: "«¿El gyro mide dentro de cañería?»"
+        type: string
+      - name: "faq5a"
+        label: "«Sí. El gyro North Seeking busca el norte ve…»"
+        type: text
+      - name: "faq6q"
+        label: "«¿Qué recibo al terminar el trabajo?»"
+        type: string
+      - name: "faq6a"
+        label: "«El survey en LAS, PDF y XLS. En PLT e ILT, …»"
+        type: text
+      - name: "faq7q"
+        label: "«¿Cómo pido una cotización?»"
+        type: string
+      - name: "faq7a"
+        label: "«Desde el cotizador: en 3 pasos nos dejás el…»"
+        type: text
       - name: "subtitulo5"
         label: "«¿Tenés un pozo para relevar?»"
         type: string
       - name: "texto8"
         label: "«Contanos qué necesitás y te respondemos con…»"
         type: text
+      - name: "micro2"
+        label: "«Menos de 4 h de respuesta en Neuquén»"
+        type: string
       - name: "texto7"
         label: "«() con escudo térmico. Precisión estimada a…»"
         type: string
@@ -308,6 +362,18 @@ content:
       - name: "punto7"
         label: "«Pozos con historial de fallas por desgaste»"
         type: string
+      - name: "k_sim"
+        label: "«Simulador · Campos maduros»"
+        type: string
+      - name: "h_sim"
+        label: "«Simulá la intervención en tu campo maduro»"
+        type: string
+      - name: "t_sim"
+        label: "«Mirá cómo sería la intervención y el uso de…»"
+        type: text
+      - name: "b_sim"
+        label: "«Abrir simulador»"
+        type: string
       - name: "subtitulo4"
         label: "«¿Necesitás un survey?»"
         type: string
@@ -376,9 +442,6 @@ content:
       - name: "n_ej"
         label: "«Datos reales, presentados sin identificació…»"
         type: text
-      - name: "l_ej"
-        label: "«Registramos el pozo a varios caudales de in…»"
-        type: text
       - name: "subtitulo3"
         label: "«¿Planificás una campaña de PLT o ILT?»"
         type: string
@@ -432,6 +495,15 @@ content:
       - name: "texto5"
         label: "«PLT e ILT para entender el aporte y la admi…»"
         type: text
+      - name: "tarjeta5"
+        label: "«Simulador para campos maduros»"
+        type: string
+      - name: "texto6"
+        label: "«Simulá la intervención y el uso del gyro en…»"
+        type: text
+      - name: "mas_sim"
+        label: "«Abrir simulador ↗»"
+        type: string
       - name: fotos
         label: "Fotos de esta página"
         type: object
@@ -485,6 +557,18 @@ content:
       - name: "texto6"
         label: "«Verificación de rumbo e inclinación del equ…»"
         type: text
+      - name: "k_ins"
+        label: "«Insumos»"
+        type: string
+      - name: "h_ins"
+        label: "«¿Necesitás insumos para perforación diamant…»"
+        type: string
+      - name: "t_ins"
+        label: "«Barras y accesorios para tu campaña. Contan…»"
+        type: text
+      - name: "b_ins"
+        label: "«Consultar»"
+        type: string
       - name: fotos
         label: "Fotos de esta página"
         type: object
@@ -552,6 +636,15 @@ content:
       - name: "texto1"
         label: "«Elegí el servicio, contanos del pozo y te r…»"
         type: text
+      - name: "o_ins"
+        label: "«Insumos diamantina»"
+        type: string
+      - name: "o_ins2"
+        label: "«Barras y accesorios»"
+        type: string
+      - name: "lab_ins"
+        label: "«¿Qué necesitás? (medida, cantidad, metros)»"
+        type: string
       - name: "lab_id"
         label: "«Diámetro interno de la cañería (pulg.)»"
         type: string
@@ -575,6 +668,12 @@ content:
         type: boolean
       - name: plt_ilt
         label: "Mostrar: PLT e ILT"
+        type: boolean
+      - name: simulador
+        label: "Mostrar: Simulador de campos maduros (Direccional y Petróleo y Gas)"
+        type: boolean
+      - name: insumos_diamantina
+        label: "Mostrar: Insumos para diamantina (Minería y cotizador)"
         type: boolean
   - name: numeros
     label: "Números, gráfico y WhatsApp"

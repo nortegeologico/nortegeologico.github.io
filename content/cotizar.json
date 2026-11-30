@@ -1,6 +1,9 @@
 {
   "titulo1": "Tres pasos y listo.",
   "texto1": "Elegí el servicio, contanos del pozo y te respondemos con disponibilidad y precio.",
+  "o_ins": "Insumos diamantina",
+  "o_ins2": "Barras y accesorios",
+  "lab_ins": "¿Qué necesitás? (medida, cantidad, metros)",
   "lab_id": "Diámetro interno de la cañería (pulg.)",
   "lab_temp": "Temperatura de fondo (°C)"
 }
