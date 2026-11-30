@@ -576,3 +576,81 @@ content:
       - name: plt_ilt
         label: "Mostrar: PLT e ILT"
         type: boolean
+  - name: numeros
+    label: "Números, gráfico y WhatsApp"
+    type: file
+    path: content/numeros.json
+    format: json
+    fields:
+      - name: servicios_gyro
+        label: "Servicios de gyro en el año"
+        type: number
+      - name: pozos
+        label: "Pozos medidos en el año"
+        type: number
+      - name: equipos
+        label: "Equipos de perforación"
+        type: number
+      - name: yacimientos
+        label: "Yacimientos"
+        type: number
+      - name: pads
+        label: "PADs"
+        type: number
+      - name: contratistas
+        label: "Contratistas de perforación"
+        type: number
+      - name: cias_cable
+        label: "Compañías de cable"
+        type: number
+      - name: casing_de_10
+        label: "Servicios en casing drilling (de cada 10)"
+        type: number
+      - name: mes_ene
+        label: "Gráfico · servicios de enero (0 = sin barra)"
+        type: number
+      - name: mes_feb
+        label: "Gráfico · servicios de febrero (0 = sin barra)"
+        type: number
+      - name: mes_mar
+        label: "Gráfico · servicios de marzo (0 = sin barra)"
+        type: number
+      - name: mes_abr
+        label: "Gráfico · servicios de abril (0 = sin barra)"
+        type: number
+      - name: mes_may
+        label: "Gráfico · servicios de mayo (0 = sin barra)"
+        type: number
+      - name: mes_jun
+        label: "Gráfico · servicios de junio (0 = sin barra)"
+        type: number
+      - name: mes_jul
+        label: "Gráfico · servicios de julio (0 = sin barra)"
+        type: number
+      - name: mes_ago
+        label: "Gráfico · servicios de agosto (0 = sin barra)"
+        type: number
+      - name: mes_sep
+        label: "Gráfico · servicios de septiembre (0 = sin barra)"
+        type: number
+      - name: mes_oct
+        label: "Gráfico · servicios de octubre (0 = sin barra)"
+        type: number
+      - name: mes_nov
+        label: "Gráfico · servicios de noviembre (0 = sin barra)"
+        type: number
+      - name: mes_dic
+        label: "Gráfico · servicios de diciembre (0 = sin barra)"
+        type: number
+      - name: wireline
+        label: "Servicios con wireline / slickline (tarjeta Direccional)"
+        type: number
+      - name: drop
+        label: "Servicios en caída libre / drop (0 = muestra «Disponible»)"
+        type: number
+      - name: alambre
+        label: "Servicios con alambre del equipo"
+        type: number
+      - name: whatsapp
+        label: "WhatsApp (como se muestra, ej. +54 9 11 2166-2209)"
+        type: string
