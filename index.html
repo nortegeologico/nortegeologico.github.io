@@ -548,7 +548,7 @@ const T=(es,en)=>LANG==='en'?en:es;
 function route(){let h=(location.hash||'#inicio').slice(1);if(h==='en'){LANG='en';try{localStorage.setItem('ng-lang','en')}catch(e){}history.replaceState(null,'','#inicio');h='inicio'}if(!pages.includes(h))h='inicio';
 document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
 document.querySelectorAll('.menu a,.tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
-document.getElementById('menu').classList.remove('open');window.scrollTo(0,0)}
+document.getElementById('menu').classList.remove('open');window.scrollTo({top:0,left:0,behavior:'instant'})}
 addEventListener('hashchange',route);route();
 document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
 let svc='';const $=id=>document.getElementById(id);
