@@ -593,6 +593,7 @@ function setLang(l){LANG=l;try{localStorage.setItem('ng-lang',l)}catch(e){}
  document.title=l==='en'?'Norte Geológico · Well measurement services':TITLE;
  ['e1','e2','e3','e4'].forEach(i=>{if($(i))$(i).textContent=''});
  if($('q4')&&$('q4').style.display==='block')show(3)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1&&a.getAttribute('href')===location.hash){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});const m=document.getElementById('menu');if(m)m.classList.remove('open')}});
 document.querySelectorAll('.thbtn').forEach(b=>b.onclick=e=>{e.preventDefault();const h=document.documentElement,d=h.dataset.theme==='dark';if(d)delete h.dataset.theme;else h.dataset.theme='dark';try{localStorage.setItem('ng-theme',d?'light':'dark')}catch(x){}document.getElementById('menu').classList.remove('open')});
 document.querySelectorAll('.langbtn').forEach(b=>b.onclick=e=>{e.preventDefault();setLang(LANG==='en'?'es':'en');if(window.pintarMod)pintarMod();document.getElementById('menu').classList.remove('open')});
 
