@@ -1,5 +1,5 @@
 # Panel de edición de nortegeolog.com (Pages CMS)
-# Los textos en inglés se cambian pidiéndolo (no están en el panel).
+# Los textos en inglés están en las secciones «Inglés · …».
 media:
   input: media/fotos
   output: /media/fotos
@@ -116,9 +116,6 @@ content:
         type: string
       - name: "f4"
         label: "«servicios en casing drilling, donde el MWD …»"
-        type: string
-      - name: "k_hist"
-        label: "«Clientes»"
         type: string
       - name: "subtitulo2"
         label: "«Operamos en toda la Argentina»"
@@ -279,8 +276,8 @@ content:
         label: "«Wireline / Slickline»"
         type: string
       - name: "span1"
-        label: "«Con unidad de cable o de slickline: online …»"
-        type: text
+        label: "«Con unidad de cable o de slickline.»"
+        type: string
       - name: "modo3"
         label: "«Caída libre (drop)»"
         type: string
@@ -296,6 +293,30 @@ content:
       - name: "modhint"
         label: "«Pasá el mouse o tocá una modalidad para ver…»"
         type: text
+      - name: "k_cuando"
+        label: "«En cualquier momento del pozo»"
+        type: string
+      - name: "w1t"
+        label: "«Online»"
+        type: string
+      - name: "w1d"
+        label: "«Con el equipo en el pozo.»"
+        type: string
+      - name: "w2t"
+        label: "«Offline»"
+        type: string
+      - name: "w2d"
+        label: "«Con el equipo corrido en el mismo PAD.»"
+        type: string
+      - name: "w3t"
+        label: "«Rigless»"
+        type: string
+      - name: "w3d"
+        label: "«Sin equipo.»"
+        type: string
+      - name: "w_n"
+        label: "«Combinamos la modalidad y el momento según …»"
+        type: string
       - name: "punto1"
         label: "«Norte verdadero en menos de 1 minuto»"
         type: string
@@ -610,8 +631,8 @@ content:
       - name: "texto3"
         label: "«Base en Neuquén. Operaciones en Neuquén, Me…»"
         type: text
-      - name: "texto4"
-        label: "«Fotos del equipo y la base: [pendientes]»"
+      - name: "k_hist"
+        label: "«Clientes»"
         type: string
       - name: fotos
         label: "Fotos de esta página"
@@ -752,4 +773,886 @@ content:
         type: number
       - name: whatsapp
         label: "WhatsApp (como se muestra, ej. +54 9 11 2166-2209)"
+        type: string
+  - name: en_inicio
+    label: "Inglés · Inicio"
+    type: file
+    path: content/en-inicio.json
+    format: json
+    fields:
+      - name: "titulo1"
+        label: "ES: «Sabemos de tu pozo.»"
+        type: text
+      - name: "texto1"
+        label: "ES: «Medición en pozo que se adapta a tu operaci…»"
+        type: text
+      - name: "micro"
+        label: "ES: «Tiempo de respuesta en Neuquén: menos de 4 …»"
+        type: string
+      - name: "chip1"
+        label: "ES: «Gyro North Seeking»"
+        type: string
+      - name: "chip2"
+        label: "ES: «PLT · ILT»"
+        type: string
+      - name: "chip3"
+        label: "ES: «Toda la Argentina»"
+        type: string
+      - name: "stat1"
+        label: "ES: «servicios de gyro en 2026»"
+        type: string
+      - name: "stat2"
+        label: "ES: «pozos medidos en 2026»"
+        type: string
+      - name: "stat3"
+        label: "ES: «equipos de perforación»"
+        type: string
+      - name: "stat4"
+        label: "ES: «yacimientos de Vaca Muerta»"
+        type: string
+      - name: "subtitulo1"
+        label: "ES: «Dos líneas, un mismo estándar de precisión»"
+        type: string
+      - name: "tarjeta1"
+        label: "ES: «Direccional»"
+        type: string
+      - name: "texto2"
+        label: "ES: «Survey gyro North Seeking, orientaciones de…»"
+        type: text
+      - name: "tarjeta2"
+        label: "ES: «Producción»"
+        type: string
+      - name: "texto3"
+        label: "ES: «Registros PLT en pozos productores e ILT en…»"
+        type: string
+      - name: "k_26"
+        label: "ES: «2026 en números»"
+        type: string
+      - name: "h_26"
+        label: "ES: «Un año de trabajo continuo en Vaca Muerta»"
+        type: string
+      - name: "l_26"
+        label: "ES: «Desde que llegamos a Vaca Muerta con YPF, l…»"
+        type: text
+      - name: "chart_t"
+        label: "ES: «Servicios de gyro por mes, 2026»"
+        type: string
+      - name: "mes1"
+        label: "ES: «Ene»"
+        type: string
+      - name: "mes2"
+        label: "ES: «Feb»"
+        type: string
+      - name: "mes3"
+        label: "ES: «Mar»"
+        type: string
+      - name: "mes4"
+        label: "ES: «Abr»"
+        type: string
+      - name: "mes5"
+        label: "ES: «May»"
+        type: string
+      - name: "mes6"
+        label: "ES: «Jun»"
+        type: string
+      - name: "mes7"
+        label: "ES: «Jul»"
+        type: string
+      - name: "mes8"
+        label: "ES: «Ago»"
+        type: string
+      - name: "mes9"
+        label: "ES: «Sep»"
+        type: string
+      - name: "mes10"
+        label: "ES: «Oct»"
+        type: string
+      - name: "mes11"
+        label: "ES: «Nov»"
+        type: string
+      - name: "chart_n"
+        label: "ES: «No fue una campaña puntual: el ritmo se sos…»"
+        type: string
+      - name: "f1"
+        label: "ES: «PADs»"
+        type: string
+      - name: "f2"
+        label: "ES: «contratistas de perforación: DLS, H&P y Nab…»"
+        type: string
+      - name: "f3"
+        label: "ES: «compañías de cable»"
+        type: string
+      - name: "f4"
+        label: "ES: «servicios en casing drilling, donde el MWD …»"
+        type: string
+      - name: "subtitulo2"
+        label: "ES: «Operamos en toda la Argentina»"
+        type: string
+      - name: "texto4"
+        label: "ES: «Desde nuestra base en Neuquén llegamos a la…»"
+        type: text
+      - name: "punto1"
+        label: "ES: «Neuquén · Base operativa, Cuenca Neuquina y…»"
+        type: string
+      - name: "punto2"
+        label: "ES: «Mendoza · Cuenca Cuyana y norte de la Cuenc…»"
+        type: string
+      - name: "punto3"
+        label: "ES: «San Juan · Proyectos mineros»"
+        type: string
+      - name: "punto4"
+        label: "ES: «Salta · Cuenca Noroeste y salares de litio»"
+        type: string
+      - name: "punto5"
+        label: "ES: «Chubut · Comodoro Rivadavia, Golfo San Jorge»"
+        type: string
+      - name: "subtitulo3"
+        label: "ES: «¿En qué industria trabajás?»"
+        type: string
+      - name: "tarjeta3"
+        label: "ES: «Petróleo y Gas»"
+        type: string
+      - name: "texto5"
+        label: "ES: «Perforación, terminación, producción y rese…»"
+        type: text
+      - name: "tarjeta4"
+        label: "ES: «Minería»"
+        type: string
+      - name: "texto6"
+        label: "ES: «Diamantina, gamma natural, orientación de t…»"
+        type: text
+      - name: "k_por"
+        label: "ES: «Por qué elegirnos»"
+        type: string
+      - name: "h_por"
+        label: "ES: «La herramienta se acomoda a tu operación, n…»"
+        type: string
+      - name: "por1t"
+        label: "ES: «Vos elegís cómo medir»"
+        type: string
+      - name: "por1d"
+        label: "ES: «Alambre del equipo, wireline, slickline o d…»"
+        type: text
+      - name: "por2t"
+        label: "ES: «Compatibles»"
+        type: string
+      - name: "por2d"
+        label: "ES: «En 2026 trabajamos con 8 compañías de cable…»"
+        type: text
+      - name: "por3t"
+        label: "ES: «De la perforación a la producción»"
+        type: string
+      - name: "por3d"
+        label: "ES: «Gyro, PLT/ILT y registros de presión y temp…»"
+        type: text
+      - name: "por4t"
+        label: "ES: «Fabricante y operador, juntos»"
+        type: string
+      - name: "por4d"
+        label: "ES: «Altos Technologies fabrica las herramientas…»"
+        type: text
+      - name: "faq_k"
+        label: "ES: «Preguntas frecuentes»"
+        type: string
+      - name: "faq_h"
+        label: "ES: «Lo que nos suelen preguntar»"
+        type: string
+      - name: "faq1q"
+        label: "ES: «¿En qué zonas trabajan?»"
+        type: string
+      - name: "faq1a"
+        label: "ES: «Nuestra base fija está en Neuquén y vamos d…»"
+        type: text
+      - name: "faq2q"
+        label: "ES: «¿Cuál es el tiempo de respuesta?»"
+        type: string
+      - name: "faq2a"
+        label: "ES: «En Neuquén, menos de 4 horas. En el resto d…»"
+        type: text
+      - name: "faq3q"
+        label: "ES: «¿Necesito una unidad de wireline para medir…»"
+        type: string
+      - name: "faq3a"
+        label: "ES: «No. Trabajamos con lo que tenga tu operació…»"
+        type: text
+      - name: "faq4q"
+        label: "ES: «¿Multishot o continuo?»"
+        type: string
+      - name: "faq4a"
+        label: "ES: «Trabajamos en continuo: registra un dato ca…»"
+        type: text
+      - name: "faq5q"
+        label: "ES: «¿El gyro mide dentro de cañería?»"
+        type: string
+      - name: "faq5a"
+        label: "ES: «Sí. El gyro North Seeking busca el norte ve…»"
+        type: text
+      - name: "faq6q"
+        label: "ES: «¿Qué recibo al terminar el trabajo?»"
+        type: string
+      - name: "faq6a"
+        label: "ES: «El survey en LAS, PDF y XLS. En PLT e ILT, …»"
+        type: text
+      - name: "faq7q"
+        label: "ES: «¿Cómo pido una cotización?»"
+        type: string
+      - name: "faq7a"
+        label: "ES: «Desde el cotizador: en 3 pasos nos dejás el…»"
+        type: text
+      - name: "subtitulo5"
+        label: "ES: «¿Tenés un pozo para relevar?»"
+        type: string
+      - name: "texto8"
+        label: "ES: «Contanos qué necesitás y te respondemos con…»"
+        type: text
+      - name: "micro2"
+        label: "ES: «Menos de 4 h de respuesta en Neuquén»"
+        type: string
+      - name: "texto7"
+        label: "ES: «() con escudo térmico. Precisión estimada a…»"
+        type: string
+  - name: en_direccional
+    label: "Inglés · Direccional"
+    type: file
+    path: content/en-direccional.json
+    format: json
+    fields:
+      - name: "titulo1"
+        label: "ES: «Trayectoria real, sin interferencia magnéti…»"
+        type: text
+      - name: "texto1"
+        label: "ES: «Mediciones giroscópicas de grado inercial p…»"
+        type: text
+      - name: "subtitulo1"
+        label: "ES: «Survey gyro North Seeking»"
+        type: string
+      - name: "texto2"
+        label: "ES: «Nuestra herramienta encuentra el norte verd…»"
+        type: text
+      - name: "modo1"
+        label: "ES: «Wireline / Slickline»"
+        type: string
+      - name: "span1"
+        label: "ES: «Con unidad de cable o de slickline.»"
+        type: string
+      - name: "modo3"
+        label: "ES: «Caída libre (drop)»"
+        type: string
+      - name: "span3"
+        label: "ES: «Se lanza en la maniobra, sin unidad de cable.»"
+        type: string
+      - name: "modo4"
+        label: "ES: «Alambre del equipo»"
+        type: string
+      - name: "span4"
+        label: "ES: «Con el alambre del propio equipo: sin movil…»"
+        type: string
+      - name: "modhint"
+        label: "ES: «Pasá el mouse o tocá una modalidad para ver…»"
+        type: text
+      - name: "k_cuando"
+        label: "ES: «En cualquier momento del pozo»"
+        type: string
+      - name: "w1t"
+        label: "ES: «Online»"
+        type: string
+      - name: "w1d"
+        label: "ES: «Con el equipo en el pozo.»"
+        type: string
+      - name: "w2t"
+        label: "ES: «Offline»"
+        type: string
+      - name: "w2d"
+        label: "ES: «Con el equipo corrido en el mismo PAD.»"
+        type: string
+      - name: "w3t"
+        label: "ES: «Rigless»"
+        type: string
+      - name: "w3d"
+        label: "ES: «Sin equipo.»"
+        type: string
+      - name: "w_n"
+        label: "ES: «Combinamos la modalidad y el momento según …»"
+        type: string
+      - name: "punto1"
+        label: "ES: «Norte verdadero en menos de 1 minuto»"
+        type: string
+      - name: "punto2"
+        label: "ES: «Modo continuo válido en cualquier inclinación»"
+        type: string
+      - name: "punto3"
+        label: "ES: «Combinable con gamma, CCL, presión y temper…»"
+        type: string
+      - name: "punto4"
+        label: "ES: «Comparación de carreras bajada / subida y R…»"
+        type: string
+      - name: "k_spec"
+        label: "ES: «Especificaciones»"
+        type: string
+      - name: "h_spec"
+        label: "ES: «Dos formas de medir»"
+        type: string
+      - name: "m1"
+        label: "ES: «Multishot: una estación cada 30 m. Es el es…»"
+        type: text
+      - name: "m2"
+        label: "ES: «Continuo: un dato cada 20 cm. Reduce la inc…»"
+        type: text
+      - name: "m3"
+        label: "ES: «servicios de 2026 fueron en casing drilling…»"
+        type: string
+      - name: "subtitulo2"
+        label: "ES: «Orientaciones»"
+        type: string
+      - name: "texto3"
+        label: "ES: «Orientamos herramientas de fondo con refere…»"
+        type: text
+      - name: "chip1"
+        label: "ES: «Whipstock»"
+        type: string
+      - name: "chip2"
+        label: "ES: «Cañones»"
+        type: string
+      - name: "chip3"
+        label: "ES: «UBHO / mule shoe»"
+        type: string
+      - name: "chip4"
+        label: "ES: «Gyro steering»"
+        type: string
+      - name: "chip5"
+        label: "ES: «Coronas»"
+        type: string
+      - name: "texto4"
+        label: "ES: «Informe de orientación con diagrama polar d…»"
+        type: text
+      - name: "subtitulo3"
+        label: "ES: «Análisis de tortuosidad»"
+        type: string
+      - name: "texto5"
+        label: "ES: «Con gyro continuo y un dato cada 0,2 m dete…»"
+        type: text
+      - name: "punto5"
+        label: "ES: «Pozos con bombeo mecánico»"
+        type: string
+      - name: "punto6"
+        label: "ES: «Diseño de sarta de varillas y guías»"
+        type: string
+      - name: "punto7"
+        label: "ES: «Pozos con historial de fallas por desgaste»"
+        type: string
+      - name: "k_sim"
+        label: "ES: «Simulador · Campos maduros»"
+        type: string
+      - name: "h_sim"
+        label: "ES: «Simulá la intervención en tu campo maduro»"
+        type: string
+      - name: "t_sim"
+        label: "ES: «Mirá cómo sería la intervención y el uso de…»"
+        type: text
+      - name: "b_sim"
+        label: "ES: «Abrir simulador»"
+        type: string
+      - name: "subtitulo4"
+        label: "ES: «¿Necesitás un survey?»"
+        type: string
+      - name: "texto6"
+        label: "ES: «Elegí el servicio y la modalidad, y te coti…»"
+        type: string
+  - name: en_produccion
+    label: "Inglés · Producción"
+    type: file
+    path: content/en-produccion.json
+    format: json
+    fields:
+      - name: "titulo1"
+        label: "ES: «Qué entra y qué sale en cada capa.»"
+        type: text
+      - name: "texto1"
+        label: "ES: «Registros de producción para entender cómo …»"
+        type: text
+      - name: "subtitulo1"
+        label: "ES: «PLT · Pozos productores»"
+        type: string
+      - name: "texto2"
+        label: "ES: «Medimos a lo largo del pozo presión, temper…»"
+        type: text
+      - name: "subtitulo2"
+        label: "ES: «ILT · Pozos inyectores»"
+        type: string
+      - name: "texto3"
+        label: "ES: «Perfil de tránsito de fluido en pozos inyec…»"
+        type: text
+      - name: "punto1"
+        label: "ES: «Modalidad memoria con slickline»"
+        type: string
+      - name: "punto2"
+        label: "ES: «Pasadas a distintas velocidades y estaciones»"
+        type: string
+      - name: "punto3"
+        label: "ES: «Corrida de calibre previa al registro»"
+        type: string
+      - name: "punto4"
+        label: "ES: «Procedimiento y ATS específicos por operación»"
+        type: string
+      - name: "punto5"
+        label: "ES: «Entrega en LAS + informe»"
+        type: string
+      - name: "k_ej"
+        label: "ES: «Resultado real»"
+        type: string
+      - name: "h_ej"
+        label: "ES: «Cuánto recibe cada capa»"
+        type: string
+      - name: "t_ej"
+        label: "ES: «Ejemplo de un ILT que corrimos en un pozo i…»"
+        type: text
+      - name: "n_ej"
+        label: "ES: «Datos reales, presentados sin identificació…»"
+        type: text
+      - name: "subtitulo3"
+        label: "ES: «¿Planificás una campaña de PLT o ILT?»"
+        type: string
+      - name: "texto4"
+        label: "ES: «Contanos cuántos pozos y el tipo de termina…»"
+        type: string
+  - name: en_petroleo_gas
+    label: "Inglés · Petróleo y Gas"
+    type: file
+    path: content/en-petroleo-gas.json
+    format: json
+    fields:
+      - name: "titulo1"
+        label: "ES: «Del pad al pozo maduro.»"
+        type: string
+      - name: "texto1"
+        label: "ES: «Trabajamos con operadoras y compañías de pe…»"
+        type: text
+      - name: "tarjeta1"
+        label: "ES: «Perforación»"
+        type: string
+      - name: "texto2"
+        label: "ES: «Survey gyro después del MWD para verificar …»"
+        type: text
+      - name: "tarjeta2"
+        label: "ES: «Terminación»"
+        type: string
+      - name: "texto3"
+        label: "ES: «Orientación de cañones y verificación de tr…»"
+        type: string
+      - name: "tarjeta3"
+        label: "ES: «Producción»"
+        type: string
+      - name: "texto4"
+        label: "ES: «Tortuosidad para diseño de varillas de bomb…»"
+        type: text
+      - name: "tarjeta4"
+        label: "ES: «Reservorio»"
+        type: string
+      - name: "texto5"
+        label: "ES: «PLT e ILT para entender el aporte y la admi…»"
+        type: string
+      - name: "tarjeta5"
+        label: "ES: «Simulador para campos maduros»"
+        type: string
+      - name: "texto6"
+        label: "ES: «Simulá la intervención y el uso del gyro en…»"
+        type: string
+      - name: "mas_sim"
+        label: "ES: «Abrir simulador ↗»"
+        type: string
+  - name: en_mineria
+    label: "Inglés · Minería"
+    type: file
+    path: content/en-mineria.json
+    format: json
+    fields:
+      - name: "titulo1"
+        label: "ES: «Precisión desde la vertical.»"
+        type: text
+      - name: "texto1"
+        label: "ES: «Control de desviación para perforación diam…»"
+        type: text
+      - name: "tarjeta1"
+        label: "ES: «Perforación diamantina»"
+        type: string
+      - name: "texto2"
+        label: "ES: «Herramienta compacta para cañerías BWL a PW…»"
+        type: text
+      - name: "tarjeta2"
+        label: "ES: «Orientación de testigos»"
+        type: string
+      - name: "texto3"
+        label: "ES: «Referencia giroscópica para medir con confi…»"
+        type: text
+      - name: "tarjeta3"
+        label: "ES: «Gamma natural»"
+        type: string
+      - name: "texto4"
+        label: "ES: «Registro de gamma natural para correlación …»"
+        type: text
+      - name: "tarjeta4"
+        label: "ES: «Litio · salmueras»"
+        type: string
+      - name: "texto5"
+        label: "ES: «PLT en pozos productores e ILT en pozos de …»"
+        type: string
+      - name: "tarjeta5"
+        label: "ES: «Alineación de equipos»"
+        type: string
+      - name: "texto6"
+        label: "ES: «Verificación de rumbo e inclinación del equ…»"
+        type: string
+      - name: "k_ins"
+        label: "ES: «Insumos»"
+        type: string
+      - name: "h_ins"
+        label: "ES: «¿Necesitás insumos para perforación diamant…»"
+        type: string
+      - name: "t_ins"
+        label: "ES: «Barras y accesorios para tu campaña. Contan…»"
+        type: text
+      - name: "b_ins"
+        label: "ES: «Consultar»"
+        type: string
+  - name: en_nosotros
+    label: "Inglés · Nosotros"
+    type: file
+    path: content/en-nosotros.json
+    format: json
+    fields:
+      - name: "titulo1"
+        label: "ES: «Una empresa argentina de servicios al pozo.»"
+        type: text
+      - name: "texto1"
+        label: "ES: «Norte Geológico SRL nació en 2016 con el gy…»"
+        type: text
+      - name: "subtitulo1"
+        label: "ES: «Sistema de gestión integrado»"
+        type: string
+      - name: "texto2"
+        label: "ES: «Cada operación tiene su procedimiento, su a…»"
+        type: text
+      - name: "punto1"
+        label: "ES: «Herramientas con mantenimiento y calibració…»"
+        type: string
+      - name: "punto2"
+        label: "ES: «Operadores con experiencia en campo en dist…»"
+        type: string
+      - name: "punto3"
+        label: "ES: «Soporte técnico directo con el fabricante d…»"
+        type: string
+      - name: "texto3"
+        label: "ES: «Base en Neuquén. Operaciones en Neuquén, Me…»"
+        type: text
+      - name: "k_hist"
+        label: "ES: «Clientes»"
+        type: string
+  - name: en_cotizar
+    label: "Inglés · Cotizar"
+    type: file
+    path: content/en-cotizar.json
+    format: json
+    fields:
+      - name: "titulo1"
+        label: "ES: «Tres pasos y listo.»"
+        type: string
+      - name: "texto1"
+        label: "ES: «Elegí el servicio, contanos del pozo y te r…»"
+        type: text
+      - name: "o_ins"
+        label: "ES: «Insumos diamantina»"
+        type: string
+      - name: "o_ins2"
+        label: "ES: «Barras y accesorios»"
+        type: string
+      - name: "lab_ins"
+        label: "ES: «¿Qué necesitás? (medida, cantidad, metros)»"
+        type: string
+      - name: "lab_id"
+        label: "ES: «Diámetro interno de la cañería (pulg.)»"
+        type: string
+      - name: "lab_temp"
+        label: "ES: «Temperatura de fondo (°C)»"
+        type: string
+  - name: en_interfaz
+    label: "Inglés · Menú, botones y formulario"
+    type: file
+    path: content/en-interfaz.json
+    format: json
+    fields:
+      - name: "ui1"
+        label: "ES: «Direccional»"
+        type: string
+      - name: "ui2"
+        label: "ES: «Producción»"
+        type: string
+      - name: "ui3"
+        label: "ES: «Nosotros»"
+        type: string
+      - name: "ui4"
+        label: "ES: «EN»"
+        type: string
+      - name: "ui5"
+        label: "ES: «Pedir cotización»"
+        type: string
+      - name: "ui6"
+        label: "ES: «Petróleo · Gas · Minería»"
+        type: string
+      - name: "ui7"
+        label: "ES: «Pedir cotización»"
+        type: string
+      - name: "ui8"
+        label: "ES: «Ver servicios»"
+        type: string
+      - name: "ui13"
+        label: "ES: «Servicios»"
+        type: string
+      - name: "ui14"
+        label: "ES: «Ver detalle →»"
+        type: string
+      - name: "ui15"
+        label: "ES: «Ver detalle →»"
+        type: string
+      - name: "ui16"
+        label: "ES: «Cobertura»"
+        type: string
+      - name: "ui17"
+        label: "ES: «Industrias»"
+        type: string
+      - name: "ui18"
+        label: "ES: «Ver servicios para Petróleo y Gas →»"
+        type: string
+      - name: "ui19"
+        label: "ES: «Ver servicios para Minería →»"
+        type: string
+      - name: "ui21"
+        label: "ES: «Ficha técnica · gyro»"
+        type: string
+      - name: "ui22"
+        label: "ES: «Precisión acimut»"
+        type: string
+      - name: "ui23"
+        label: "ES: «Resolución acimut»"
+        type: string
+      - name: "ui24"
+        label: "ES: «Precisión inclinación»"
+        type: string
+      - name: "ui25"
+        label: "ES: «Rango de inclinación»"
+        type: string
+      - name: "ui26"
+        label: "ES: «Todos»"
+        type: string
+      - name: "ui27"
+        label: "ES: «Presión máx.»"
+        type: string
+      - name: "ui28"
+        label: "ES: «15.000 psi»"
+        type: string
+      - name: "ui29"
+        label: "ES: «Temperatura»"
+        type: string
+      - name: "ui30"
+        label: "ES: «Densidad de datos (continuo)»"
+        type: string
+      - name: "ui31"
+        label: "ES: «cada 0,2 m»"
+        type: string
+      - name: "ui32"
+        label: "ES: «Pedir cotización»"
+        type: string
+      - name: "ui34"
+        label: "ES: «Servicios · Direccional»"
+        type: string
+      - name: "ui35"
+        label: "ES: «Ventajas»"
+        type: string
+      - name: "ui36"
+        label: "ES: «Entregable»"
+        type: string
+      - name: "ui37"
+        label: "ES: «Ideal para»"
+        type: string
+      - name: "ui38"
+        label: "ES: «Pedir cotización»"
+        type: string
+      - name: "ui40"
+        label: "ES: «Servicios · Producción»"
+        type: string
+      - name: "ui41"
+        label: "ES: «Cómo trabajamos»"
+        type: string
+      - name: "ui42"
+        label: "ES: «Pedir cotización»"
+        type: string
+      - name: "ui44"
+        label: "ES: «Industrias · Petróleo y Gas»"
+        type: string
+      - name: "ui46"
+        label: "ES: «Industrias · Minería»"
+        type: string
+      - name: "ui48"
+        label: "ES: «Nosotros»"
+        type: string
+      - name: "ui49"
+        label: "ES: «Cómo trabajamos»"
+        type: string
+      - name: "ui50"
+        label: "ES: «Base operativa»"
+        type: string
+      - name: "ui52"
+        label: "ES: «Pedir cotización»"
+        type: string
+      - name: "ui53"
+        label: "ES: «1 · ¿Qué servicio necesitás?»"
+        type: string
+      - name: "ui54"
+        label: "ES: «Survey gyro»"
+        type: string
+      - name: "ui55"
+        label: "ES: «North Seeking · continuo o multishot»"
+        type: string
+      - name: "ui56"
+        label: "ES: «Orientación»"
+        type: string
+      - name: "ui57"
+        label: "ES: «Whipstock · cañones · UBHO»"
+        type: string
+      - name: "ui58"
+        label: "ES: «Tortuosidad»"
+        type: string
+      - name: "ui59"
+        label: "ES: «Gyro continuo para varillas»"
+        type: string
+      - name: "ui60"
+        label: "ES: «Pozo productor»"
+        type: string
+      - name: "ui61"
+        label: "ES: «Pozo inyector»"
+        type: string
+      - name: "ui62"
+        label: "ES: «Otro / no sé»"
+        type: string
+      - name: "ui63"
+        label: "ES: «Te asesoramos»"
+        type: string
+      - name: "ui64"
+        label: "ES: «Siguiente»"
+        type: string
+      - name: "ui65"
+        label: "ES: «2 · Contanos del pozo o proyecto»"
+        type: string
+      - name: "ui66"
+        label: "ES: «Pozo, PAD o proyecto»"
+        type: string
+      - name: "ui67"
+        label: "ES: «Yacimiento / provincia»"
+        type: string
+      - name: "ui68"
+        label: "ES: «Profundidad aproximada (m)»"
+        type: string
+      - name: "ui69"
+        label: "ES: «Fecha estimada»"
+        type: string
+      - name: "ui70"
+        label: "ES: «Comentarios»"
+        type: string
+      - name: "ui71"
+        label: "ES: «Atrás»"
+        type: string
+      - name: "ui72"
+        label: "ES: «Siguiente»"
+        type: string
+      - name: "ui73"
+        label: "ES: «3 · ¿Cómo te contactamos?»"
+        type: string
+      - name: "ui74"
+        label: "ES: «Nombre»"
+        type: string
+      - name: "ui75"
+        label: "ES: «Empresa»"
+        type: string
+      - name: "ui76"
+        label: "ES: «Teléfono o email»"
+        type: string
+      - name: "ui77"
+        label: "ES: «Atrás»"
+        type: string
+      - name: "ui78"
+        label: "ES: «Revisar pedido»"
+        type: string
+      - name: "ui79"
+        label: "ES: «Tu pedido»"
+        type: string
+      - name: "ui80"
+        label: "ES: «Enviar pedido»"
+        type: string
+      - name: "ui81"
+        label: "ES: «Enviar por WhatsApp»"
+        type: string
+      - name: "ui82"
+        label: "ES: «Editar»"
+        type: string
+      - name: "ui83"
+        label: "ES: «En la web definitiva el pedido también lleg…»"
+        type: string
+      - name: "ui84"
+        label: "ES: «Servicios de medición de pozos para Petróle…»"
+        type: string
+      - name: "ui90"
+        label: "ES: «Contacto»"
+        type: string
+      - name: "ui91"
+        label: "ES: «Te escuchamos»"
+        type: string
+      - name: "ui92"
+        label: "ES: «© Norte Geológico SRL · Argentina»"
+        type: string
+      - name: "ui93"
+        label: "ES: «Data Fiscal»"
+        type: string
+      - name: "ui94"
+        label: "ES: «Acceso colaboradores»"
+        type: string
+      - name: "ui95"
+        label: "ES: «Inicio»"
+        type: string
+      - name: "ui98"
+        label: "ES: «Cotizar»"
+        type: string
+      - name: "ui99"
+        label: "ES: «WhatsApp»"
+        type: string
+      - name: "ui200"
+        label: "ES: «Petróleo y Gas»"
+        type: string
+      - name: "ui201"
+        label: "ES: «Minería»"
+        type: string
+      - name: "ui204"
+        label: "ES: «Petróleo»"
+        type: string
+      - name: "ui210"
+        label: "ES: «Inicio»"
+        type: string
+      - name: "ui211"
+        label: "ES: «Secciones»"
+        type: string
+      - name: "ph_pozo"
+        label: "ES: «Ej.: PAD XX-12, 3 pozos»"
+        type: string
+      - name: "ph_zona"
+        label: "ES: «Ej.: Neuquén»"
+        type: string
+      - name: "ph_prof"
+        label: "ES: «Ej.: 3200»"
+        type: string
+      - name: "ph_com"
+        label: "ES: «Modalidad preferida, terminación, restricci…»"
+        type: string
+      - name: "ph_idc"
+        label: "ES: «Ej.: 8.835»"
+        type: string
+      - name: "ph_temp"
+        label: "ES: «Ej.: 90»"
         type: string
