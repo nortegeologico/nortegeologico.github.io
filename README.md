@@ -2,5 +2,5 @@
 
 Web de Norte Geológico SRL.
 
-- Textos, fotos, números y WhatsApp: se editan desde el panel https://app.pagescms.org (entrar con GitHub).
+- Textos, números, servicios, fotos y contacto: se editan en la planilla «Web Norte – Contenido de la página» (Drive > Marketing > Pagina Web).
 - Diseño y textos en inglés: en `index.html`.
