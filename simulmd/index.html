@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es">
+<head>
+<title>Simulador micro dog leg · Norte Geolog</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Simulador payout gyro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: gráficos a la izquierda, parámetros fijos (sticky) a la derecha para ver el efecto al instante; en móvil los parámetros van arriba */
+:root{
+  --navy:#0E2A47; --brand:#1E7FCB; --light:#74ACDF; --mid:#165E99;
+  --text:#43546A; --bg:#F4F7FA; --alt:#E6EEF5; --card:#FFFFFF; --line:#D5E2EE;
+  --up:#1E7FCB; --down:#C0503F; --gain:#2E9E6A; --gain2:#8FD0B0; --gain3:#4FB3A6; --cost2:#E7A398; --head:#0E2A47; --muted:#6B7A8D; --now:#8796A8;
+  --font:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1A2C; --alt:#11263D; --card:#16385C; --line:#2A4B6E; --text:#C9D9EA; --head:#FFFFFF;
+  --muted:#93A9C2; --brand:#4A9BDC; --up:#4A9BDC; --down:#E07A6E; --gain:#4CC08A; --gain2:#2F7A57; --gain3:#2E8C80; --cost2:#8E4A40; --now:#7D90A6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1A2C; --alt:#11263D; --card:#16385C; --line:#2A4B6E; --text:#C9D9EA; --head:#FFFFFF;
+  --muted:#93A9C2; --brand:#4A9BDC; --up:#4A9BDC; --down:#E07A6E; --gain:#4CC08A; --gain2:#2F7A57; --gain3:#2E8C80; --cost2:#8E4A40; --now:#7D90A6; color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.45}
+/* modo avanzado: fondo distinto para que se note el cambio */
+:root{--advbg:#DCE9F5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--advbg:#0A3A40}}
+:root[data-theme="dark"]{--advbg:#0A3A40}
+body{transition:background-color .25s}
+html:not(.simple) body{background:var(--advbg)}
+.wrap{max-width:1240px;margin:0 auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:700}
+h1{font-size:30px;color:var(--head);margin:4px 0 6px;text-wrap:balance}
+.sub{max-width:76ch;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px);overflow:auto;display:grid;gap:10px}
+@media (max-width:920px){.grid{grid-template-columns:1fr}.side{position:static;max-height:none;order:-1}}
+.inf{display:grid;grid-template-columns:1fr 1fr 1.3fr auto;gap:8px}.inf input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);min-width:0}.inf button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:8px;background:var(--brand);color:#fff;padding:8px 16px;cursor:pointer}.inf button:disabled{opacity:.6;cursor:wait}@media(max-width:720px){.inf{grid-template-columns:1fr}}
+.panel{background:var(--card);border-radius:14px;box-shadow:0 2px 10px rgba(14,42,71,.08);padding:16px}
+.side .panel{padding:12px 14px}
+.panel h2{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin:0 0 8px}
+.stack{display:grid;gap:16px;min-width:0}
+.field{display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:center;margin-bottom:6px}
+.field label{font-size:14px;line-height:1.2}
+.field small{display:block;color:var(--muted);font-size:12px}
+input[type=number],select{width:100%;box-sizing:border-box;font:inherit;font-size:14.5px;font-variant-numeric:tabular-nums;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--head);text-align:right}
+select{text-align:left}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--alt);color:var(--brand);font-weight:700;margin-left:6px;vertical-align:middle;letter-spacing:0;text-transform:none}
+.calc{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;margin-top:2px;font-variant-numeric:tabular-nums}
+.calc b{color:var(--head)}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:4px}
+.seg button{flex:1;font:inherit;font-size:13.5px;border:0;background:transparent;color:var(--text);padding:5px 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+.note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.recs{display:grid;gap:6px;margin-top:8px}
+.rec{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;text-align:left;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:6px 10px;cursor:pointer}
+.rec b{font-size:15px;color:var(--head);font-variant-numeric:tabular-nums}
+.rec .k{font-weight:700;color:var(--head);display:block}
+.rec:hover{border-color:var(--brand)}
+.rec[aria-pressed=true]{border-color:var(--brand);background:var(--alt)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card);border-radius:14px;box-shadow:0 2px 10px rgba(14,42,71,.08);padding:12px 14px}
+.kpi .v{font-size:28px;font-weight:700;color:var(--head);font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .l{font-size:13px;color:var(--muted)}
+.kpi.hl{background:var(--mid)} .kpi.hl .v,.kpi.hl .l{color:#fff}
+.prop h3{margin:0;font-size:20px;color:var(--head)}
+.prop .idea{margin:2px 0 8px;font-size:14px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:14px;margin-right:8px;vertical-align:2px}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:4px;align-items:center}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.chk{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:14px;margin:2px 0 8px;cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--brand)}
+.chk small{display:block;color:var(--muted);font-size:12px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.cmp div{border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.cmp div.on{border-color:var(--brand);background:var(--alt)}
+.cmp div b{display:block;font-size:16px;color:var(--head)}
+.cmp small{color:var(--muted)}
+.cmp p{grid-column:1/-1;margin:0;font-size:12.5px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.why b{display:block;font-size:22px;color:var(--head);font-variant-numeric:tabular-nums;line-height:1.15}
+.why span{display:block;font-weight:700;color:var(--head);font-size:14px;margin-bottom:2px}
+.why p{margin:4px 0 0;font-size:12.5px;line-height:1.35}
+.foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);user-select:text}
+.foot b{color:var(--head)}
+.warn{margin:0;padding:10px 14px;border-radius:12px;background:var(--cost2);color:var(--head);font-weight:700;font-size:14px}
+.why div.inv{border-color:var(--brand);background:var(--alt)}
+.why div.inv b{color:var(--brand)}
+details.adv summary{cursor:pointer;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);font-weight:700}
+.simple .adv-only{display:none!important}
+:root:not(.simple) .simple-only{display:none!important}
+.tag{font-size:12px;color:var(--muted);font-style:italic;margin:0}
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Norte Geolog · Simulador</div>
+  <h1>Caja del pozo: situación actual vs micro dog leg</h1>
+  <p class="sub">El mismo pozo con la sarta diseñada como hoy, o rediseñada con micro dog leg cada 0,2 m. Los parámetros de la derecha mueven los gráficos al instante; pase el mouse sobre cada gráfico para ver el detalle.</p>
+
+  <div class="grid">
+    <div class="stack">
+      <p class="warn" id="warn" hidden></p>
+      <div class="kpis">
+        <div class="kpi hl"><div class="v" id="kPay">–</div><div class="l">Payout del servicio</div></div>
+        <div class="kpi"><div class="v" id="kNet">–</div><div class="l">Ahorro al horizonte</div></div>
+        <div class="kpi"><div class="v" id="kInt">–</div><div class="l">Pullings evitados</div></div>
+        <div class="kpi"><div class="v" id="kDays">–</div><div class="l">Días de producción recuperados</div></div>
+      </div>
+
+      <div class="panel prop">
+        <h3>Dónde está el ahorro</h3>
+        <p class="idea">El micro dog leg cada 0,2 m muestra los tramos que un survey cada 30 m no ve. Con ese dato, el diseño de la sarta pone los centralizadores donde la varilla roza contra el tubing.</p>
+        <div class="why" id="why"></div>
+      </div>
+
+      <div class="panel prop">
+        <h3><span class="badge">A</span>Situación actual vs micro dog leg: <span id="aUnit">USD</span> vs días</h3>
+        <p class="idea">La caja acumulada del pozo en los dos escenarios: lo que vende (precio menos costo de extracción y regalías, con la declinación) menos pullings y días parados. La gris se frena en cada falla; la azul arranca abajo por el gyro, alcanza a la gris en el payout y desde ahí el verde es el ahorro.</p>
+        <svg id="chA" viewBox="0 0 760 372" role="img" aria-label="Caja acumulada del pozo: situación actual contra micro dog leg" style="cursor:crosshair"></svg>
+        <div class="legend">
+          <span><i style="background:var(--text);height:3px"></i>Situación actual</span>
+          <span><i style="background:var(--brand);height:3px"></i>Con micro dog leg</span>
+          <span><i style="background:var(--down);opacity:.4"></i>Inversión por recuperar</span>
+          <span><i style="background:var(--gain);opacity:.45"></i>Ahorro</span>
+        </div>
+      </div>
+
+      <div class="panel prop adv-only">
+        <h3><span class="badge">B</span>Lado a lado en <span id="bH">730</span> días</h3>
+        <p class="idea">Totales del período elegido en Horizonte, no anuales. Arriba, el dato que cambia todo: los días entre fallas antes y con la sarta rediseñada. Cada fila tiene su propia escala; a la derecha, la diferencia.</p>
+        <svg id="chB" viewBox="0 0 760 330" role="img" aria-label="Comparación por rubro" style="cursor:pointer"></svg>
+      </div>
+
+      <div class="panel prop adv-only">
+        <h3><span class="badge">C</span>Lo que cuesta vs lo que devuelve</h3>
+        <p class="idea">Arriba, la inversión: medir y rediseñar. Abajo, lo que el pozo devuelve: pullings evitados y producción recuperada. La diferencia es el ahorro.</p>
+        <svg id="chC" viewBox="0 0 760 250" role="img" aria-label="Costo y retorno del micro dog leg" style="cursor:pointer"></svg>
+      </div>
+      <p class="note adv-only">Caja = producción (con su declinación) × (precio − costo de extracción y regalías), menos pullings, energía eléctrica y la inversión. El gyro se baja por el tubing libre, sin varillas. En un pulling programado suma solo sus horas de equipo y producción parada; como intervención dedicada suma además un pulling completo y sus días parados.</p>
+      <div class="panel prop" id="infPanel">
+        <h3>Reciba el informe por mail</h3>
+        <p class="idea">Le mandamos estos resultados en PDF, con el gráfico y los datos que cargó, para que los comparta con su equipo.</p>
+        <form id="infForm" class="inf" novalidate>
+          <input id="infNombre" type="text" placeholder="Nombre" autocomplete="name" aria-label="Nombre">
+          <input id="infEmpresa" type="text" placeholder="Empresa" autocomplete="organization" aria-label="Empresa">
+          <input id="infMail" type="email" placeholder="Mail" autocomplete="email" aria-label="Mail" required>
+          <button type="submit" id="infBtn">Enviar informe</button>
+        </form>
+        <p class="note" id="infMsg" role="status" style="margin:8px 0 0"></p>
+      </div>
+    </div>
+
+    <aside class="side" aria-label="Parámetros">
+      <div class="panel">
+        <div class="seg" role="group" aria-label="Modo" style="margin:0 0 10px"><button id="mSimple" aria-pressed="true">Modo simple</button><button id="mAdv" aria-pressed="false">Avanzado</button></div>
+        <div class="field" style="margin-bottom:4px"><label for="h"><b>Horizonte</b><small>Días de producción</small></label>
+          <select id="h"><option value="180">180</option><option value="365">365</option><option value="730" selected>730</option><option value="1095">1.095</option><option value="1825">1.825</option></select></div>
+        <div class="seg adv-only" role="group" aria-label="Unidad"><button id="uUsd" aria-pressed="true">USD</button><button id="uDay" aria-pressed="false">Días de producción</button></div>
+      </div>
+      <div class="panel">
+        <h2>Pozo <span class="pill">Cliente</span></h2>
+        <div class="field"><label for="q">Producción<small>m³/d de petróleo, hoy</small></label><input id="q" type="number" min="0" step="0.5" value="2.5"></div>
+        <div class="field"><label for="dec">Declinación<small>% por año</small></label><input id="dec" type="number" min="0" max="90" step="1" value="15"></div>
+        <div class="field"><label for="p">Precio<small>USD/bbl</small></label><input id="p" type="number" min="0" step="1" value="95"></div>
+        <p class="note" style="margin:-2px 0 8px">Precargado: Brent USD 95,44/bbl, cierre del 27/11/2026. Cargue el precio que cobra su crudo; el Escalante cotiza con descuento sobre el Brent.</p>
+        <div class="field"><label for="lc">Costo de extracción y regalías<small>USD/bbl; se resta del precio</small></label><input id="lc" type="number" min="0" step="1" value="65"></div>
+        <div class="field"><label for="c">Costo por pulling<small>Equipo + materiales, USD</small></label><input id="c" type="number" min="0" step="500" value="30000"></div>
+        <div class="field"><label for="t1">Días entre fallas hoy</label><input id="t1" type="number" min="1" step="5" value="180"></div>
+        <div class="field"><label for="d">Días parados por falla<small>Incluye la espera del equipo</small></label><input id="d" type="number" min="0" step="0.5" value="10"></div>
+        <div class="field adv-only"><label for="rig">Equipo de pulling<small>USD/hora</small></label><input id="rig" type="number" min="0" step="10" value="200"></div>
+      </div>
+      <div class="panel adv-only">
+        <h2>Operación gyro <span class="pill">Norte Geolog</span></h2>
+        <label class="chk" for="modo"><input id="modo" type="checkbox"> <span><b>Pulling dedicado</b><small>Sacar varillas solo para medir. Sin tildar: se aprovecha un pulling programado, con el tubing libre.</small></span></label>
+        <div class="cmp" id="modoCmp"></div>
+        <div class="field"><label for="g">Servicio gyro<small>USD, valor de referencia; consulte cotización</small></label><input id="g" type="number" min="0" step="500" value="10000"></div>
+        <div class="field" style="grid-template-columns:1fr 150px"><label for="baja">Se baja con</label>
+          <select id="baja"><option value="sl" selected>Slickline</option><option value="pist">Cable de pistoneo (workover)</option></select></div>
+        <p class="note" id="dedNote" hidden style="margin:-2px 0 8px">Con pulling dedicado no hay cable de pistoneo: el equipo de pulling no tiene alambre, así que el gyro se baja con slickline.</p>
+        <div class="field" id="slRow"><label for="sl">Slickline<small>USD por operación</small></label><input id="sl" type="number" min="0" step="100" value="4000"></div>
+        <div class="field" id="pistRow" hidden><label for="pt">Tarifa de pistoneo<small>USD/hora, referencia</small></label><input id="pt" type="number" min="0" step="10" value="400"></div>
+        <p class="note" id="pistNote" hidden style="margin:-2px 0 8px">Sin slickline: Norte pone el registrador de profundidad y se pagan las horas de pistoneo al equipo (reemplaza la tarifa del pulling). El cable tiene que alcanzar la profundidad del pozo. Referencia: pozo de 2.000 m ≈ 6 h de corrida + 2 h pre + 1 h post.</p>
+        <div class="field"><label for="hr">Horas de corrida</label><input id="hr" type="number" min="0" step="1" value="12"></div>
+        <div class="field"><label for="pp">Horas pre y post<small>Según la operadora</small></label><input id="pp" type="number" min="0" step="1" value="6"></div>
+        <div class="calc" id="opCalc"></div>
+      </div>
+      <div class="panel">
+        <h2>Con micro dog leg</h2>
+        <div class="field"><label for="t2">Días entre fallas con sarta rediseñada</label><input id="t2" type="number" min="1" step="5" value="545"></div>
+        <p class="note" style="margin-top:0">Casos publicados: de 65 a más de 500 días; de pullings cada 2–3 meses a más de un año. El dato más representativo se mide con el tubing anclado y tensionado.</p>
+        <div class="field adv-only"><label for="rd">Diferencia de costo del rediseño<small>USD; reubicar centralizadores suele costar poco o nada</small></label><input id="rd" type="number" step="100" value="0"></div>
+        <div class="recs" id="recs"></div>
+        <p class="note simple-only" id="simpleOp"></p>
+      </div>
+      <details class="panel adv adv-only">
+        <summary>Ajustes finos: energía eléctrica</summary>
+        <p class="note" style="margin:6px 0 8px">Solo si hay datos medidos. Menos fricción varilla-tubing puede bajar el consumo del motor.</p>
+        <div class="field"><label for="kw">Consumo medio del motor<small>kW</small></label><input id="kw" type="number" min="0" step="1" value="20"></div>
+        <div class="field"><label for="tar">Tarifa<small>USD/kWh</small></label><input id="tar" type="number" min="0" step="0.01" value="0.08"></div>
+        <div class="field"><label for="ered">Menos consumo medido<small>%</small></label><input id="ered" type="number" min="0" max="100" step="1" value="0"></div>
+        <div class="calc" id="enCalc"></div>
+      </details>
+      <p class="tag">Valores de ejemplo: reemplácelos por los de su pozo.</p>
+    </aside>
+  </div>
+  <footer class="foot"><b>Norte Geolog</b> · nortegeolog.com · Lautaro Juaneda, Operaciones · lautaro@nortegeolog.com · +54 9 11 2166-2209</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>Math.max(0,parseFloat($(id).value)||0);
+let unit="usd",ST,GA,GB,GC;
+const es=(v,d=0)=>v.toLocaleString("es-AR",{maximumFractionDigits:d,minimumFractionDigits:d});
+function fmt(v,div){if(div!==1)return (v<0?"−":"")+es(Math.abs(v/div),Math.abs(v/div)<10?1:0)+" d";const a=Math.abs(v);return (v<0?"−":"")+"USD "+(a>=1e6?es(a/1e6,2)+" M":a>=1e4?es(a/1e3)+" k":es(a))}
+function axisLbl(v,div){if(div!==1)return es(v/div);const a=Math.abs(v);return (v<0?"−":"")+(a>=1e6?es(a/1e6,1)+"M":a>=1e3?es(a/1e3)+"k":es(a))}
+function nice(r){const p=Math.pow(10,Math.floor(Math.log10(r||1))),m=r/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+const C_=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+
+// Simulación diaria: el pozo produce T días, falla (pulling C, D días parado) y repite.
+function sim(H,T,D,C,pqx,up,e=0){
+  const inc=new Float64Array(H),out=new Float64Array(H),lost=new Float64Array(H),fails=[];
+  let stop=up?up.stopDays:0,prod=0,n=0,en=0;if(up)out[0]+=up.cost;
+  for(let t=0;t<H;t++){const pq=typeof pqx==="number"?pqx:(pqx[t]||0);let av=1;if(stop>0){const s=Math.min(stop,1);av-=s;stop-=s}
+    const need=T-prod;
+    if(av>0&&need<=av){inc[t]+=need*pq;prod=0;out[t]+=C;n++;fails.push(t);let rest=av-need;stop+=D;const s=Math.min(stop,rest);stop-=s;rest-=s;inc[t]+=rest*pq;prod+=rest}
+    else{inc[t]+=av*pq;prod+=av}
+    lost[t]=Math.max(0,pq-inc[t]);const ec=e*(pq?inc[t]/pq:av);out[t]+=ec;en+=ec}
+  return{inc,out,lost,n,fails,en};
+}
+const cums=a=>{const r=new Float64Array(a.length);let s=0;for(let i=0;i<a.length;i++){s+=a[i];r[i]=s}return r};
+function diffCurve(S,W){const d=new Float64Array(S.inc.length);let s=0;for(let t=0;t<d.length;t++){s+=(W.inc[t]-W.out[t])-(S.inc[t]-S.out[t]);d[t]=s}return d}
+
+function params(forceDed){
+  const ded=forceDed===undefined?$("modo").checked:forceDed,selPist=$("baja").value==="pist",pist=selPist&&!ded;
+  const Q=num("q"),P=num("p"),LC=num("lc"),M=Math.max(0,P-LC),DEC=Math.min(90,num("dec"))/100,pq=Q*6.2898*M,hrs=(selPist&&!pist)?18:num("hr")+num("pp"),days=hrs/24;
+  const RD=num("rd"),eS=num("kw")*24*num("tar"),eW=eS*(1-Math.min(100,num("ered"))/100);
+  const PT=num("pt"),G=num("g"),SL=pist?0:num("sl"),RIG=num("rig"),rigCost=pist?PT*hrs:RIG*hrs,C=num("c"),D=num("d");
+  const PD=ded?C:0,stopDays=days+(ded?D:0);
+  const H_=+$("h").value,kd=DEC>0?-Math.log(1-DEC)/365:0,pqa=new Float64Array(H_);for(let t=0;t<H_;t++)pqa[t]=pq*Math.exp(-kd*t);
+  return{Q,P,LC,M,DEC,pqa,pq,C,T1:Math.max(1,num("t1")),D,RIG,G,SL,hrs,days:stopDays,gyroDays:days,rigCost,pist,PT,PD,RD,eS,eW,ded,opCost:Math.max(0,G+SL+rigCost+PD+RD),T2:Math.max(1,num("t2")),H:+$("h").value};
+}
+
+// Recomendaciones de "días entre fallas con micro dog leg" para los parámetros cargados
+function recommend(p){
+  const S=sim(p.H,p.T1,p.D,p.C,p.pqa,null,p.eS),up={cost:p.opCost,stopDays:p.days};
+  let zero=null,always=null;
+  for(let T2=p.T1;T2<=p.H+1;T2+=(T2<p.T1+200?1:5)){
+    const d=diffCurve(S,sim(p.H,T2,p.D,p.C,p.pqa,up,p.eW));
+    if(zero===null&&d[p.H-1]>=0)zero=T2;
+    let crossed=false,ok=true;for(let t=0;t<p.H;t++){if(d[t]>=0)crossed=true;else if(crossed){ok=false;break}}
+    if(always===null&&crossed&&ok){always=T2;break}
+  }
+  return{zero,always,mid:(zero!==null&&always!==null&&always-zero>4)?Math.round((zero+always)/2):null};
+}
+function renderRecs(r){
+  const box=$("recs"),cur=num("t2");let h="";
+  if(r.zero===null){box.innerHTML=`<p class="note">Con estos parámetros el servicio no se paga en ${es(+$("h").value)} días: suba el horizonte o revise costos.</p>`;return}
+  const row=(k,txt,v)=>`<button class="rec" data-v="${v}" aria-pressed="${cur===v}"><span><span class="k">${k}</span>${txt}</span><b>${es(v)} d</b></button>`;
+  h+=row("Mínimo para salir hecho","Al horizonte, el ahorro es cero",r.zero);
+  if(r.mid)h+=row("Gana y pierde, a la larga gana","Algún pulling la baja de nuevo, pero cierra arriba",r.mid);
+  if(r.always)h+=row("Siempre gana","Desde el payout no vuelve a perder",r.always);
+  box.innerHTML=`<p class="note" style="margin:0;font-weight:700;color:var(--head)">Recomendación con estos parámetros</p>`+h;
+  box.querySelectorAll(".rec").forEach(b=>b.onclick=()=>{$("t2").value=b.dataset.v;calc(false)});
+}
+
+function calc(rec=true){
+  const p=params();
+  $("simpleOp").innerHTML=`Ya incluye la operación gyro (<b>${fmt(p.opCost,1)}</b>, valor de referencia, ${es(p.hrs)} h de pozo parado) y ${es(p.D,p.D%1?1:0)} días parados por falla. Se ajustan en <b>Avanzado</b>.`;
+  $("opCalc").innerHTML=`Operación gyro: <b>${es(p.hrs)} h</b> · servicio ${fmt(p.G,1)} + ${p.pist?"":"slickline "+fmt(p.SL,1)+" +"} ${p.pist?"pistoneo "+es(p.hrs)+" h × "+fmt(p.PT,1)+"/h = "+fmt(p.rigCost,1):"equipo "+(p.RIG?fmt(p.rigCost,1):"<b style='color:var(--down)'>falta tarifa</b>")}${p.ded?" + pulling dedicado "+fmt(p.PD,1):""}${p.RD?" + rediseño "+fmt(p.RD,1):""} = <b>${fmt(p.opCost,1)}</b>, más ${es(p.days,2)} d sin producir (${fmt(p.days*p.pq,1)})`;
+  $("enCalc").innerHTML=`Energía hoy: <b>${fmt(p.eS,1)}/d</b> · con micro dog leg: ${fmt(p.eW,1)}/d · ahorro ${fmt((p.eS-p.eW)*365,1)}/año`;
+  const S=sim(p.H,p.T1,p.D,p.C,p.pqa,null,p.eS),W=sim(p.H,p.T2,p.D,p.C,p.pqa,{cost:p.opCost,stopDays:p.days},p.eW);
+  const d=diffCurve(S,W);
+  { const res=q=>{const dd=diffCurve(S,sim(q.H,q.T2,q.D,q.C,q.pqa,{cost:q.opCost,stopDays:q.days},q.eW));let py=null;for(let t=1;t<q.H;t++){if(dd[t]>=0){py=t;break}}return{net:dd[q.H-1],pay:py,cost:q.opCost,days:q.days}};
+    const a=res(params(false)),b=res(params(true)),dv=unit==="usd"?1:(p.pq||1),pp=v=>v===null?"no se paga":"día "+v;
+    $("modoCmp").innerHTML=`<div class="${p.ded?"":"on"}"><span>Pulling programado</span><b>${fmt(a.net,dv)}</b><small>payout ${pp(a.pay)}</small></div><div class="${p.ded?"on":""}"><span>Pulling dedicado</span><b>${fmt(b.net,dv)}</b><small>payout ${pp(b.pay)}</small></div><p>Aprovechar un pulling programado ahorra <b>${fmt(b.cost-a.cost,1)}</b> de pulling y <b>${es(b.days-a.days,(b.days-a.days)%1?1:0)} d</b> de producción (${fmt((b.days-a.days)*p.pq,1)}): en total <b>${fmt(a.net-b.net,dv)}</b> más de ahorro.</p>`; }
+  let pay=null;for(let t=1;t<p.H;t++){if(d[t]>=0){pay=t;break}}
+  const div=unit==="usd"?1:(p.pq||1);
+  const lostS=S.lost.reduce((a,b)=>a+b,0),lostW=S.lost.length?W.lost.reduce((a,b)=>a+b,0):0,gyroLost=Math.min(p.days,p.H)*p.pq;
+  ST={...p,S,W,d,pay,div,lostS,lostW,gyroLost,netS:cums(S.inc.map((v,i)=>v-S.out[i]))[p.H-1],netW:cums(W.inc.map((v,i)=>v-W.out[i]))[p.H-1]};
+  $("kPay").textContent=pay===null?"> "+es(p.H)+" d":"día "+pay;
+  $("kNet").textContent=fmt(d[p.H-1],div);
+  $("kInt").textContent=S.n-W.n;
+  $("kDays").textContent=p.pq?es((lostS-lostW)/p.pq,1):"–";
+  $("aUnit").textContent=unit==="usd"?"USD":"días de producción";
+  drawA();drawB();drawC();
+  { const PS=p.pq?S.inc.reduce((a,b)=>a+b,0)/p.pq:0,PW=p.pq?W.inc.reduce((a,b)=>a+b,0)/p.pq:0,pull=(S.n-W.n)*p.C,prod=lostS-(lostW-gyroLost)-p.eS*(PW-PS),en=(p.eS-p.eW)*PW;
+    $("why").innerHTML=`<div><span>Menos pullings</span><b>${fmt(pull,div)}</b><p>${S.n-W.n} intervenciones evitadas: menos roce, menos varillas y tubing rotos.</p></div>`+
+    `<div><span>Más producción</span><b>${fmt(prod,div)}</b><p>${es(PW-PS,1)} días más con el pozo produciendo (neto de energía).</p></div>`+
+    (num("ered")>0?`<div><span>Menos energía</span><b>${fmt(en,div)}</b><p>Menos fricción varilla-tubing: ${es(num("ered"))} % menos consumo medido.</p></div>`:`<div><span>Menos energía</span><b>a medir</b><p>Menos fricción, menos consumo del motor: se mide en el piloto.</p></div>`)+
+    `<div class="inv"><span>Inversión</span><b>${fmt(p.opCost+gyroLost,div)}</b><p>Operación gyro${p.RD>0?" y rediseño de sarta ("+fmt(p.RD,1)+")":""}. ${pay!==null?"Se recupera el día "+pay+".":""}</p></div>`;
+    const w=[];if(!p.Q)w.push("producción");if(!p.M)w.push("un precio mayor al costo de extracción");
+    $("warn").hidden=!w.length;$("warn").textContent=w.length?"Falta cargar "+w.join(" y ")+": sin venta de petróleo el ahorro mostrado es solo de pullings y no refleja un pozo real.":""; }
+  if(rec)renderRecs(recommend(p));else $("recs").querySelectorAll(".rec").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===p.T2)));
+}
+
+/* ---------- A: caja acumulada de los dos escenarios ---------- */
+function curvesA(){
+  const {S,W}=ST;
+  return {cs:cums(S.inc.map((v,i)=>v-S.out[i])),cw:cums(W.inc.map((v,i)=>v-W.out[i]))};
+}
+function drawA(){
+  const {H,div,S,W,pay,opCost,C,D}=ST,{cs,cw}=curvesA(),Wd=760,L=74,R=132,T=18,B=330;
+  const mn=Math.min(0,...cs,...cw),mx=Math.max(...cs,...cw,1),pad=(mx-mn)*.06,lo=mn-pad,span=(mx-lo)*1.05||1;
+  const x=t=>L+(Wd-L-R)*t/(H-1),y=v=>T+(B-T)*(1-(v-lo)/span);
+  let g="";const st=nice(span/div/5)*div;
+  for(let v=Math.ceil(lo/st)*st;v<=lo+span;v+=st)g+=`<line x1="${L}" x2="${Wd-R}" y1="${y(v)}" y2="${y(v)}" stroke="${Math.abs(v)<1e-6?C_('--muted'):C_('--line')}" stroke-width="${Math.abs(v)<1e-6?1.3:1}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="${C_('--muted')}">${axisLbl(v,div)}</text>`;
+  g+=`<text transform="translate(13 ${(T+B)/2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="${C_('--text')}">Caja acumulada del pozo (${div===1?"USD":"días"})</text>`;
+  // relleno: rojo mientras la inversión no se recupera, verde cuando micro dog leg queda arriba
+  const band=(f)=>{let p="";for(let t=0;t<H-1;t++){const a=cs[t],b=cw[t];if(!f(a,b))continue;p+=`M${x(t).toFixed(1)} ${y(Math.max(a,b)).toFixed(1)}H${x(t+1).toFixed(1)}V${y(Math.min(a,b)).toFixed(1)}H${x(t).toFixed(1)}Z`}return p};
+  g+=`<path d="${band((a,b)=>b>a)}" fill="${C_('--gain')}" opacity=".28"/><path d="${band((a,b)=>a>b)}" fill="${C_('--down')}" opacity=".22"/>`;
+  const line=(a,o)=>{let p="M"+x(0).toFixed(1)+" "+y(o?0:a[0]).toFixed(1);if(o)p+="L"+x(0).toFixed(1)+" "+y(a[0]).toFixed(1);for(let t=1;t<H;t++)p+="L"+x(t).toFixed(1)+" "+y(a[t]).toFixed(1);return p};
+  g+=`<path d="${line(cs)}" fill="none" stroke="${C_('--text')}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  g+=`<path d="${line(cw,true)}" fill="none" stroke="${C_('--brand')}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  g+=`<text x="${x(0)+26}" y="${y(cw[0])+4}" font-size="11.5" font-weight="700" fill="${C_('--down')}">inversión en el gyro (${fmt(-opCost,div)})</text>`;
+  if(S.fails.length){const f=S.fails[0],tb=Math.min(H-1,f+Math.round(D)),yf=y(cs[tb]);if(yf+34<B)g+=`<text x="${x(f)+5}" y="${yf+15}" font-size="11.5" fill="${C_('--muted')}"><tspan x="${x(f)+5}">falla: pulling ${fmt(-C,div)}</tspan><tspan x="${x(f)+5}" dy="14">+ ${es(D,D%1?1:0)} días parado sin vender</tspan></text>`}
+  const xe=Wd-R,ya=y(cs[H-1]),yw=y(cw[H-1]),sep=Math.max(0,34-Math.abs(ya-yw))/2,up=yw<=ya;
+  const yB=up?yw-sep:yw+sep,yS=up?ya+sep:ya-sep;
+  g+=`<text x="${xe+8}" y="${yB-2}" font-size="12.5" font-weight="700" fill="${C_('--brand')}">Con micro dog leg</text><text x="${xe+8}" y="${yB+12}" font-size="11.5" fill="${C_('--muted')}">${W.n} falla${W.n===1?"":"s"} en ${es(H)} días</text>`;
+  g+=`<text x="${xe+8}" y="${yS+6}" font-size="12.5" font-weight="700" fill="${C_('--text')}">Situación actual</text><text x="${xe+8}" y="${yS+20}" font-size="11.5" fill="${C_('--muted')}">${S.n} falla${S.n===1?"":"s"} en ${es(H)} días</text>`;
+  const net=cw[H-1]-cs[H-1],evs=[...S.fails,...W.fails];let ta=Math.round(H*.77),bg=-1;for(let t=Math.max(pay??0,Math.round(H*.25));t<H-Math.round(H*.12);t++){if(evs.some(f=>t>f-H*.05&&t<f+H*.06))continue;const gp=y(cs[t])-y(cw[t]);if(gp>bg){bg=gp;ta=t}}const ym=(y(cw[ta])+y(cs[ta]))/2;
+  if(net>0&&Math.abs(y(cw[ta])-y(cs[ta]))>62)g+=`<text x="${x(ta)}" y="${ym-3}" text-anchor="middle" font-size="16" font-weight="700" fill="${C_('--gain')}">Ahorro</text><text x="${x(ta)}" y="${ym+16}" text-anchor="middle" font-size="16" font-weight="700" fill="${C_('--gain')}">+${fmt(net,div)}</text>`;
+  else g+=`<text x="${xe+8}" y="${Math.max(yS,yB)+46}" font-size="15" font-weight="700" fill="${C_(net>=0?'--gain':'--down')}">${net>=0?"Ahorro":"Pérdida"}</text><text x="${xe+8}" y="${Math.max(yS,yB)+64}" font-size="15" font-weight="700" fill="${C_(net>=0?'--gain':'--down')}">${net>=0?"+":""}${fmt(Math.abs(net),div)}</text>`;
+  const xs=nice(H/6);for(let t=0;t<H;t+=xs)g+=`<text x="${x(t)}" y="${B+16}" text-anchor="middle" font-size="12" fill="${C_('--muted')}">${t}</text>`;
+  g+=`<text x="${(L+Wd-R)/2}" y="${B+36}" text-anchor="middle" font-size="12.5" fill="${C_('--text')}">Días</text>`;
+  $("chA").innerHTML=g+`<g id="hovA"></g>`;GA={x,y,L,R,Wd,T,B,cs,cw};
+}
+
+/* ---------- B: comparación por rubro ---------- */
+function drawB(){
+  const {S,W,D,C,div,lostS,lostW,opCost,days,netS,netW,T1,T2,H}=ST;
+  // [nombre, actual, micro dog leg, tipo, explicación, qué es mejor: "up" | "down" | "inv"]
+  const rows=[
+    ["Días entre fallas",T1,T2,"d","Dato de entrada: cada cuántos días falla el pozo","up"],
+    ["Pullings",S.n,W.n,"n","Cantidad de intervenciones en "+es(H)+" días","down"],
+    ["Días parados",S.n*D,W.n*D+days,"d","Pullings × días parados; con micro dog leg suma las horas del gyro","down"],
+    ["Gasto en pullings",S.n*C,W.n*C,"$","Pullings × costo por pulling","down"],
+    ["Venta perdida",lostS,lostW,"$","Días sin producir × P×Q","down"],
+    ...(num("ered")>0?[["Energía eléctrica",S.en,W.en,"$","kW × 24 h × tarifa en días produciendo","down"]]:[]),
+    ["Inversión",0,opCost,"$","Servicio + bajada + equipo"+(ST.RD?" + rediseño":""),"inv"],
+    ["Caja del pozo",netS,netW,"$","Venta de petróleo − pullings − energía − inversión","up"]];
+  const Wd=760,L=170,R=200,rh=52,bh=15,top0=30;let g="";
+  const val=(v,k)=>k==="n"?es(v):k==="d"?es(v,v%1?1:0)+" d":fmt(v,div);
+  g+=`<text x="${L}" y="14" font-size="12.5" fill="${C_('--muted')}"><tspan fill="${C_('--now')}">■</tspan> Situación actual   <tspan fill="${C_('--brand')}">■</tspan> Con micro dog leg</text><text x="${Wd-8}" y="14" text-anchor="end" font-size="12.5" font-weight="700" fill="${C_('--muted')}">Diferencia</text>`;
+  rows.forEach(([name,a,b,k,how,better],i)=>{
+    const top=top0+i*rh,mx=Math.max(a,b,1e-9),w=v=>Math.max(v>0?2:0,(Wd-L-R)*v/mx),last=i===rows.length-1,first=i===0;
+    if(last||first)g+=`<rect x="0" y="${top-6}" width="${Wd}" height="${rh-2}" rx="8" fill="${C_('--alt')}"/>`;
+    g+=`<text x="${L-12}" y="${top+bh+6}" text-anchor="end" font-size="14" font-weight="${last||first?700:400}" fill="${C_('--head')}">${name}</text>`;
+    g+=`<rect x="${L}" y="${top}" width="${w(a)}" height="${bh}" rx="3" fill="${C_('--now')}"/><text x="${L+w(a)+6}" y="${top+12}" font-size="12.5" fill="${C_('--text')}">${val(a,k)}</text>`;
+    g+=`<rect x="${L}" y="${top+bh+4}" width="${w(b)}" height="${bh}" rx="3" fill="${C_('--brand')}"/><text x="${L+w(b)+6}" y="${top+bh+16}" font-size="12.5" font-weight="700" fill="${C_('--head')}">${val(b,k)}</text>`;
+    const dif=b-a,good=better==="up"?dif>=0:dif<=0,col=better==="inv"?'--brand':(dif===0?'--muted':(good?'--gain':'--down'));
+    const txt=first?(a>0?"× "+es(b/a,1):"–"):(dif>0?"+":"")+val(dif,k);
+    g+=`<text x="${Wd-8}" y="${top+bh+7}" text-anchor="end" font-size="15" font-weight="700" fill="${C_(col)}">${txt}</text>`;
+  });
+  $("chB").innerHTML=g+`<g id="hovB"></g>`;GB={rows,rh,L,Wd,val,top0};
+  $("chB").setAttribute("viewBox",`0 0 760 ${top0+rows.length*rh}`);
+  $("bH").textContent=es(H);
+}
+
+/* ---------- C: lo que cuesta vs lo que devuelve ---------- */
+function drawC(){
+  const {S,W,C,G,SL,rigCost,gyroLost,lostS,lostW,div,hrs,pq}=ST;
+  const PS=pq?S.inc.reduce((a,b)=>a+b,0)/pq:0,PW=pq?W.inc.reduce((a,b)=>a+b,0)/pq:0,pull=(S.n-W.n)*C,prod=lostS-(lostW-gyroLost)-ST.eS*(PW-PS),enS=(ST.eS-ST.eW)*PW;
+  const cost=[["Servicio gyro",G,"--brand","Servicio Norte Geolog, promedio"],["Slickline",SL,"--light","Una operación de slickline"],[ST.pist?"Horas de pistoneo":"Equipo",rigCost,"--mid",ST.pist?es(hrs)+" h de pistoneo × "+fmt(ST.PT,1)+"/h":es(hrs)+" h de equipo × "+fmt(ST.RIG,1)+"/h"],["Pulling dedicado",ST.PD,"--down","Sacar y bajar varillas solo para medir"],["Rediseño de sarta",ST.RD,"--cost2","Diferencia de costo de reubicar centralizadores"],["Producción parada",gyroLost,"--now",es(ST.days,2)+" d sin producir × P×Q"]];
+  const back=[["Pullings evitados",pull,"--gain",(S.n-W.n)+" pullings × "+fmt(C,1)],["Producción recuperada",prod,"--gain2",es(PW-PS,1)+" días más produciendo × P×Q "+fmt(pq,1)+"/d, neto de energía"],["Energía ahorrada",enS,"--gain3","Menos fricción varilla-tubing: "+es(num("ered"))+" % menos consumo del motor"]];
+  const fix=a=>a.map(s=>[s[0],Math.max(0,s[1]),s[2],s[3]]);
+  const cs=fix(cost),bs=fix(back),tc=cs.reduce((a,s)=>a+s[1],0),tb=bs.reduce((a,s)=>a+s[1],0);
+  const Wd=760,L=130,R=20,mx=Math.max(tc,tb,1),sc=(Wd-L-R)/mx,bh=46;let g="",segs=[];
+  const cut=L+tc*sc;const bar=(arr,yy,label,tot,col)=>{let xx=L;
+    g+=`<text x="${L-12}" y="${yy+20}" text-anchor="end" font-size="15" font-weight="700" fill="${C_('--head')}">${label}</text><text x="${L-12}" y="${yy+38}" text-anchor="end" font-size="13" font-weight="700" fill="${C_(col)}">${fmt(tot,div)}</text>`;
+    arr.forEach(s=>{const w=s[1]*sc;if(w<=0)return;segs.push({x:xx,y:yy,w,h:bh,s});
+      g+=`<rect x="${xx}" y="${yy}" width="${w}" height="${bh}" fill="${C_(s[2])}" stroke="${C_('--card')}" stroke-width="1.5"/>`;
+      const tx=(xx<cut&&xx+w>cut)?cut+8:xx+8;if(xx+w-tx>90)g+=`<text x="${tx}" y="${yy+19}" font-size="12.5" font-weight="700" fill="#fff">${s[0]}</text><text x="${tx}" y="${yy+36}" font-size="12.5" fill="#fff">${fmt(s[1],div)}</text>`;
+      xx+=w});};
+  bar(cs,14,"Inversión",tc,'--brand');{let k=0;cs.forEach(s=>{if(s[1]<=0)return;const t=`${s[0]} ${fmt(s[1],div)}`,lx=cut+14+(k%2)*230,ly=10+Math.floor(k/2)*17;g+=`<rect x="${lx}" y="${ly}" width="10" height="10" rx="2" fill="${C_(s[2])}"/><text x="${lx+14}" y="${ly+9}" font-size="12.5" fill="${C_('--text')}">${t}</text>`;k++;});}bar(bs,82,"Devuelve",tb,'--gain');
+  const net=tb-tc,ratio=tc>0?tb/tc:0;
+  g+=`<line x1="${L+tc*sc}" x2="${L+tc*sc}" y1="10" y2="134" stroke="${C_('--head')}" stroke-dasharray="3 3"/>`;
+  if(net>0)g+=`<path d="M${L+tc*sc} 146h${net*sc}" stroke="${C_('--gain')}" stroke-width="3"/><text x="${L+tc*sc+net*sc/2}" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="${C_('--gain')}">Ahorro ${fmt(net,div)}</text>`;
+  g+=`<text x="${L}" y="210" font-size="30" font-weight="700" fill="${C_('--head')}">${ratio?"× "+es(ratio,1):"–"}</text><text x="${L+90}" y="203" font-size="14" fill="${C_('--text')}">Por cada USD 1 puesto en la operación gyro,</text><text x="${L+90}" y="221" font-size="14" fill="${C_('--text')}">el pozo devuelve USD ${ratio?es(ratio,1):"–"} en el horizonte elegido.</text>`;
+  $("chC").innerHTML=g+`<g id="hovC"></g>`;GC={segs,Wd};
+}
+
+/* ---------- hover ---------- */
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function tip(x,y,lines,W,Hh){
+  const w=Math.max(...lines.map(l=>l.t.length*(l.b?7.3:6.6)))+22,h=lines.length*18+14;
+  let bx=x+14;if(bx+w>W-4)bx=x-14-w;if(bx<4)bx=4;const by=Math.max(4,Math.min(y-h/2,Hh-h-4));
+  let g=`<rect x="${bx}" y="${by}" width="${w}" height="${h}" rx="8" fill="${C_('--card')}" stroke="${C_('--line')}" filter="drop-shadow(0 2px 6px rgba(14,42,71,.18))"/>`;
+  lines.forEach((l,i)=>g+=`<text x="${bx+11}" y="${by+22+i*18}" font-size="${l.b?13.5:12.5}" font-weight="${l.b?700:400}" fill="${l.c?C_(l.c):C_('--text')}">${l.t}</text>`);
+  return g;
+}
+function hovA(e){
+  const s=$("chA"),pt=svgPt(s,e),{x,y,L,R,Wd,T,B,cs,cw}=GA,{H,div,S,W,pay}=ST;
+  let t=Math.round((pt.x-L)/(Wd-L-R)*(H-1));t=Math.max(0,Math.min(H-1,t));
+  const ev=[0,...S.fails,...W.fails];if(pay!==null)ev.push(pay);
+  const near=ev.reduce((a,b)=>Math.abs(b-t)<Math.abs(a-t)?b:a,ev[0]);if(Math.abs(near-t)<=H/70)t=near;
+  const df=cw[t]-cs[t];
+  const lines=[{t:"Día "+t,b:1},{t:"Situación actual: "+fmt(cs[t],div)},{t:"Con micro dog leg: "+fmt(cw[t],div),c:'--brand'},{t:(df>=0?"Ahorro hasta acá: +":"Inversión por recuperar: ")+fmt(Math.abs(df),div),c:df>=0?'--gain':'--down',b:1}];
+  if(t===0)lines.push({t:"Operación gyro: "+fmt(ST.opCost,div)+" y "+es(ST.days,2)+" d sin producir"});
+  if(S.fails.includes(t))lines.push({t:"Situación actual: pulling + "+es(ST.D,1)+" d parado"},{t:"Con micro dog leg el pozo sigue produciendo",c:'--gain'});
+  if(W.fails.includes(t))lines.push({t:"Con micro dog leg también hay pulling",c:'--down'},{t:"(cada "+es(ST.T2)+" d en vez de cada "+es(ST.T1)+" d)"});
+  if(t===pay)lines.push({t:"Payout: acá se recupera el gyro",c:'--mid',b:1});
+  const X=x(t);
+  $("hovA").innerHTML=`<line x1="${X}" x2="${X}" y1="${T}" y2="${B}" stroke="${C_('--head')}" stroke-opacity=".35"/><circle cx="${X}" cy="${y(cs[t])}" r="5" fill="${C_('--card')}" stroke="${C_('--text')}" stroke-width="2.2"/><circle cx="${X}" cy="${y(cw[t])}" r="5" fill="${C_('--card')}" stroke="${C_('--brand')}" stroke-width="2.2"/>`+tip(X,(y(cs[t])+y(cw[t]))/2,lines,Wd,B);
+}
+function hovB(e){
+  const s=$("chB"),pt=svgPt(s,e),g=GB,i=Math.floor((pt.y-g.top0+6)/g.rh);if(i<0||i>=g.rows.length){$("hovB").innerHTML="";return}
+  const [name,a,b,k,how,better]=g.rows[i],dif=b-a,good=better==="up"?dif>=0:dif<=0;
+  const lines=[{t:name,b:1},{t:"Situación actual: "+g.val(a,k)},{t:"Con micro dog leg: "+g.val(b,k)},{t:"Diferencia: "+(dif>0?"+":"")+g.val(dif,k),b:1,c:better==="inv"?'--brand':(good?'--gain':'--down')},{t:how}];
+  $("hovB").innerHTML=`<rect x="2" y="${g.top0-6+i*g.rh}" width="${g.Wd-4}" height="${g.rh-2}" rx="8" fill="none" stroke="${C_('--brand')}" stroke-width="1.5"/>`+tip(Math.min(pt.x,g.Wd-260),pt.y,lines,g.Wd,g.top0+g.rows.length*g.rh);
+}
+function hovC(e){
+  const s=$("chC"),pt=svgPt(s,e),hit=GC.segs.find(q=>pt.x>=q.x&&pt.x<=q.x+q.w&&pt.y>=q.y&&pt.y<=q.y+q.h);
+  if(!hit){$("hovC").innerHTML="";return}
+  $("hovC").innerHTML=`<rect x="${hit.x}" y="${hit.y}" width="${hit.w}" height="${hit.h}" fill="none" stroke="${C_('--head')}" stroke-width="2"/>`+tip(pt.x,hit.y+hit.h+30,[{t:hit.s[0]+": "+fmt(hit.s[1],ST.div),b:1},{t:hit.s[3]}],GC.Wd,250);
+}
+[["chA",hovA],["chB",hovB],["chC",hovC]].forEach(([id,f])=>{const el=$(id);el.addEventListener("pointermove",f);el.addEventListener("pointerdown",f);el.addEventListener("pointerleave",()=>{const h=$(id.replace("ch","hov"));if(h)h.innerHTML=""})});
+
+["q","p","lc","dec","c","t1","d","rig","g","sl","hr","pp","h","rd","kw","tar","ered"].forEach(id=>$(id).addEventListener("input",()=>calc(true)));
+$("modo").addEventListener("change",()=>{const d=$("modo").checked,o=$("baja").querySelector('option[value="pist"]');o.disabled=d;$("dedNote").hidden=!d;if(d&&$("baja").value==="pist"){$("baja").value="sl";$("baja").dispatchEvent(new Event("change"));return}calc(true)});
+function setMode(simple){document.documentElement.classList.toggle("simple",simple);$("mSimple").setAttribute("aria-pressed",String(simple));$("mAdv").setAttribute("aria-pressed",String(!simple));try{localStorage.setItem("ngModo",simple?"s":"a")}catch(e){}}
+$("mSimple").onclick=()=>setMode(true);$("mAdv").onclick=()=>{setMode(false);calc(false)};
+{let m="s";try{m=localStorage.getItem("ngModo")||"s"}catch(e){}setMode(m!=="a")}
+$("baja").addEventListener("change",()=>{const pi=$("baja").value==="pist";$("slRow").hidden=pi;$("pistNote").hidden=!pi;$("pistRow").hidden=!pi;$("hr").value=pi?6:12;$("pp").value=pi?3:6;calc(true)});
+$("pt").addEventListener("input",()=>calc(true));
+$("t2").addEventListener("input",()=>calc(false));
+$("uUsd").onclick=()=>{unit="usd";$("uUsd").setAttribute("aria-pressed","true");$("uDay").setAttribute("aria-pressed","false");calc(false)};
+$("uDay").onclick=()=>{unit="day";$("uDay").setAttribute("aria-pressed","true");$("uUsd").setAttribute("aria-pressed","false");calc(false)};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>calc(false));
+calc(true);
+
+/* ---------- informe por mail ---------- */
+const INFORME_URL="https://script.google.com/macros/s/AKfycbztYP1JcsZYTi_5pBrw42wESdM3AjBHJRUT2_XkacHEUYb9w_jy099e9-045yw9syacxg/exec";
+function chartPng(){const de=document.documentElement,th=de.getAttribute("data-theme");de.setAttribute("data-theme","light");drawA();
+  const done=v=>{if(th===null)de.removeAttribute("data-theme");else de.setAttribute("data-theme",th);drawA();return v};
+  return new Promise(res0=>{const res=v=>res0(done(v));try{
+  const src=$("chA"),c=src.cloneNode(true),W=1520,H=Math.round(W*372/760);
+  c.setAttribute("width",W);c.setAttribute("height",H);c.setAttribute("xmlns","http://www.w3.org/2000/svg");
+  c.setAttribute("font-family","Arial, Helvetica, sans-serif");c.removeAttribute("style");
+  const bg=document.createElementNS("http://www.w3.org/2000/svg","rect");bg.setAttribute("width","100%");bg.setAttribute("height","100%");bg.setAttribute("fill","#ffffff");c.insertBefore(bg,c.firstChild);
+  const h=c.querySelector("#hovA");if(h)h.remove();
+  const img=new Image();img.onload=()=>{const cv=document.createElement("canvas");cv.width=W;cv.height=H;cv.getContext("2d").drawImage(img,0,0,W,H);res(cv.toDataURL("image/png"))};
+  img.onerror=()=>res(null);img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(c));
+}catch(e){res(null)}})}
+$("infForm").addEventListener("submit",async ev=>{
+  ev.preventDefault();const msg=$("infMsg"),btn=$("infBtn"),mail=$("infMail").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){msg.textContent="Revise el mail.";$("infMail").focus();return}
+  if(!INFORME_URL){msg.textContent="El envío de informes se habilita en breve.";return}
+  btn.disabled=true;msg.textContent="Enviando…";
+  const was=unit;if(unit!=="usd"){unit="usd";calc(false)}
+  const S=ST,cs=cums(S.S.inc.map((v,i)=>v-S.S.out[i])),cw=cums(S.W.inc.map((v,i)=>v-S.W.out[i]));
+  const d={nombre:$("infNombre").value.trim(),empresa:$("infEmpresa").value.trim(),mail,
+    q:S.Q,p:S.P,lc:S.LC,dec:Math.round(S.DEC*100),margen:S.M,c:S.C,t1:S.T1,t2:S.T2,dpar:S.D,h:S.H,modo:S.ded?"Pulling dedicado":"Pulling programado",bajada:S.pist?"Cable de pistoneo":"Slickline",
+    opCost:Math.round(S.opCost),payout:S.pay,ganancia:Math.round(S.d[S.H-1]),nS:S.S.n,nW:S.W.n,cajaS:Math.round(cs[S.H-1]),cajaW:Math.round(cw[S.H-1]),grafico:await chartPng()};
+  if(was!=="usd"){unit=was;calc(false)}
+  try{const r=await fetch(INFORME_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(r=>r.json());
+    msg.textContent=r.ok?"Listo: le enviamos el informe a "+mail+".":"No se pudo enviar: "+(r.error||"intente de nuevo.")}
+  catch(e){msg.textContent="No se pudo enviar. Intente de nuevo en unos minutos."}
+  btn.disabled=false;
+});
+</script>
+
+</body>
+</html>
