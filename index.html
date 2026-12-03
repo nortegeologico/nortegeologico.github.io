@@ -674,7 +674,7 @@ function build(){if(!pg.classList.contains('on'))return;const W=pg.clientWidth,H
  head.innerHTML=`<path d="M${xv-14} ${y0} H${xv+14} M${xv-9} ${y0-8} H${xv+9} V${y0} H${xv-9}Z"></path>`;
  const L=plan.getTotalLength(),Lv=(yk-y0)+Math.PI*R/2;G={xv,y0,yk,yL,R,xe,L,Lv,sc,sm,lab:margin>=120};update()}
 function ptAt(l){return plan.getPointAtLength(Math.max(0,Math.min(G.L,l)))}
-function update(){if(!G||!pg.classList.contains('on'))return;const top=pg.getBoundingClientRect().top+scrollY,vh=innerHeight,maxS=Math.max(1,document.documentElement.scrollHeight-vh),sy=scrollY;
+function update(){if(!G||!pg.classList.contains('on'))return;const V=window.visualViewport,sy=V?V.pageTop:scrollY,vh=V?V.height:innerHeight,top=pg.getBoundingClientRect().top+scrollY,maxS=Math.max(1,document.documentElement.scrollHeight-vh);
  const yLd=G.yL+top;let s2=Math.min(maxS,yLd-vh*0.35),s1=Math.min(maxS-60,yLd-vh*0.75);if(s2-s1<150)s1=Math.max(1,s2-150);s1=Math.max(1,s1);const d=Math.max(1,s2-s1);let l;
  if(sy<=s1){const s=sy/s1;let rEnd=(G.yL+top-s1)/vh;rEnd=Math.max(0.3,Math.min(0.95,rEnd));const r=0.55+(rEnd-0.55)*s;const ty=sy+vh*r-top;
   if(ty<=G.yk)l=Math.max(0,ty-G.y0);else{let lo=G.yk-G.y0,hi=G.Lv;for(let i=0;i<22;i++){const m=(lo+hi)/2;ptAt(m).y<ty?lo=m:hi=m}l=lo}l=Math.min(l,G.Lv)}
@@ -685,7 +685,7 @@ function update(){if(!G||!pg.classList.contains('on'))return;const top=pg.getBou
  const inc=l<=G.yk-G.y0?0:l>=G.Lv?90:(l-(G.yk-G.y0))/(Math.PI*G.R/2)*90,md=Math.round(l/G.Lv*3100);
  lab.innerHTML=`<tspan dy="0">MD ${md.toLocaleString('es-AR')} m</tspan><tspan dy="13">INC ${inc.toFixed(1)}°</tspan><tspan dy="13">AZI 127.1°</tspan>`;const hz=l>=G.Lv||inc>=45,lx=hz?p.x:p.x+14+40*Math.sin(inc*Math.PI/180)*G.sc,ly=hz?p.y-60:p.y-16;lab.setAttribute('text-anchor',hz?'middle':'start');lab.querySelectorAll('tspan').forEach(t=>t.setAttribute('x',lx));lab.setAttribute('x',lx);lab.setAttribute('y',ly);lab.style.display=G.lab?'':'none'}
 let raf=0;const tick=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;update()})};
-addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{build()});addEventListener('hashchange',()=>setTimeout(build,60));
+addEventListener('scroll',tick,{passive:true});if(window.visualViewport){visualViewport.addEventListener('scroll',tick);visualViewport.addEventListener('resize',tick)}addEventListener('resize',()=>{build()});addEventListener('hashchange',()=>setTimeout(build,60));
 if('ResizeObserver' in window)new ResizeObserver(()=>build()).observe(pg);setTimeout(build,50);addEventListener('load',build)})()</script>
 </body>
 </html>
