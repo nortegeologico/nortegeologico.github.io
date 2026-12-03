@@ -203,7 +203,13 @@ button.ej.lnk{margin:0;padding:0;border:0;background:none;color:var(--brand);fon
       <div class="panel">
         <h2>Sarta rediseñada</h2>
         <div class="field"><label for="t2">Días entre fallas con sarta rediseñada</label><input id="t2" type="number" min="1" step="5" value="" placeholder="ej. 545"></div>
-        <p class="note" style="margin-top:0">Casos publicados: de 65 a más de 500 días entre fallas; de intervenciones cada 2–3 meses a más de un año sin intervenciones asociadas. El dato más representativo se obtiene con el tubing anclado y tensionado.</p>
+        <p class="note" style="margin:0 0 6px;font-weight:700;color:var(--head)">¿Qué valor ingresar?</p>
+        <p class="note" style="margin:0 0 6px">Hay dos formas de estimarlo:</p>
+        <div class="recs" style="margin:0 0 6px">
+          <button type="button" class="rec" data-ref="500"><span><span class="k">Caso publicado YPF · Aguada Toledo</span>De un pulling cada 65 días a más de 500 días sin intervención.</span><b>500 d</b></button>
+          <button type="button" class="rec" data-ref="365"><span><span class="k">Caso publicado Tecpetrol · El Tordillo</span>De pulling cada 2 o 3 meses a más de un año sin intervenciones asociadas.</span><b>365 d</b></button>
+        </div>
+        <p class="note" style="margin:0 0 6px">O bien, medirlo en sus propios pozos: una prueba piloto en los pozos con más fallas por rozamiento determina el valor real. El dato más representativo se obtiene con el tubing anclado y tensionado.</p>
         <div class="field adv-only"><label for="rd">Diferencia de costo del rediseño<small>USD; la reubicación de centralizadores suele tener un costo bajo o nulo</small></label><input id="rd" type="number" step="100" value="0"></div>
         <div class="recs" id="recs"></div>
         <p class="note simple-only" id="simpleOp"></p>
@@ -286,12 +292,13 @@ function gate(p,rec){
   document.documentElement.classList.toggle("vacio",vac);
   if(!vac)return false;
   ["kPay","kNet","kInt","kDays"].forEach(k=>$(k).textContent="–");$("warn").hidden=true;
-  $("vacioTxt").textContent=falta.length?"Para calcular los resultados, complete: "+falta.join(", ")+(sinT2?" y días entre fallas con la sarta rediseñada.":".")+" Para ver un caso tipo, use «Cargar ejemplo».":"Complete los días entre fallas con la sarta rediseñada. Puede tomar uno de los valores requeridos que se calculan con sus datos, en el panel de parámetros.";
+  $("vacioTxt").textContent=falta.length?"Para calcular los resultados, complete: "+falta.join(", ")+(sinT2?" y días entre fallas con la sarta rediseñada.":".")+" Para ver un caso tipo, use «Cargar ejemplo».":"Complete los días entre fallas con la sarta rediseñada. Puede tomar como referencia los casos publicados o el punto de equilibrio que se calcula con sus datos, en el panel de parámetros.";
   if(falta.length)$("recs").innerHTML="";else if(rec)renderRecs(recommend(p));
   return true;
 }
 function calc(rec=true){
   const p=params();
+  document.querySelectorAll("button[data-ref]").forEach(b=>b.setAttribute("aria-pressed",String($("t2").value.trim()!==""&&+b.dataset.ref===p.T2)));
   $("simpleOp").innerHTML=`Incluye la operación gyro (<b>${fmt(p.opCost,1)}</b>, valor de referencia; ${es(p.hrs)} h de pozo parado)${$("d").value.trim()===""?"":" y "+es(p.D,p.D%1?1:0)+" días de pozo parado por falla"}. Estos valores se ajustan en el modo <b>Avanzado</b>.`;
   $("opCalc").innerHTML=`Operación gyro: <b>${es(p.hrs)} h</b> · servicio ${fmt(p.G,1)} + ${p.pist?"":"slickline "+fmt(p.SL,1)+" +"} ${p.pist?"pistoneo "+es(p.hrs)+" h × "+fmt(p.PT,1)+"/h = "+fmt(p.rigCost,1):"equipo "+(p.RIG?fmt(p.rigCost,1):"<b style='color:var(--down)'>falta tarifa</b>")}${p.ded?" + pulling dedicado "+fmt(p.PD,1):""}${p.RD?" + rediseño "+fmt(p.RD,1):""} = <b>${fmt(p.opCost,1)}</b>, más ${es(p.days,2)} d sin producir (${fmt(p.days*p.pq,1)})`;
   if(gate(p,rec))return;
@@ -454,6 +461,7 @@ $("t2").addEventListener("input",()=>calc(false));
 $("uUsd").onclick=()=>{unit="usd";$("uUsd").setAttribute("aria-pressed","true");$("uDay").setAttribute("aria-pressed","false");calc(false)};
 $("uDay").onclick=()=>{unit="day";$("uDay").setAttribute("aria-pressed","true");$("uUsd").setAttribute("aria-pressed","false");calc(false)};
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>calc(false));
+document.querySelectorAll("button[data-ref]").forEach(b=>b.onclick=()=>{$("t2").value=b.dataset.ref;calc(true)});
 document.querySelectorAll("button.ej").forEach(b=>b.onclick=()=>{const on=b.dataset.ej==="1";Object.keys(EJ).forEach(k=>$(k).value=on?EJ[k]:"");calc(true)});
 calc(true);
 
