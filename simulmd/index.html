@@ -210,7 +210,7 @@ button.ej.lnk{margin:0;padding:0;border:0;background:none;color:var(--brand);fon
           <button type="button" class="rec" data-ref="365"><span><span class="k">Caso publicado Tecpetrol · El Tordillo</span>De pulling cada 2 o 3 meses a más de un año sin intervenciones asociadas.</span><b>365 d</b></button>
         </div>
         <p class="note" style="margin:0 0 6px">O bien, medirlo en sus propios pozos: una prueba piloto en los pozos con más fallas por rozamiento determina el valor real. El dato más representativo se obtiene con el tubing anclado y tensionado.</p>
-        <div class="field adv-only"><label for="rd">Diferencia de costo del rediseño<small>USD; la reubicación de centralizadores suele tener un costo bajo o nulo</small></label><input id="rd" type="number" step="100" value="0"></div>
+        <div class="field adv-only"><label for="rd">Costo adicional del rediseño<small>USD: centralizadores adicionales. La reubicación suele tener un costo bajo o nulo.</small></label><input id="rd" type="number" min="0" step="100" value="0"></div>
         <div class="recs" id="recs"></div>
         <p class="note simple-only" id="simpleOp"></p>
       </div>
@@ -298,7 +298,8 @@ function gate(p,rec){
 }
 function calc(rec=true){
   const p=params();
-  document.querySelectorAll("button[data-ref]").forEach(b=>b.setAttribute("aria-pressed",String($("t2").value.trim()!==""&&+b.dataset.ref===p.T2)));
+  $("rd").addEventListener("change",()=>{const v=parseFloat($("rd").value);if(!(v>=0)){$("rd").value=0;calc(true)}});
+document.querySelectorAll("button[data-ref]").forEach(b=>b.setAttribute("aria-pressed",String($("t2").value.trim()!==""&&+b.dataset.ref===p.T2)));
   $("simpleOp").innerHTML=`Incluye la operación gyro (<b>${fmt(p.opCost,1)}</b>, valor de referencia; ${es(p.hrs)} h de pozo parado)${$("d").value.trim()===""?"":" y "+es(p.D,p.D%1?1:0)+" días de pozo parado por falla"}. Estos valores se ajustan en el modo <b>Avanzado</b>.`;
   $("opCalc").innerHTML=`Operación gyro: <b>${es(p.hrs)} h</b> · servicio ${fmt(p.G,1)} + ${p.pist?"":"slickline "+fmt(p.SL,1)+" +"} ${p.pist?"pistoneo "+es(p.hrs)+" h × "+fmt(p.PT,1)+"/h = "+fmt(p.rigCost,1):"equipo "+(p.RIG?fmt(p.rigCost,1):"<b style='color:var(--down)'>falta tarifa</b>")}${p.ded?" + pulling dedicado "+fmt(p.PD,1):""}${p.RD?" + rediseño "+fmt(p.RD,1):""} = <b>${fmt(p.opCost,1)}</b>, más ${es(p.days,2)} d sin producir (${fmt(p.days*p.pq,1)})`;
   if(gate(p,rec))return;
