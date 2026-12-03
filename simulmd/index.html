@@ -97,56 +97,65 @@ details.adv summary{cursor:pointer;font-size:12.5px;letter-spacing:.12em;text-tr
 .simple .adv-only{display:none!important}
 :root:not(.simple) .simple-only{display:none!important}
 .tag{font-size:12px;color:var(--muted);font-style:italic;margin:0}
+.vac-only{display:none}html.vacio .vac-only{display:block}html.vacio .res{display:none!important}
+button.ej{margin-top:10px;font:inherit;font-weight:700;padding:9px 16px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer}
+button.ej.lnk{margin:0;padding:0;border:0;background:none;color:var(--brand);font-style:normal;text-decoration:underline}
 </style>
 
 <div class="wrap">
   <div class="eyebrow">Norte Geolog · Simulador</div>
-  <h1>Caja del pozo: situación actual vs micro dog leg</h1>
-  <p class="sub">El mismo pozo con la sarta diseñada como hoy, o rediseñada con micro dog leg cada 0,2 m. Los parámetros de la derecha mueven los gráficos al instante; pase el mouse sobre cada gráfico para ver el detalle.</p>
+  <h1>Flujo de caja del pozo: situación actual frente a sarta rediseñada</h1>
+  <p class="sub">Esta herramienta compara un mismo pozo con bombeo mecánico en dos escenarios: con la sarta de varillas diseñada como en la actualidad y con la sarta rediseñada a partir del relevamiento gyro de micro dog leg cada 0,2 m. Ingrese los datos de su pozo en el panel de parámetros; los resultados se actualizan al instante. El rediseño de la sarta es responsabilidad de la ingeniería de la operadora: Norte Geolog provee el relevamiento.</p>
 
   <div class="grid">
     <div class="stack">
       <p class="warn" id="warn" hidden></p>
       <div class="kpis">
-        <div class="kpi hl"><div class="v" id="kPay">–</div><div class="l">Payout del servicio</div></div>
-        <div class="kpi"><div class="v" id="kNet">–</div><div class="l">Ahorro al horizonte</div></div>
-        <div class="kpi"><div class="v" id="kInt">–</div><div class="l">Pullings evitados</div></div>
+        <div class="kpi hl"><div class="v" id="kPay">–</div><div class="l">Payout de la inversión</div></div>
+        <div class="kpi"><div class="v" id="kNet">–</div><div class="l">Ahorro acumulado al fin del período</div></div>
+        <div class="kpi"><div class="v" id="kInt">–</div><div class="l">Intervenciones de pulling evitadas</div></div>
         <div class="kpi"><div class="v" id="kDays">–</div><div class="l">Días de producción recuperados</div></div>
       </div>
 
-      <div class="panel prop">
-        <h3>Dónde está el ahorro</h3>
-        <p class="idea">El micro dog leg cada 0,2 m muestra los tramos que un survey cada 30 m no ve. Con ese dato, el diseño de la sarta pone los centralizadores donde la varilla roza contra el tubing.</p>
+      <div class="panel vac-only" id="vacio">
+        <h3>Ingrese los datos de su pozo</h3>
+        <p class="idea" id="vacioTxt">Los resultados se calculan con los datos de su pozo. Complete los parámetros del panel o, para ver un caso tipo, use «Cargar ejemplo».</p>
+        <button type="button" class="ej" data-ej="1">Cargar ejemplo</button>
+      </div>
+
+      <div class="panel prop res">
+        <h3>Origen del ahorro</h3>
+        <p class="idea">El relevamiento de micro dog leg cada 0,2 m identifica tramos de tortuosidad que un survey cada 30 m no registra. Con ese dato, la ingeniería de la operadora puede ubicar los centralizadores en las varillas que rozan contra el tubing.</p>
         <div class="why" id="why"></div>
       </div>
 
-      <div class="panel prop">
-        <h3><span class="badge">A</span>Situación actual vs micro dog leg: <span id="aUnit">USD</span> vs días</h3>
-        <p class="idea">La caja acumulada del pozo en los dos escenarios: lo que vende (precio menos costo de extracción y regalías, con la declinación) menos pullings y días parados. La gris se frena en cada falla; la azul arranca abajo por el gyro, alcanza a la gris en el payout y desde ahí el verde es el ahorro.</p>
-        <svg id="chA" viewBox="0 0 760 372" role="img" aria-label="Caja acumulada del pozo: situación actual contra micro dog leg" style="cursor:crosshair"></svg>
+      <div class="panel prop res">
+        <h3><span class="badge">A</span>Flujo de caja acumulado: situación actual frente a sarta rediseñada (<span id="aUnit">USD</span>)</h3>
+        <p class="idea">Flujo de caja acumulado del pozo en ambos escenarios: ingresos por venta (precio menos costo de extracción y regalías, con declinación) menos el costo de los pullings y la producción diferida. La curva gris se detiene en cada falla; la azul parte por debajo por la inversión en el gyro, alcanza a la gris en el payout y, a partir de allí, el área verde representa el ahorro.</p>
+        <svg id="chA" viewBox="0 0 760 372" role="img" aria-label="Flujo de caja acumulado del pozo: situación actual frente a sarta rediseñada" style="cursor:crosshair"></svg>
         <div class="legend">
           <span><i style="background:var(--text);height:3px"></i>Situación actual</span>
-          <span><i style="background:var(--brand);height:3px"></i>Con micro dog leg</span>
+          <span><i style="background:var(--brand);height:3px"></i>Con sarta rediseñada</span>
           <span><i style="background:var(--down);opacity:.4"></i>Inversión por recuperar</span>
           <span><i style="background:var(--gain);opacity:.45"></i>Ahorro</span>
         </div>
       </div>
 
-      <div class="panel prop adv-only">
-        <h3><span class="badge">B</span>Lado a lado en <span id="bH">730</span> días</h3>
-        <p class="idea">Totales del período elegido en Horizonte, no anuales. Arriba, el dato que cambia todo: los días entre fallas antes y con la sarta rediseñada. Cada fila tiene su propia escala; a la derecha, la diferencia.</p>
+      <div class="panel prop adv-only res">
+        <h3><span class="badge">B</span>Comparación por rubro en <span id="bH">730</span> días</h3>
+        <p class="idea">Totales del período seleccionado en Horizonte (no anuales). La primera fila muestra el parámetro determinante: días entre fallas en la situación actual y con la sarta rediseñada. Cada fila tiene su propia escala; a la derecha se indica la diferencia.</p>
         <svg id="chB" viewBox="0 0 760 330" role="img" aria-label="Comparación por rubro" style="cursor:pointer"></svg>
       </div>
 
-      <div class="panel prop adv-only">
-        <h3><span class="badge">C</span>Lo que cuesta vs lo que devuelve</h3>
-        <p class="idea">Arriba, la inversión: medir y rediseñar. Abajo, lo que el pozo devuelve: pullings evitados y producción recuperada. La diferencia es el ahorro.</p>
+      <div class="panel prop adv-only res">
+        <h3><span class="badge">C</span>Inversión frente a beneficio</h3>
+        <p class="idea">Arriba, la inversión: relevamiento y rediseño. Abajo, el beneficio: pullings evitados y producción recuperada. La diferencia entre ambos es el ahorro.</p>
         <svg id="chC" viewBox="0 0 760 250" role="img" aria-label="Costo y retorno del micro dog leg" style="cursor:pointer"></svg>
       </div>
-      <p class="note adv-only">Caja = producción (con su declinación) × (precio − costo de extracción y regalías), menos pullings, energía eléctrica y la inversión. El gyro se baja por el tubing libre, sin varillas. En un pulling programado suma solo sus horas de equipo y producción parada; como intervención dedicada suma además un pulling completo y sus días parados.</p>
-      <div class="panel prop" id="infPanel">
+      <p class="note adv-only res">Flujo de caja = producción (con declinación) × (precio − costo de extracción y regalías) − pullings − energía eléctrica − inversión. El gyro se baja por el tubing libre, sin varillas. Si se aprovecha un pulling programado, solo se computan las horas de equipo y la producción diferida; como intervención dedicada se computa además un pulling completo y sus días de pozo parado.</p>
+      <div class="panel prop res" id="infPanel">
         <h3>Reciba el informe por mail</h3>
-        <p class="idea">Le mandamos estos resultados en PDF, con el gráfico y los datos que cargó, para que los comparta con su equipo.</p>
+        <p class="idea">Le enviaremos estos resultados en PDF, con el gráfico y los datos ingresados, para que pueda compartirlos con su equipo.</p>
         <form id="infForm" class="inf" novalidate>
           <input id="infNombre" type="text" placeholder="Nombre" autocomplete="name" aria-label="Nombre">
           <input id="infEmpresa" type="text" placeholder="Empresa" autocomplete="organization" aria-label="Empresa">
@@ -165,49 +174,49 @@ details.adv summary{cursor:pointer;font-size:12.5px;letter-spacing:.12em;text-tr
         <div class="seg adv-only" role="group" aria-label="Unidad"><button id="uUsd" aria-pressed="true">USD</button><button id="uDay" aria-pressed="false">Días de producción</button></div>
       </div>
       <div class="panel">
-        <h2>Pozo <span class="pill">Cliente</span></h2>
-        <div class="field"><label for="q">Producción<small>m³/d de petróleo, hoy</small></label><input id="q" type="number" min="0" step="0.5" value="2.5"></div>
-        <div class="field"><label for="dec">Declinación<small>% por año</small></label><input id="dec" type="number" min="0" max="90" step="1" value="15"></div>
-        <div class="field"><label for="p">Precio<small>USD/bbl</small></label><input id="p" type="number" min="0" step="1" value="95"></div>
-        <p class="note" style="margin:-2px 0 8px">Precargado: Brent USD 95,44/bbl, cierre del 27/11/2026. Cargue el precio que cobra su crudo; el Escalante cotiza con descuento sobre el Brent.</p>
-        <div class="field"><label for="lc">Costo de extracción y regalías<small>USD/bbl; se resta del precio</small></label><input id="lc" type="number" min="0" step="1" value="65"></div>
-        <div class="field"><label for="c">Costo por pulling<small>Equipo + materiales, USD</small></label><input id="c" type="number" min="0" step="500" value="30000"></div>
-        <div class="field"><label for="t1">Días entre fallas hoy</label><input id="t1" type="number" min="1" step="5" value="180"></div>
-        <div class="field"><label for="d">Días parados por falla<small>Incluye la espera del equipo</small></label><input id="d" type="number" min="0" step="0.5" value="10"></div>
+        <h2>Datos del pozo <span class="pill">Operadora</span></h2>
+        <div class="field"><label for="q">Producción actual<small>m³/d de petróleo</small></label><input id="q" type="number" min="0" step="0.5" value="" placeholder="ej. 2,5"></div>
+        <div class="field"><label for="dec">Declinación<small>% por año</small></label><input id="dec" type="number" min="0" max="90" step="1" value="" placeholder="ej. 15"></div>
+        <div class="field"><label for="p">Precio<small>USD/bbl</small></label><input id="p" type="number" min="0" step="1" value="" placeholder="ej. 95"></div>
+        <p class="note" style="margin:-2px 0 8px">Referencia: Brent USD 95,44/bbl al cierre del 27/11/2026. Ingrese el precio de venta de su crudo; el Escalante cotiza con descuento respecto del Brent.</p>
+        <div class="field"><label for="lc">Costo de extracción y regalías<small>USD/bbl; se descuenta del precio</small></label><input id="lc" type="number" min="0" step="1" value="" placeholder="ej. 65"></div>
+        <div class="field"><label for="c">Costo por pulling<small>Equipo y materiales, USD</small></label><input id="c" type="number" min="0" step="500" value="" placeholder="ej. 30000"></div>
+        <div class="field"><label for="t1">Días entre fallas actuales</label><input id="t1" type="number" min="1" step="5" value="" placeholder="ej. 180"></div>
+        <div class="field"><label for="d">Días de pozo parado por falla<small>Incluye la espera de equipo</small></label><input id="d" type="number" min="0" step="0.5" value="" placeholder="ej. 10"></div>
         <div class="field adv-only"><label for="rig">Equipo de pulling<small>USD/hora</small></label><input id="rig" type="number" min="0" step="10" value="200"></div>
       </div>
       <div class="panel adv-only">
         <h2>Operación gyro <span class="pill">Norte Geolog</span></h2>
-        <label class="chk" for="modo"><input id="modo" type="checkbox"> <span><b>Pulling dedicado</b><small>Sacar varillas solo para medir. Sin tildar: se aprovecha un pulling programado, con el tubing libre.</small></span></label>
+        <label class="chk" for="modo"><input id="modo" type="checkbox"> <span><b>Pulling dedicado</b><small>Extracción de varillas exclusivamente para el relevamiento. Si no se selecciona, se considera un pulling programado, con el tubing libre.</small></span></label>
         <div class="cmp" id="modoCmp"></div>
         <div class="field"><label for="g">Servicio gyro<small>USD, valor de referencia; consulte cotización</small></label><input id="g" type="number" min="0" step="500" value="10000"></div>
-        <div class="field" style="grid-template-columns:1fr 150px"><label for="baja">Se baja con</label>
+        <div class="field" style="grid-template-columns:1fr 150px"><label for="baja">Bajada con</label>
           <select id="baja"><option value="sl" selected>Slickline</option><option value="pist">Cable de pistoneo (workover)</option></select></div>
-        <p class="note" id="dedNote" hidden style="margin:-2px 0 8px">Con pulling dedicado no hay cable de pistoneo: el equipo de pulling no tiene alambre, así que el gyro se baja con slickline.</p>
+        <p class="note" id="dedNote" hidden style="margin:-2px 0 8px">Con pulling dedicado no se dispone de cable de pistoneo (el equipo de pulling no cuenta con cable), por lo que el gyro se baja con slickline.</p>
         <div class="field" id="slRow"><label for="sl">Slickline<small>USD por operación</small></label><input id="sl" type="number" min="0" step="100" value="4000"></div>
         <div class="field" id="pistRow" hidden><label for="pt">Tarifa de pistoneo<small>USD/hora, referencia</small></label><input id="pt" type="number" min="0" step="10" value="400"></div>
-        <p class="note" id="pistNote" hidden style="margin:-2px 0 8px">Sin slickline: Norte pone el registrador de profundidad y se pagan las horas de pistoneo al equipo (reemplaza la tarifa del pulling). El cable tiene que alcanzar la profundidad del pozo. Referencia: pozo de 2.000 m ≈ 6 h de corrida + 2 h pre + 1 h post.</p>
+        <p class="note" id="pistNote" hidden style="margin:-2px 0 8px">Sin slickline: Norte Geolog provee el registrador de profundidad y se abonan al equipo las horas de pistoneo (reemplaza la tarifa del pulling). El cable debe alcanzar la profundidad del pozo. Referencia: pozo de 2.000 m ≈ 6 h de corrida + 2 h de preparación + 1 h de desmontaje.</p>
         <div class="field"><label for="hr">Horas de corrida</label><input id="hr" type="number" min="0" step="1" value="12"></div>
-        <div class="field"><label for="pp">Horas pre y post<small>Según la operadora</small></label><input id="pp" type="number" min="0" step="1" value="6"></div>
+        <div class="field"><label for="pp">Horas de preparación y desmontaje<small>Según la operadora</small></label><input id="pp" type="number" min="0" step="1" value="6"></div>
         <div class="calc" id="opCalc"></div>
       </div>
       <div class="panel">
-        <h2>Con micro dog leg</h2>
-        <div class="field"><label for="t2">Días entre fallas con sarta rediseñada</label><input id="t2" type="number" min="1" step="5" value="545"></div>
-        <p class="note" style="margin-top:0">Casos publicados: de 65 a más de 500 días; de pullings cada 2–3 meses a más de un año. El dato más representativo se mide con el tubing anclado y tensionado.</p>
-        <div class="field adv-only"><label for="rd">Diferencia de costo del rediseño<small>USD; reubicar centralizadores suele costar poco o nada</small></label><input id="rd" type="number" step="100" value="0"></div>
+        <h2>Sarta rediseñada</h2>
+        <div class="field"><label for="t2">Días entre fallas con sarta rediseñada</label><input id="t2" type="number" min="1" step="5" value="" placeholder="ej. 545"></div>
+        <p class="note" style="margin-top:0">Casos publicados: de 65 a más de 500 días entre fallas; de intervenciones cada 2–3 meses a más de un año sin intervenciones asociadas. El dato más representativo se obtiene con el tubing anclado y tensionado.</p>
+        <div class="field adv-only"><label for="rd">Diferencia de costo del rediseño<small>USD; la reubicación de centralizadores suele tener un costo bajo o nulo</small></label><input id="rd" type="number" step="100" value="0"></div>
         <div class="recs" id="recs"></div>
         <p class="note simple-only" id="simpleOp"></p>
       </div>
       <details class="panel adv adv-only">
-        <summary>Ajustes finos: energía eléctrica</summary>
-        <p class="note" style="margin:6px 0 8px">Solo si hay datos medidos. Menos fricción varilla-tubing puede bajar el consumo del motor.</p>
+        <summary>Parámetros adicionales: energía eléctrica</summary>
+        <p class="note" style="margin:6px 0 8px">Completar solo con datos medidos. La menor fricción varilla-tubing puede reducir el consumo del motor.</p>
         <div class="field"><label for="kw">Consumo medio del motor<small>kW</small></label><input id="kw" type="number" min="0" step="1" value="20"></div>
         <div class="field"><label for="tar">Tarifa<small>USD/kWh</small></label><input id="tar" type="number" min="0" step="0.01" value="0.08"></div>
-        <div class="field"><label for="ered">Menos consumo medido<small>%</small></label><input id="ered" type="number" min="0" max="100" step="1" value="0"></div>
+        <div class="field"><label for="ered">Reducción de consumo medida<small>%</small></label><input id="ered" type="number" min="0" max="100" step="1" value="0"></div>
         <div class="calc" id="enCalc"></div>
       </details>
-      <p class="tag">Valores de ejemplo: reemplácelos por los de su pozo.</p>
+      <p class="tag">Ingrese los datos de su pozo. Para ver un caso tipo: <button type="button" class="ej lnk" data-ej="1">Cargar ejemplo</button> · <button type="button" class="ej lnk" data-ej="0">Borrar datos</button></p>
     </aside>
   </div>
   <footer class="foot"><b>Norte Geolog</b> · nortegeolog.com · Lautaro Juaneda, Operaciones · lautaro@nortegeolog.com · +54 9 11 2166-2209</footer>
@@ -261,25 +270,37 @@ function recommend(p){
 }
 function renderRecs(r){
   const box=$("recs"),cur=num("t2");let h="";
-  if(r.zero===null){box.innerHTML=`<p class="note">Con estos parámetros el servicio no se paga en ${es(+$("h").value)} días: suba el horizonte o revise costos.</p>`;return}
+  if(r.zero===null){box.innerHTML=`<p class="note">Con los parámetros ingresados, la inversión no se recupera dentro de ${es(+$("h").value)} días. Amplíe el horizonte de evaluación o revise los costos.</p>`;return}
   const row=(k,txt,v)=>`<button class="rec" data-v="${v}" aria-pressed="${cur===v}"><span><span class="k">${k}</span>${txt}</span><b>${es(v)} d</b></button>`;
-  h+=row("Mínimo para salir hecho","Al horizonte, el ahorro es cero",r.zero);
-  if(r.mid)h+=row("Gana y pierde, a la larga gana","Algún pulling la baja de nuevo, pero cierra arriba",r.mid);
-  if(r.always)h+=row("Siempre gana","Desde el payout no vuelve a perder",r.always);
-  box.innerHTML=`<p class="note" style="margin:0;font-weight:700;color:var(--head)">Recomendación con estos parámetros</p>`+h;
+  h+=row("Punto de equilibrio","Valor mínimo para que el período cierre sin pérdida respecto de la situación actual.",r.zero);
+  if(r.mid)h+=row("Resultado positivo al cierre","Alguna intervención puede dejar transitoriamente el flujo acumulado por debajo de la situación actual, pero el período cierra con ahorro.",r.mid);
+  if(r.always)h+=row("Resultado positivo sostenido","A partir del payout, el flujo acumulado se mantiene siempre por encima de la situación actual.",r.always);
+  box.innerHTML=`<p class="note" style="margin:0;font-weight:700;color:var(--head)">Días entre fallas requeridos con la sarta rediseñada</p><p class="note" style="margin:0">Valores mínimos, calculados con los datos ingresados. Seleccione uno para aplicarlo.</p>`+h;
   box.querySelectorAll(".rec").forEach(b=>b.onclick=()=>{$("t2").value=b.dataset.v;calc(false)});
 }
 
+const REQ=[["q","producción"],["dec","declinación"],["p","precio"],["lc","costo de extracción y regalías"],["c","costo por pulling"],["t1","días entre fallas actuales"],["d","días de pozo parado por falla"]];
+const EJ={q:2.5,dec:15,p:95,lc:65,c:30000,t1:180,d:10,t2:545};
+function gate(p,rec){
+  const falta=REQ.filter(([id])=>$(id).value.trim()==="").map(r=>r[1]),sinT2=$("t2").value.trim()==="",vac=falta.length>0||sinT2;
+  document.documentElement.classList.toggle("vacio",vac);
+  if(!vac)return false;
+  ["kPay","kNet","kInt","kDays"].forEach(k=>$(k).textContent="–");$("warn").hidden=true;
+  $("vacioTxt").textContent=falta.length?"Para calcular los resultados, complete: "+falta.join(", ")+(sinT2?" y días entre fallas con la sarta rediseñada.":".")+" Para ver un caso tipo, use «Cargar ejemplo».":"Complete los días entre fallas con la sarta rediseñada. Puede tomar uno de los valores requeridos que se calculan con sus datos, en el panel de parámetros.";
+  if(falta.length)$("recs").innerHTML="";else if(rec)renderRecs(recommend(p));
+  return true;
+}
 function calc(rec=true){
   const p=params();
-  $("simpleOp").innerHTML=`Ya incluye la operación gyro (<b>${fmt(p.opCost,1)}</b>, valor de referencia, ${es(p.hrs)} h de pozo parado) y ${es(p.D,p.D%1?1:0)} días parados por falla. Se ajustan en <b>Avanzado</b>.`;
+  $("simpleOp").innerHTML=`Incluye la operación gyro (<b>${fmt(p.opCost,1)}</b>, valor de referencia; ${es(p.hrs)} h de pozo parado)${$("d").value.trim()===""?"":" y "+es(p.D,p.D%1?1:0)+" días de pozo parado por falla"}. Estos valores se ajustan en el modo <b>Avanzado</b>.`;
   $("opCalc").innerHTML=`Operación gyro: <b>${es(p.hrs)} h</b> · servicio ${fmt(p.G,1)} + ${p.pist?"":"slickline "+fmt(p.SL,1)+" +"} ${p.pist?"pistoneo "+es(p.hrs)+" h × "+fmt(p.PT,1)+"/h = "+fmt(p.rigCost,1):"equipo "+(p.RIG?fmt(p.rigCost,1):"<b style='color:var(--down)'>falta tarifa</b>")}${p.ded?" + pulling dedicado "+fmt(p.PD,1):""}${p.RD?" + rediseño "+fmt(p.RD,1):""} = <b>${fmt(p.opCost,1)}</b>, más ${es(p.days,2)} d sin producir (${fmt(p.days*p.pq,1)})`;
+  if(gate(p,rec))return;
   $("enCalc").innerHTML=`Energía hoy: <b>${fmt(p.eS,1)}/d</b> · con micro dog leg: ${fmt(p.eW,1)}/d · ahorro ${fmt((p.eS-p.eW)*365,1)}/año`;
   const S=sim(p.H,p.T1,p.D,p.C,p.pqa,null,p.eS),W=sim(p.H,p.T2,p.D,p.C,p.pqa,{cost:p.opCost,stopDays:p.days},p.eW);
   const d=diffCurve(S,W);
   { const res=q=>{const dd=diffCurve(S,sim(q.H,q.T2,q.D,q.C,q.pqa,{cost:q.opCost,stopDays:q.days},q.eW));let py=null;for(let t=1;t<q.H;t++){if(dd[t]>=0){py=t;break}}return{net:dd[q.H-1],pay:py,cost:q.opCost,days:q.days}};
-    const a=res(params(false)),b=res(params(true)),dv=unit==="usd"?1:(p.pq||1),pp=v=>v===null?"no se paga":"día "+v;
-    $("modoCmp").innerHTML=`<div class="${p.ded?"":"on"}"><span>Pulling programado</span><b>${fmt(a.net,dv)}</b><small>payout ${pp(a.pay)}</small></div><div class="${p.ded?"on":""}"><span>Pulling dedicado</span><b>${fmt(b.net,dv)}</b><small>payout ${pp(b.pay)}</small></div><p>Aprovechar un pulling programado ahorra <b>${fmt(b.cost-a.cost,1)}</b> de pulling y <b>${es(b.days-a.days,(b.days-a.days)%1?1:0)} d</b> de producción (${fmt((b.days-a.days)*p.pq,1)}): en total <b>${fmt(a.net-b.net,dv)}</b> más de ahorro.</p>`; }
+    const a=res(params(false)),b=res(params(true)),dv=unit==="usd"?1:(p.pq||1),pp=v=>v===null?"no se recupera":"día "+v;
+    $("modoCmp").innerHTML=`<div class="${p.ded?"":"on"}"><span>Pulling programado</span><b>${fmt(a.net,dv)}</b><small>payout ${pp(a.pay)}</small></div><div class="${p.ded?"on":""}"><span>Pulling dedicado</span><b>${fmt(b.net,dv)}</b><small>payout ${pp(b.pay)}</small></div><p>Aprovechar un pulling programado evita <b>${fmt(b.cost-a.cost,1)}</b> de costo de pulling y <b>${es(b.days-a.days,(b.days-a.days)%1?1:0)} d</b> de producción diferida (${fmt((b.days-a.days)*p.pq,1)}): en total, <b>${fmt(a.net-b.net,dv)}</b> adicionales de ahorro.</p>`; }
   let pay=null;for(let t=1;t<p.H;t++){if(d[t]>=0){pay=t;break}}
   const div=unit==="usd"?1:(p.pq||1);
   const lostS=S.lost.reduce((a,b)=>a+b,0),lostW=S.lost.length?W.lost.reduce((a,b)=>a+b,0):0,gyroLost=Math.min(p.days,p.H)*p.pq;
@@ -291,12 +312,12 @@ function calc(rec=true){
   $("aUnit").textContent=unit==="usd"?"USD":"días de producción";
   drawA();drawB();drawC();
   { const PS=p.pq?S.inc.reduce((a,b)=>a+b,0)/p.pq:0,PW=p.pq?W.inc.reduce((a,b)=>a+b,0)/p.pq:0,pull=(S.n-W.n)*p.C,prod=lostS-(lostW-gyroLost)-p.eS*(PW-PS),en=(p.eS-p.eW)*PW;
-    $("why").innerHTML=`<div><span>Menos pullings</span><b>${fmt(pull,div)}</b><p>${S.n-W.n} intervenciones evitadas: menos roce, menos varillas y tubing rotos.</p></div>`+
-    `<div><span>Más producción</span><b>${fmt(prod,div)}</b><p>${es(PW-PS,1)} días más con el pozo produciendo (neto de energía).</p></div>`+
-    (num("ered")>0?`<div><span>Menos energía</span><b>${fmt(en,div)}</b><p>Menos fricción varilla-tubing: ${es(num("ered"))} % menos consumo medido.</p></div>`:`<div><span>Menos energía</span><b>a medir</b><p>Menos fricción, menos consumo del motor: se mide en el piloto.</p></div>`)+
+    $("why").innerHTML=`<div><span>Pullings evitados</span><b>${fmt(pull,div)}</b><p>${S.n-W.n} intervenciones evitadas: menor desgaste por roce y menos roturas de varillas y tubing.</p></div>`+
+    `<div><span>Producción recuperada</span><b>${fmt(prod,div)}</b><p>${es(PW-PS,1)} días adicionales de pozo en producción (neto de energía).</p></div>`+
+    (num("ered")>0?`<div><span>Ahorro de energía</span><b>${fmt(en,div)}</b><p>Menor fricción varilla-tubing: ${es(num("ered"))} % menos de consumo medido.</p></div>`:`<div><span>Ahorro de energía</span><b>A cuantificar</b><p>La menor fricción varilla-tubing reduce el consumo del motor; se cuantifica en la prueba piloto.</p></div>`)+
     `<div class="inv"><span>Inversión</span><b>${fmt(p.opCost+gyroLost,div)}</b><p>Operación gyro${p.RD>0?" y rediseño de sarta ("+fmt(p.RD,1)+")":""}. ${pay!==null?"Se recupera el día "+pay+".":""}</p></div>`;
     const w=[];if(!p.Q)w.push("producción");if(!p.M)w.push("un precio mayor al costo de extracción");
-    $("warn").hidden=!w.length;$("warn").textContent=w.length?"Falta cargar "+w.join(" y ")+": sin venta de petróleo el ahorro mostrado es solo de pullings y no refleja un pozo real.":""; }
+    $("warn").hidden=!w.length;$("warn").textContent=w.length?"Falta ingresar "+w.join(" y ")+": sin ingresos por venta de petróleo, el ahorro mostrado corresponde solo a pullings y no representa un pozo real.":""; }
   if(rec)renderRecs(recommend(p));else $("recs").querySelectorAll(".rec").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===p.T2)));
 }
 
@@ -311,18 +332,18 @@ function drawA(){
   const x=t=>L+(Wd-L-R)*t/(H-1),y=v=>T+(B-T)*(1-(v-lo)/span);
   let g="";const st=nice(span/div/5)*div;
   for(let v=Math.ceil(lo/st)*st;v<=lo+span;v+=st)g+=`<line x1="${L}" x2="${Wd-R}" y1="${y(v)}" y2="${y(v)}" stroke="${Math.abs(v)<1e-6?C_('--muted'):C_('--line')}" stroke-width="${Math.abs(v)<1e-6?1.3:1}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="${C_('--muted')}">${axisLbl(v,div)}</text>`;
-  g+=`<text transform="translate(13 ${(T+B)/2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="${C_('--text')}">Caja acumulada del pozo (${div===1?"USD":"días"})</text>`;
+  g+=`<text transform="translate(13 ${(T+B)/2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="${C_('--text')}">Flujo de caja acumulado (${div===1?"USD":"días"})</text>`;
   // relleno: rojo mientras la inversión no se recupera, verde cuando micro dog leg queda arriba
   const band=(f)=>{let p="";for(let t=0;t<H-1;t++){const a=cs[t],b=cw[t];if(!f(a,b))continue;p+=`M${x(t).toFixed(1)} ${y(Math.max(a,b)).toFixed(1)}H${x(t+1).toFixed(1)}V${y(Math.min(a,b)).toFixed(1)}H${x(t).toFixed(1)}Z`}return p};
   g+=`<path d="${band((a,b)=>b>a)}" fill="${C_('--gain')}" opacity=".28"/><path d="${band((a,b)=>a>b)}" fill="${C_('--down')}" opacity=".22"/>`;
   const line=(a,o)=>{let p="M"+x(0).toFixed(1)+" "+y(o?0:a[0]).toFixed(1);if(o)p+="L"+x(0).toFixed(1)+" "+y(a[0]).toFixed(1);for(let t=1;t<H;t++)p+="L"+x(t).toFixed(1)+" "+y(a[t]).toFixed(1);return p};
   g+=`<path d="${line(cs)}" fill="none" stroke="${C_('--text')}" stroke-width="2.6" stroke-linejoin="round"/>`;
   g+=`<path d="${line(cw,true)}" fill="none" stroke="${C_('--brand')}" stroke-width="2.6" stroke-linejoin="round"/>`;
-  g+=`<text x="${x(0)+26}" y="${y(cw[0])+4}" font-size="11.5" font-weight="700" fill="${C_('--down')}">inversión en el gyro (${fmt(-opCost,div)})</text>`;
-  if(S.fails.length){const f=S.fails[0],tb=Math.min(H-1,f+Math.round(D)),yf=y(cs[tb]);if(yf+34<B)g+=`<text x="${x(f)+5}" y="${yf+15}" font-size="11.5" fill="${C_('--muted')}"><tspan x="${x(f)+5}">falla: pulling ${fmt(-C,div)}</tspan><tspan x="${x(f)+5}" dy="14">+ ${es(D,D%1?1:0)} días parado sin vender</tspan></text>`}
+  g+=`<text x="${x(0)+26}" y="${y(cw[0])+4}" font-size="11.5" font-weight="700" fill="${C_('--down')}">Inversión: operación gyro (${fmt(-opCost,div)})</text>`;
+  if(S.fails.length){const f=S.fails[0],tb=Math.min(H-1,f+Math.round(D)),yf=y(cs[tb]);if(yf+34<B)g+=`<text x="${x(f)+5}" y="${yf+15}" font-size="11.5" fill="${C_('--muted')}"><tspan x="${x(f)+5}">Falla: pulling ${fmt(-C,div)}</tspan><tspan x="${x(f)+5}" dy="14">+ ${es(D,D%1?1:0)} días de pozo parado</tspan></text>`}
   const xe=Wd-R,ya=y(cs[H-1]),yw=y(cw[H-1]),sep=Math.max(0,34-Math.abs(ya-yw))/2,up=yw<=ya;
   const yB=up?yw-sep:yw+sep,yS=up?ya+sep:ya-sep;
-  g+=`<text x="${xe+8}" y="${yB-2}" font-size="12.5" font-weight="700" fill="${C_('--brand')}">Con micro dog leg</text><text x="${xe+8}" y="${yB+12}" font-size="11.5" fill="${C_('--muted')}">${W.n} falla${W.n===1?"":"s"} en ${es(H)} días</text>`;
+  g+=`<text x="${xe+8}" y="${yB-2}" font-size="12.5" font-weight="700" fill="${C_('--brand')}">Con sarta rediseñada</text><text x="${xe+8}" y="${yB+12}" font-size="11.5" fill="${C_('--muted')}">${W.n} falla${W.n===1?"":"s"} en ${es(H)} días</text>`;
   g+=`<text x="${xe+8}" y="${yS+6}" font-size="12.5" font-weight="700" fill="${C_('--text')}">Situación actual</text><text x="${xe+8}" y="${yS+20}" font-size="11.5" fill="${C_('--muted')}">${S.n} falla${S.n===1?"":"s"} en ${es(H)} días</text>`;
   const net=cw[H-1]-cs[H-1],evs=[...S.fails,...W.fails];let ta=Math.round(H*.77),bg=-1;for(let t=Math.max(pay??0,Math.round(H*.25));t<H-Math.round(H*.12);t++){if(evs.some(f=>t>f-H*.05&&t<f+H*.06))continue;const gp=y(cs[t])-y(cw[t]);if(gp>bg){bg=gp;ta=t}}const ym=(y(cw[ta])+y(cs[ta]))/2;
   if(net>0&&Math.abs(y(cw[ta])-y(cs[ta]))>62)g+=`<text x="${x(ta)}" y="${ym-3}" text-anchor="middle" font-size="16" font-weight="700" fill="${C_('--gain')}">Ahorro</text><text x="${x(ta)}" y="${ym+16}" text-anchor="middle" font-size="16" font-weight="700" fill="${C_('--gain')}">+${fmt(net,div)}</text>`;
@@ -337,17 +358,17 @@ function drawB(){
   const {S,W,D,C,div,lostS,lostW,opCost,days,netS,netW,T1,T2,H}=ST;
   // [nombre, actual, micro dog leg, tipo, explicación, qué es mejor: "up" | "down" | "inv"]
   const rows=[
-    ["Días entre fallas",T1,T2,"d","Dato de entrada: cada cuántos días falla el pozo","up"],
+    ["Días entre fallas",T1,T2,"d","Dato de entrada: frecuencia de falla del pozo","up"],
     ["Pullings",S.n,W.n,"n","Cantidad de intervenciones en "+es(H)+" días","down"],
-    ["Días parados",S.n*D,W.n*D+days,"d","Pullings × días parados; con micro dog leg suma las horas del gyro","down"],
+    ["Días de pozo parado",S.n*D,W.n*D+days,"d","Pullings × días de pozo parado; con sarta rediseñada incluye las horas de la operación gyro","down"],
     ["Gasto en pullings",S.n*C,W.n*C,"$","Pullings × costo por pulling","down"],
-    ["Venta perdida",lostS,lostW,"$","Días sin producir × P×Q","down"],
+    ["Producción diferida",lostS,lostW,"$","Días de pozo parado × caudal × margen","down"],
     ...(num("ered")>0?[["Energía eléctrica",S.en,W.en,"$","kW × 24 h × tarifa en días produciendo","down"]]:[]),
     ["Inversión",0,opCost,"$","Servicio + bajada + equipo"+(ST.RD?" + rediseño":""),"inv"],
-    ["Caja del pozo",netS,netW,"$","Venta de petróleo − pullings − energía − inversión","up"]];
+    ["Flujo de caja del pozo",netS,netW,"$","Venta de petróleo − pullings − energía − inversión","up"]];
   const Wd=760,L=170,R=200,rh=52,bh=15,top0=30;let g="";
-  const val=(v,k)=>k==="n"?es(v):k==="d"?es(v,v%1?1:0)+" d":fmt(v,div);
-  g+=`<text x="${L}" y="14" font-size="12.5" fill="${C_('--muted')}"><tspan fill="${C_('--now')}">■</tspan> Situación actual   <tspan fill="${C_('--brand')}">■</tspan> Con micro dog leg</text><text x="${Wd-8}" y="14" text-anchor="end" font-size="12.5" font-weight="700" fill="${C_('--muted')}">Diferencia</text>`;
+  const val=(v,k)=>k==="n"?(v<0?"−":"")+es(Math.abs(v)):k==="d"?(v<0?"−":"")+es(Math.abs(v),v%1?1:0)+" d":fmt(v,div);
+  g+=`<text x="${L}" y="14" font-size="12.5" fill="${C_('--muted')}"><tspan fill="${C_('--now')}">■</tspan> Situación actual   <tspan fill="${C_('--brand')}">■</tspan> Con sarta rediseñada</text><text x="${Wd-8}" y="14" text-anchor="end" font-size="12.5" font-weight="700" fill="${C_('--muted')}">Diferencia</text>`;
   rows.forEach(([name,a,b,k,how,better],i)=>{
     const top=top0+i*rh,mx=Math.max(a,b,1e-9),w=v=>Math.max(v>0?2:0,(Wd-L-R)*v/mx),last=i===rows.length-1,first=i===0;
     if(last||first)g+=`<rect x="0" y="${top-6}" width="${Wd}" height="${rh-2}" rx="8" fill="${C_('--alt')}"/>`;
@@ -367,7 +388,7 @@ function drawB(){
 function drawC(){
   const {S,W,C,G,SL,rigCost,gyroLost,lostS,lostW,div,hrs,pq}=ST;
   const PS=pq?S.inc.reduce((a,b)=>a+b,0)/pq:0,PW=pq?W.inc.reduce((a,b)=>a+b,0)/pq:0,pull=(S.n-W.n)*C,prod=lostS-(lostW-gyroLost)-ST.eS*(PW-PS),enS=(ST.eS-ST.eW)*PW;
-  const cost=[["Servicio gyro",G,"--brand","Servicio Norte Geolog, promedio"],["Slickline",SL,"--light","Una operación de slickline"],[ST.pist?"Horas de pistoneo":"Equipo",rigCost,"--mid",ST.pist?es(hrs)+" h de pistoneo × "+fmt(ST.PT,1)+"/h":es(hrs)+" h de equipo × "+fmt(ST.RIG,1)+"/h"],["Pulling dedicado",ST.PD,"--down","Sacar y bajar varillas solo para medir"],["Rediseño de sarta",ST.RD,"--cost2","Diferencia de costo de reubicar centralizadores"],["Producción parada",gyroLost,"--now",es(ST.days,2)+" d sin producir × P×Q"]];
+  const cost=[["Servicio gyro",G,"--brand","Servicio Norte Geolog, promedio"],["Slickline",SL,"--light","Una operación de slickline"],[ST.pist?"Horas de pistoneo":"Equipo",rigCost,"--mid",ST.pist?es(hrs)+" h de pistoneo × "+fmt(ST.PT,1)+"/h":es(hrs)+" h de equipo × "+fmt(ST.RIG,1)+"/h"],["Pulling dedicado",ST.PD,"--down","Extracción y bajada de varillas solo para el relevamiento"],["Rediseño de sarta",ST.RD,"--cost2","Diferencia de costo de reubicar centralizadores"],["Producción diferida",gyroLost,"--now",es(ST.days,2)+" d sin producir × P×Q"]];
   const back=[["Pullings evitados",pull,"--gain",(S.n-W.n)+" pullings × "+fmt(C,1)],["Producción recuperada",prod,"--gain2",es(PW-PS,1)+" días más produciendo × P×Q "+fmt(pq,1)+"/d, neto de energía"],["Energía ahorrada",enS,"--gain3","Menos fricción varilla-tubing: "+es(num("ered"))+" % menos consumo del motor"]];
   const fix=a=>a.map(s=>[s[0],Math.max(0,s[1]),s[2],s[3]]);
   const cs=fix(cost),bs=fix(back),tc=cs.reduce((a,s)=>a+s[1],0),tb=bs.reduce((a,s)=>a+s[1],0);
@@ -378,11 +399,11 @@ function drawC(){
       g+=`<rect x="${xx}" y="${yy}" width="${w}" height="${bh}" fill="${C_(s[2])}" stroke="${C_('--card')}" stroke-width="1.5"/>`;
       const tx=(xx<cut&&xx+w>cut)?cut+8:xx+8;if(xx+w-tx>90)g+=`<text x="${tx}" y="${yy+19}" font-size="12.5" font-weight="700" fill="#fff">${s[0]}</text><text x="${tx}" y="${yy+36}" font-size="12.5" fill="#fff">${fmt(s[1],div)}</text>`;
       xx+=w});};
-  bar(cs,14,"Inversión",tc,'--brand');{let k=0;cs.forEach(s=>{if(s[1]<=0)return;const t=`${s[0]} ${fmt(s[1],div)}`,lx=cut+14+(k%2)*230,ly=10+Math.floor(k/2)*17;g+=`<rect x="${lx}" y="${ly}" width="10" height="10" rx="2" fill="${C_(s[2])}"/><text x="${lx+14}" y="${ly+9}" font-size="12.5" fill="${C_('--text')}">${t}</text>`;k++;});}bar(bs,82,"Devuelve",tb,'--gain');
+  bar(cs,14,"Inversión",tc,'--brand');{let k=0;cs.forEach(s=>{if(s[1]<=0)return;const t=`${s[0]} ${fmt(s[1],div)}`,lx=cut+14+(k%2)*230,ly=10+Math.floor(k/2)*17;g+=`<rect x="${lx}" y="${ly}" width="10" height="10" rx="2" fill="${C_(s[2])}"/><text x="${lx+14}" y="${ly+9}" font-size="12.5" fill="${C_('--text')}">${t}</text>`;k++;});}bar(bs,82,"Beneficio",tb,'--gain');
   const net=tb-tc,ratio=tc>0?tb/tc:0;
   g+=`<line x1="${L+tc*sc}" x2="${L+tc*sc}" y1="10" y2="134" stroke="${C_('--head')}" stroke-dasharray="3 3"/>`;
   if(net>0)g+=`<path d="M${L+tc*sc} 146h${net*sc}" stroke="${C_('--gain')}" stroke-width="3"/><text x="${L+tc*sc+net*sc/2}" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="${C_('--gain')}">Ahorro ${fmt(net,div)}</text>`;
-  g+=`<text x="${L}" y="210" font-size="30" font-weight="700" fill="${C_('--head')}">${ratio?"× "+es(ratio,1):"–"}</text><text x="${L+90}" y="203" font-size="14" fill="${C_('--text')}">Por cada USD 1 puesto en la operación gyro,</text><text x="${L+90}" y="221" font-size="14" fill="${C_('--text')}">el pozo devuelve USD ${ratio?es(ratio,1):"–"} en el horizonte elegido.</text>`;
+  g+=`<text x="${L}" y="210" font-size="30" font-weight="700" fill="${C_('--head')}">${ratio?"× "+es(ratio,1):"–"}</text><text x="${L+90}" y="203" font-size="14" fill="${C_('--text')}">Cada USD 1 invertido en la operación gyro</text><text x="${L+90}" y="221" font-size="14" fill="${C_('--text')}">genera USD ${ratio?es(ratio,1):"–"} de beneficio en el horizonte seleccionado.</text>`;
   $("chC").innerHTML=g+`<g id="hovC"></g>`;GC={segs,Wd};
 }
 
@@ -401,10 +422,10 @@ function hovA(e){
   const ev=[0,...S.fails,...W.fails];if(pay!==null)ev.push(pay);
   const near=ev.reduce((a,b)=>Math.abs(b-t)<Math.abs(a-t)?b:a,ev[0]);if(Math.abs(near-t)<=H/70)t=near;
   const df=cw[t]-cs[t];
-  const lines=[{t:"Día "+t,b:1},{t:"Situación actual: "+fmt(cs[t],div)},{t:"Con micro dog leg: "+fmt(cw[t],div),c:'--brand'},{t:(df>=0?"Ahorro hasta acá: +":"Inversión por recuperar: ")+fmt(Math.abs(df),div),c:df>=0?'--gain':'--down',b:1}];
+  const lines=[{t:"Día "+t,b:1},{t:"Situación actual: "+fmt(cs[t],div)},{t:"Con sarta rediseñada: "+fmt(cw[t],div),c:'--brand'},{t:(df>=0?"Ahorro acumulado: +":"Inversión por recuperar: ")+fmt(Math.abs(df),div),c:df>=0?'--gain':'--down',b:1}];
   if(t===0)lines.push({t:"Operación gyro: "+fmt(ST.opCost,div)+" y "+es(ST.days,2)+" d sin producir"});
-  if(S.fails.includes(t))lines.push({t:"Situación actual: pulling + "+es(ST.D,1)+" d parado"},{t:"Con micro dog leg el pozo sigue produciendo",c:'--gain'});
-  if(W.fails.includes(t))lines.push({t:"Con micro dog leg también hay pulling",c:'--down'},{t:"(cada "+es(ST.T2)+" d en vez de cada "+es(ST.T1)+" d)"});
+  if(S.fails.includes(t))lines.push({t:"Situación actual: pulling y "+es(ST.D,1)+" d de pozo parado"},{t:"Con sarta rediseñada, el pozo continúa en producción",c:'--gain'});
+  if(W.fails.includes(t))lines.push({t:"Con sarta rediseñada también se requiere pulling",c:'--down'},{t:"(cada "+es(ST.T2)+" d, en lugar de cada "+es(ST.T1)+" d)"});
   if(t===pay)lines.push({t:"Payout: acá se recupera el gyro",c:'--mid',b:1});
   const X=x(t);
   $("hovA").innerHTML=`<line x1="${X}" x2="${X}" y1="${T}" y2="${B}" stroke="${C_('--head')}" stroke-opacity=".35"/><circle cx="${X}" cy="${y(cs[t])}" r="5" fill="${C_('--card')}" stroke="${C_('--text')}" stroke-width="2.2"/><circle cx="${X}" cy="${y(cw[t])}" r="5" fill="${C_('--card')}" stroke="${C_('--brand')}" stroke-width="2.2"/>`+tip(X,(y(cs[t])+y(cw[t]))/2,lines,Wd,B);
@@ -412,7 +433,7 @@ function hovA(e){
 function hovB(e){
   const s=$("chB"),pt=svgPt(s,e),g=GB,i=Math.floor((pt.y-g.top0+6)/g.rh);if(i<0||i>=g.rows.length){$("hovB").innerHTML="";return}
   const [name,a,b,k,how,better]=g.rows[i],dif=b-a,good=better==="up"?dif>=0:dif<=0;
-  const lines=[{t:name,b:1},{t:"Situación actual: "+g.val(a,k)},{t:"Con micro dog leg: "+g.val(b,k)},{t:"Diferencia: "+(dif>0?"+":"")+g.val(dif,k),b:1,c:better==="inv"?'--brand':(good?'--gain':'--down')},{t:how}];
+  const lines=[{t:name,b:1},{t:"Situación actual: "+g.val(a,k)},{t:"Con sarta rediseñada: "+g.val(b,k)},{t:"Diferencia: "+(dif>0?"+":"")+g.val(dif,k),b:1,c:better==="inv"?'--brand':(good?'--gain':'--down')},{t:how}];
   $("hovB").innerHTML=`<rect x="2" y="${g.top0-6+i*g.rh}" width="${g.Wd-4}" height="${g.rh-2}" rx="8" fill="none" stroke="${C_('--brand')}" stroke-width="1.5"/>`+tip(Math.min(pt.x,g.Wd-260),pt.y,lines,g.Wd,g.top0+g.rows.length*g.rh);
 }
 function hovC(e){
@@ -433,6 +454,7 @@ $("t2").addEventListener("input",()=>calc(false));
 $("uUsd").onclick=()=>{unit="usd";$("uUsd").setAttribute("aria-pressed","true");$("uDay").setAttribute("aria-pressed","false");calc(false)};
 $("uDay").onclick=()=>{unit="day";$("uDay").setAttribute("aria-pressed","true");$("uUsd").setAttribute("aria-pressed","false");calc(false)};
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>calc(false));
+document.querySelectorAll("button.ej").forEach(b=>b.onclick=()=>{const on=b.dataset.ej==="1";Object.keys(EJ).forEach(k=>$(k).value=on?EJ[k]:"");calc(true)});
 calc(true);
 
 /* ---------- informe por mail ---------- */
@@ -460,7 +482,7 @@ $("infForm").addEventListener("submit",async ev=>{
     opCost:Math.round(S.opCost),payout:S.pay,ganancia:Math.round(S.d[S.H-1]),nS:S.S.n,nW:S.W.n,cajaS:Math.round(cs[S.H-1]),cajaW:Math.round(cw[S.H-1]),grafico:await chartPng()};
   if(was!=="usd"){unit=was;calc(false)}
   try{const r=await fetch(INFORME_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(r=>r.json());
-    msg.textContent=r.ok?"Listo: le enviamos el informe a "+mail+".":"No se pudo enviar: "+(r.error||"intente de nuevo.")}
+    msg.textContent=r.ok?"El informe fue enviado a "+mail+".":"No se pudo enviar: "+(r.error||"intente de nuevo.")}
   catch(e){msg.textContent="No se pudo enviar. Intente de nuevo en unos minutos."}
   btn.disabled=false;
 });
