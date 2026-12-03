@@ -668,7 +668,7 @@ let G=null;
 function build(){if(!pg.classList.contains('on'))return;const W=pg.clientWidth,H=pg.offsetHeight,hero=pg.querySelector('.hero'),band=pg.querySelector('.vmband');if(!hero||!band)return;
  const wr=pg.querySelector('.hero .w').getBoundingClientRect(),pr=pg.getBoundingClientRect();const margin=W-(wr.right-pr.left);
  const sm=margin<70,xv=sm?W-12:Math.min(W-24,(wr.right-pr.left)+margin*0.45),sc=sm?0.6:1;
- const y0=hero.offsetTop+26,yL=band.offsetTop+band.offsetHeight*0.55,R=Math.min(sm?120:260,(yL-y0)*0.3,xv-40),yk=yL-R,xe=Math.max(sm?14:40,W*0.05);
+ const y0=hero.offsetTop+26,yL=band.offsetTop+band.offsetHeight*0.55,R=Math.min(sm?200:300,(yL-y0)*0.3,xv-30),yk=yL-R,xe=Math.max(sm?14:40,W*0.05);
  const d=`M${xv} ${y0} L${xv} ${yk} A${R} ${R} 0 0 1 ${xv-R} ${yL} L${xe} ${yL}`;
  sv.setAttribute('height',H);sv.setAttribute('viewBox',`0 0 ${W} ${H}`);plan.setAttribute('d',d);done.setAttribute('d',d);
  head.innerHTML=`<path d="M${xv-14} ${y0} H${xv+14} M${xv-9} ${y0-8} H${xv+9} V${y0} H${xv-9}Z"></path>`;
@@ -679,9 +679,9 @@ function update(){if(!G||!pg.classList.contains('on'))return;const top=pg.getBou
  if(sy<=s1){const s=sy/s1;let rEnd=(G.yL+top-s1)/vh;rEnd=Math.max(0.3,Math.min(0.95,rEnd));const r=0.55+(rEnd-0.55)*s;const ty=sy+vh*r-top;
   if(ty<=G.yk)l=Math.max(0,ty-G.y0);else{let lo=G.yk-G.y0,hi=G.Lv;for(let i=0;i<22;i++){const m=(lo+hi)/2;ptAt(m).y<ty?lo=m:hi=m}l=lo}l=Math.min(l,G.Lv)}
  else l=G.Lv+(G.L-G.Lv)*Math.min(1,(sy-s1)/d);if(sy<=s1)l=Math.min(l,G.Lv);
- const p=ptAt(l),q=ptAt(l+1),ang=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI-90;
+ const h=46*G.sc;l=Math.max(h,Math.min(G.L-h,l));const A=ptAt(l-h),B=ptAt(l+h),p={x:(A.x+B.x)/2,y:(A.y+B.y)/2},ang=Math.atan2(B.y-A.y,B.x-A.x)*180/Math.PI-90;
  tool.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${ang}) scale(${G.sc})`);
- done.style.strokeDasharray=`${l} ${G.L}`;
+ done.style.strokeDasharray=`${Math.max(0,l-h)} ${G.L}`;
  const inc=l<=G.yk-G.y0?0:l>=G.Lv?90:(l-(G.yk-G.y0))/(Math.PI*G.R/2)*90,md=Math.round(l/G.Lv*3100);
  lab.innerHTML=`<tspan dy="0">MD ${md.toLocaleString('es-AR')} m</tspan><tspan dy="13">INC ${inc.toFixed(1)}°</tspan><tspan dy="13">AZI 127.1°</tspan>`;const hz=l>=G.Lv||inc>=45,lx=hz?p.x:p.x+14+40*Math.sin(inc*Math.PI/180)*G.sc,ly=hz?p.y-60:p.y-16;lab.setAttribute('text-anchor',hz?'middle':'start');lab.querySelectorAll('tspan').forEach(t=>t.setAttribute('x',lx));lab.setAttribute('x',lx);lab.setAttribute('y',ly);lab.style.display=G.lab?'':'none'}
 let raf=0;const tick=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;update()})};
