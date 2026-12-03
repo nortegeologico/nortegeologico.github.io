@@ -594,7 +594,7 @@ if(LANG==='en')setLang('en');
 /* ---- Números y barras animadas ---- */
 (function(){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const run=el=>{if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.count;if(RM||!to){el.textContent=to;return}
-  const t0=performance.now(),D=30000;const f=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,2);el.textContent=Math.round(+el.dataset.count*e);if(p<1)requestAnimationFrame(f)};el.textContent=0;requestAnimationFrame(f)};
+  const t0=performance.now(),D=15000;const f=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,2);el.textContent=Math.round(+el.dataset.count*e);if(p<1)requestAnimationFrame(f)};el.textContent=0;requestAnimationFrame(f)};
  if(!('IntersectionObserver' in window)){document.querySelectorAll('[data-count]').forEach(e=>e.textContent=e.dataset.count);document.querySelectorAll('.grow').forEach(e=>e.classList.add('in'));return}
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const el=x.target;if(el.dataset.count!==undefined)run(el);else el.classList.add('in');io.unobserve(el)}),{threshold:.35});
  const watch=()=>document.querySelectorAll('.page.on [data-count],.page.on .grow').forEach(e=>{if(!e.dataset.done&&!e.classList.contains('in'))io.observe(e)});
