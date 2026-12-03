@@ -236,7 +236,7 @@ html[data-theme=dark]{--noche:#0B1620;--panel:#12212E;--panel2:#162839;--linea:#
 </div></header>
 <!-- INICIO -->
 <main>
-<div class="page" id="p-inicio"><svg class="well" aria-hidden="true"><path class="wplan"></path><path class="wdone"></path><g class="whead"></g><g class="wtool"><line class="wcable" x1="0" y1="-60" x2="0" y2="-44"></line><rect class="wsock" x="-2.6" y="-47" width="5.2" height="9" rx="1.5"></rect><rect class="wbody" x="-4.2" y="-38" width="8.4" height="76" rx="3"></rect><rect class="wgyro" x="-4.2" y="-7" width="8.4" height="14"></rect><path class="wcent" d="M-4.2 -33 Q-13 -24 -4.2 -15 M4.2 -33 Q13 -24 4.2 -15 M-4.2 14 Q-13 23 -4.2 32 M4.2 14 Q13 23 4.2 32"></path><path class="wnose" d="M-4.2 37 Q0 47 4.2 37"></path></g><text class="wlab"></text></svg>
+<div class="page" id="p-inicio"><svg class="well" aria-hidden="true"><path class="wplan"></path><path class="wdone"></path><g class="whead"></g><g class="wtool"><rect class="wsock" x="-2.6" y="-47" width="5.2" height="9" rx="1.5"></rect><rect class="wbody" x="-4.2" y="-38" width="8.4" height="76" rx="3"></rect><rect class="wgyro" x="-4.2" y="-7" width="8.4" height="14"></rect><path class="wcent" d="M-4.2 -33 Q-13 -24 -4.2 -15 M4.2 -33 Q13 -24 4.2 -15 M-4.2 14 Q-13 23 -4.2 32 M4.2 14 Q13 23 4.2 32"></path><path class="wnose" d="M-4.2 37 Q0 47 4.2 37"></path></g><text class="wlab"></text></svg>
 <section class="hero grid-bg">
 <div class="w">
 <div class="kicker" data-i="ui6">Petróleo · Gas · Minería</div>
@@ -510,7 +510,7 @@ html[data-theme=dark]{--noche:#0B1620;--panel:#12212E;--panel2:#162839;--linea:#
 </main>
 <footer><div class="w">
 <div class="cols">
-<div><img alt="Norte Geológico" class="lg-l" height="54" loading="lazy" decoding="async" src="media/logo.webp" style="height:54px;width:auto;margin-bottom:12px" width="89"/><img alt="Norte Geológico" class="lg-d" height="54" loading="lazy" decoding="async" src="media/logo-neg.webp" style="height:54px;width:auto;margin-bottom:12px" width="89"/><p data-i="ui84" style="margin:0">Servicios de medición de pozos para Petróleo, Gas y Minería.</p></div>
+<div><p data-i="ui84" style="margin:0">Servicios de medición de pozos para Petróleo, Gas y Minería.</p></div>
 <div><b data-i="ui211">Secciones</b><a data-i="ui3" href="#nosotros">Nosotros</a><a data-i="ui200" href="#petroleo-gas">Petróleo y Gas</a><a data-i="ui201" href="#mineria">Minería</a><a data-i="ui7" href="#cotizar">Solicitar cotización</a></div>
 <div><b data-i="ui90">Contacto</b><a href="https://wa.me/5491121662209" rel="noopener" target="_blank">WhatsApp +54 9 11 2166-2209</a><a data-ct="mail" href="mailto:info@nortegeolog.com">info@nortegeolog.com</a><a data-ct="linkedin" href="https://www.linkedin.com/company/nortegeolog" rel="noopener" target="_blank">LinkedIn</a><a data-ct="instagram" href="https://www.instagram.com/nortegeolog/" rel="noopener" target="_blank">Instagram</a><a data-ct="escuchamos" data-i="ui91" href="https://docs.google.com/forms/d/e/1FAIpQLSfPAPsbl0R8DUSbSixyL4jSybDURtO_lVMGLEicfAdAswkfVA/viewform" rel="noopener" target="_blank">Sugerencias</a></div>
 </div>
@@ -683,7 +683,7 @@ function update(){if(!G||!pg.classList.contains('on'))return;const top=pg.getBou
  tool.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${ang}) scale(${G.sc})`);
  done.style.strokeDasharray=`${l} ${G.L}`;
  const inc=l<=G.yk-G.y0?0:l>=G.Lv?90:(l-(G.yk-G.y0))/(Math.PI*G.R/2)*90,md=Math.round(l/G.Lv*3100);
- lab.innerHTML=`<tspan dy="0">MD ${md.toLocaleString('es-AR')} m</tspan><tspan dy="13">INC ${inc.toFixed(1)}°</tspan><tspan dy="13">AZI 127.1°</tspan>`;const lx=p.x,ly=p.y-(l<G.Lv&&inc<45?92:70)*G.sc-20;lab.setAttribute('text-anchor','middle');lab.querySelectorAll('tspan').forEach(t=>t.setAttribute('x',lx));lab.setAttribute('x',lx);lab.setAttribute('y',ly);lab.style.display=G.lab?'':'none'}
+ lab.innerHTML=`<tspan dy="0">MD ${md.toLocaleString('es-AR')} m</tspan><tspan dy="13">INC ${inc.toFixed(1)}°</tspan><tspan dy="13">AZI 127.1°</tspan>`;const hz=l>=G.Lv||inc>=45,lx=hz?p.x:p.x+14+40*Math.sin(inc*Math.PI/180)*G.sc,ly=hz?p.y-60:p.y-16;lab.setAttribute('text-anchor',hz?'middle':'start');lab.querySelectorAll('tspan').forEach(t=>t.setAttribute('x',lx));lab.setAttribute('x',lx);lab.setAttribute('y',ly);lab.style.display=G.lab?'':'none'}
 let raf=0;const tick=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;update()})};
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{build()});addEventListener('hashchange',()=>setTimeout(build,60));
 if('ResizeObserver' in window)new ResizeObserver(()=>build()).observe(pg);setTimeout(build,50);addEventListener('load',build)})()</script>
