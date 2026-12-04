@@ -699,9 +699,9 @@ function update(){if(!G||!SF.xs||!pg.classList.contains('on'))return;const V=win
  else{const A=ptAt(l-h),B=ptAt(l+h);p={x:(A.x+B.x)/2,y:(A.y+B.y)/2};ang=Math.atan2(B.y-A.y,B.x-A.x)*180/Math.PI-90;tp={x:G.xv,y:G.y0};pay=25*k+(G.y0-SF.hangY)+(l-h)}
  const inHole=phase===3;
  const ln=sv.querySelector('.wline:not(.wl2)');ln.setAttribute('x1',G.xv);ln.setAttribute('y1',SF.shy);ln.setAttribute('x2',tp.x);ln.setAttribute('y2',tp.y);
- const fr=Math.min(1,pay/SF.ptot),rd=14-6*fr;SF.rot=-(pay/(rd*SF.k))*57.2958;
+ const fr=Math.min(1,pay/SF.ptot),rd=14-6*fr;SF.rot=(pay/(rd*SF.k))*57.2958;
  const rl=sv.querySelector('.wreel');rl.setAttribute('transform',`translate(${SF.rx} ${SF.ry}) rotate(${SF.rot}) scale(${SF.k})`);rl.querySelector('.wdrum').setAttribute('r',rd);
- sv.querySelector('.wl2').setAttribute('d',`M${SF.rx} ${SF.ry+rd*SF.k} L${SF.xs} ${SF.ys+SF.rs} A${SF.rs} ${SF.rs} 0 0 0 ${SF.xv-6*SF.k} ${SF.ys} L${SF.xv-6*SF.k} ${SF.shy} A${3*SF.k} ${3*SF.k} 0 0 1 ${SF.xv} ${SF.shy}`);
+ sv.querySelector('.wl2').setAttribute('d',`M${SF.rx} ${SF.ry-rd*SF.k} L${SF.xs} ${SF.ys+SF.rs} A${SF.rs} ${SF.rs} 0 0 0 ${SF.xv-6*SF.k} ${SF.ys} L${SF.xv-6*SF.k} ${SF.shy} A${3*SF.k} ${3*SF.k} 0 0 1 ${SF.xv} ${SF.shy}`);
  tool.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${ang}) scale(${G.sc})`);
  done.style.strokeDasharray=`${inHole?Math.max(0,l-h):0} ${G.L}`;
 const Lv0=G.yk-G.y0,Lc=Math.PI*G.R/2,lh=Math.max(0,l-46*G.sc),Lh=Math.max(1,G.L-G.Lv);let md,inc,azi;if(lh<=Lv0){md=lh/Lv0*2650;inc=0.25+1.1*Math.pow(Math.sin(md/520),2)+0.25*Math.sin(md/97);azi=(205+70*Math.sin(md/610)+25*Math.sin(md/173)+360)%360}else if(lh<=Lv0+Lc){const f=(lh-Lv0)/Lc;md=2650+f*770;inc=1.4+(89.6-1.4)*(f*f*(3-2*f));const af=Math.min(1,f*2.2);azi=(1-af)*(205+70*Math.sin(2650/610))+af*(151.5+1.2*Math.sin(md/90))}else{const f=(lh-Lv0-Lc)/Lh;md=3420+f*2780;inc=89.6+1.1*Math.sin(md/260)+0.35*Math.sin(md/71);azi=151.5+1.6*Math.sin(md/430)+0.4*Math.sin(md/97)}md=Math.round(md);azi=((azi%360)+360)%360;
