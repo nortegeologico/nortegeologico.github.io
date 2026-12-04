@@ -689,7 +689,7 @@ function update(){if(!G||!pg.classList.contains('on'))return;const V=window.visu
   if(ty<=G.yk)l=Math.max(0,ty-G.y0);else{let lo=G.yk-G.y0,hi=G.Lv;for(let i=0;i<22;i++){const m=(lo+hi)/2;ptAt(m).y<ty?lo=m:hi=m}l=lo}l=Math.min(l,G.Lv)}
  else l=G.Lv+(G.L-G.Lv)*Math.min(1,(sy-s1)/d);if(sy<=s1)l=Math.min(l,G.Lv);
  const k=G.sc,h=47*k,Lt=2*h;const ez=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
- const tgt=sy>4?1:0;if(AN.t!==tgt){AN.t=tgt;AN.t0=performance.now();AN.a0=AN.a;anim()}
+ const tgt=sy>4?1:0,vis=sy<G.y0+top-70;if(!vis){AN.a=1;AN.t=1}else if(AN.t!==tgt){AN.t=tgt;AN.t0=performance.now();AN.a0=AN.a;anim()}
  const ramp=ez((sy-4)/220);l=h+(Math.max(h,l)-h)*ramp;l=Math.max(h,Math.min(G.L-h,l));
  let p,ang,tp,phase=AN.a<0.6?1:AN.a<1?2:3,pay=0;
  if(phase===1){const e=ez(AN.a/0.6),th=90*(1-e),r=th*Math.PI/180,dx=Math.sin(r),dy=-Math.cos(r);
