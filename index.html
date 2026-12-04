@@ -675,7 +675,7 @@ function build(){if(!pg.classList.contains('on'))return;const W=pg.clientWidth,H
  const k=sc,gx0=xv-235*k,rx=xv-200*k,ry=y0-22*k,shy=y0-118*k,hx1=xv-140*k,hx2=xv-72*k,hy=y0-14*k;
  sv.querySelector('.wground').setAttribute('d',`M${gx0} ${y0} H${xv+22*k}`);
  sv.querySelector('.whorse').innerHTML=[hx1,hx2].map(x=>`<path d="M${x-7*k} ${y0} L${x} ${hy} L${x+7*k} ${y0} M${x-9*k} ${hy} H${x+9*k}"></path>`).join('');
- const rl=sv.querySelector('.wreel');rl.dataset.x=rx;rl.dataset.y=ry;rl.dataset.k=k;
+ const rl=sv.querySelector('.wreel');
  const sh=sv.querySelector('.wsheave:not(.wsh2)');sh.setAttribute('cx',xv);sh.setAttribute('cy',shy);sh.setAttribute('r',5*k);
  {const yt=shy-6*k,bl=xv-21*k,br=xv+21*k,tl=xv-6*k,tr=xv+6*k,n=6;let br2='';for(let i=0;i<n;i++){const f0=i/n,f1=(i+1)/n,y_0=y0+(yt-y0)*f0,y_1=y0+(yt-y0)*f1,xl0=bl+(tl-bl)*f0,xr0=br+(tr-br)*f0,xl1=bl+(tl-bl)*f1,xr1=br+(tr-br)*f1;br2+=`M${xl0} ${y_0} L${xr1} ${y_1} M${xr0} ${y_0} L${xl1} ${y_1} M${xl1} ${y_1} H${xr1} `}
  head.innerHTML+=`<path class="dk" d="M${bl} ${y0} L${tl} ${yt} M${br} ${y0} L${tr} ${yt} ${br2}"></path><path class="dkf" d="M${xv-30*k} ${y0-9*k} H${xv+30*k}"></path><rect class="dkc" x="${xv-9*k}" y="${yt-6*k}" width="${18*k}" height="${6*k}"></rect>`}
