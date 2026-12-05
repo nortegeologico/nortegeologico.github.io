@@ -106,6 +106,10 @@ button.ej.lnk{margin:0;padding:0;border:0;background:none;color:var(--brand);fon
 .lead{font-size:20px;color:var(--head);margin:0 0 4px;font-weight:700}
 label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:block;color:var(--muted);font-size:12px}label.file input{display:block;margin-top:4px;font-size:13px;max-width:100%}
 #cKr{margin:2px 0 0}
+.cbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px}.cbar .seg{flex:0 1 330px;margin:0}.cbar button.ej{margin:0}
+.tp{display:grid;grid-template-columns:1fr 78px 18px 22px;gap:6px;align-items:center;margin:0 0 6px}.tp span{font-size:12.5px;color:var(--muted)}.tp button{border:0;background:none;color:var(--down);font-size:18px;cursor:pointer;padding:0}
+.stt{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:10px;font-variant-numeric:tabular-nums}.stt th,.stt td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.stt th:first-child,.stt td:first-child{text-align:left}.stt th{color:var(--muted);font-weight:700}
+
 .stack>*{min-width:0}.hscroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.mob-only{display:none}@media(max-width:760px){.hscroll svg{min-width:740px}.mob-only{display:block}}
 </style>
 
@@ -240,68 +244,77 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
   </div>
   </section>
 <section id="cen" hidden>
-  <p class="sub">Esta sección compara dos diseños de centralización de la sarta de varillas: uno hecho con el survey MWD (una estación cada 30 m) y otro hecho con el relevamiento gyro continuo. El pozo real es el que registra el gyro, y contra él se verifica cada diseño. Los cálculos se hacen en su navegador: los datos que cargue no se envían a ningún servidor.</p>
+  <p class="sub">Esta sección compara diseños de centralización de la sarta de varillas hechos con distintos surveys (por ejemplo, el MWD, con una estación cada 30 m, y el relevamiento gyro continuo). El survey de referencia representa el pozo real, y contra él se verifica cada diseño. Los cálculos se hacen en su navegador: los datos que cargue no se envían a ningún servidor.</p>
   <div class="grid">
     <div class="stack">
       <div class="kpis">
         <div class="kpi hl"><div class="v" id="ckBad">–</div><div class="l">Varillas con contacto sin proteger en el pozo real</div></div>
         <div class="kpi"><div class="v" id="ckG">–</div><div class="l">Guías instaladas</div></div>
-        <div class="kpi"><div class="v" id="ckM">–</div><div class="l">Guías necesarias según MWD</div></div>
-        <div class="kpi"><div class="v" id="ckY">–</div><div class="l">Guías necesarias según gyro</div></div>
+        <div class="kpi"><div class="v" id="ckM">–</div><div class="l" id="ckMl">Guías necesarias según el diseño</div></div>
+        <div class="kpi"><div class="v" id="ckY">–</div><div class="l" id="ckYl">Guías necesarias según la referencia</div></div>
       </div>
       <p class="warn" id="cWarn" hidden></p>
       <div class="panel prop" id="cResP">
         <h3>Resultado del diseño</h3>
         <p class="idea" id="cRes"></p>
         <div class="cmp" id="cCmp"></div>
+        <div id="cStats"></div>
+        <button type="button" class="ej" id="cCsv" style="margin-top:12px">Descargar tabla de diseño (CSV)</button>
       </div>
       <div class="panel prop">
         <h3><span class="badge">D</span>Pozo, severidad de dog leg y carga lateral por varilla</h3>
-        <p class="idea">A la izquierda, el pozo completo: toque una profundidad para ver ese tramo en detalle. En el tramo: el esquema del pozo (casing, tubing, varillas y guías), la severidad de dog leg según cada dato y la carga lateral de cada varilla en el pozo real frente a la capacidad de las guías instaladas.</p>
-        <div class="seg" role="group" aria-label="Largo del tramo" style="max-width:360px;margin:0 0 8px"><button data-win="30" aria-pressed="false">30 m</button><button data-win="60" aria-pressed="true">60 m</button><button data-win="120" aria-pressed="false">120 m</button></div>
-        <div class="hscroll"><svg id="chD" viewBox="0 0 760 640" role="img" aria-label="Pozo, severidad de dog leg y carga lateral por varilla" style="cursor:pointer"></svg></div><p class="note mob-only">Deslice el gráfico hacia los costados para ver todas las pistas.</p>
+        <p class="idea">A la izquierda, el pozo completo: toque una profundidad para ver ese tramo en detalle. En el tramo se ven el esquema del pozo (casing, tubing, varillas y guías), la severidad de dog leg de cada survey y la carga lateral de cada varilla en el pozo real frente a la capacidad de las guías instaladas. Con «Poner en marcha», la sarta se mueve con la carrera y los golpes por minuto indicados.</p>
+        <div class="cbar">
+          <div class="seg" role="group" aria-label="Largo del tramo"><button data-win="30" aria-pressed="false">30 m</button><button data-win="60" aria-pressed="true">60 m</button><button data-win="120" aria-pressed="false">120 m</button></div>
+          <button type="button" class="ej" id="cRun" aria-pressed="false">▶ Poner en marcha</button>
+        </div>
+        <div class="hscroll"><svg id="chD" viewBox="0 0 760 640" role="img" aria-label="Pozo, severidad de dog leg y carga lateral por varilla" style="cursor:pointer"></svg></div>
+        <p class="note mob-only">Deslice el gráfico hacia los costados para ver todas las pistas.</p>
         <div class="legend">
-          <span><i style="background:var(--brand);height:3px"></i>Gyro (pozo real)</span>
-          <span><i style="background:var(--now);height:3px"></i>MWD</span>
+          <span><i style="background:var(--brand);height:3px"></i><span id="lgRef">Referencia (pozo real)</span></span>
+          <span><i style="background:var(--now);height:3px"></i><span id="lgDes">Survey de diseño</span></span>
           <span><i style="background:var(--head)"></i>Guía</span>
           <span><i style="background:var(--down)"></i>Contacto sin proteger</span>
           <span><i style="background:var(--gain);height:3px"></i>Capacidad de las guías</span>
         </div>
       </div>
-      <p class="note">Cálculo: trayectoria por mínima curvatura y carga lateral con el modelo de sarta flexible (soft-string): tensión por cambio de dirección más la componente normal del peso, evaluada en tramos del largo de una varilla. Tensión estática en carrera ascendente: peso de la sarta en el fluido más la carga de fluido sobre el pistón (nivel de fluido en la bomba). No incluye efectos dinámicos, fricción ni barras de peso. Criterio de referencia: 50 lbf de carga lateral por guía y carga por varilla menor a 200 lbf (Hein y Rowlan, Southwestern Petroleum Short Course, 2019). Una varilla sin guías se considera protegida si su carga no supera la admisible por guía.</p>
+      <p class="note">Cálculo: trayectoria por mínima curvatura y carga lateral con el modelo de sarta flexible (soft-string): tensión por cambio de dirección más la componente normal del peso, evaluada en tramos del largo de una varilla. Tensión en carrera ascendente: si se ingresa la carga máxima en la barra pulida (dinamómetro), se parte de ese valor en superficie; si no, se usa la carga estática (peso de la sarta en el fluido más la carga de fluido sobre el pistón, con nivel de fluido en la bomba). No incluye la ecuación de onda ni la fricción. Criterio de referencia: 50 lbf de carga lateral por guía y carga por varilla menor a 200 lbf (Hein y Rowlan, Southwestern Petroleum Short Course, 2019). Una varilla sin guías se considera protegida si su carga no supera la admisible por guía.</p>
     </div>
 
     <aside class="side" aria-label="Parámetros de centralización">
       <div class="panel">
-        <h2>Datos del pozo</h2>
-        <div class="seg" role="group" aria-label="Datos" style="margin:0 0 8px"><button id="cIl" aria-pressed="true">Pozo ilustrativo</button><button id="cRe" aria-pressed="false">Mis surveys</button></div>
-        <p class="note" id="cIlNote" style="margin:0 0 4px">Pozo dirigido de 1.800 m con tramos de micro dog leg, generado para ilustrar el método. No corresponde a un pozo real.</p>
+        <h2>Surveys</h2>
+        <div class="field" style="grid-template-columns:80px 1fr"><label for="cSrc">Pozo</label><select id="cSrc"></select></div>
+        <p class="note" id="cSrcNote" style="margin:0 0 6px"></p>
         <div id="cReal" hidden>
-          <label class="file" for="fMwd"><b>Survey MWD</b><small>CSV, TXT o LAS con profundidad medida, inclinación y azimut</small><input id="fMwd" type="file" accept=".csv,.txt,.las,.dat,.prn"></label>
-          <label class="file" for="fGyr"><b>Relevamiento gyro</b><small>CSV, TXT o LAS (LAS de Norte Geolog)</small><input id="fGyr" type="file" accept=".csv,.txt,.las,.dat,.prn"></label>
-          <label class="chk" for="cFromG"><input id="cFromG" type="checkbox"> <span><b>Sin survey MWD</b><small>Simularlo tomando el gyro cada 30 m.</small></span></label>
+          <label class="file" for="fAdd"><b>Agregar surveys</b><small>CSV, TXT o LAS con profundidad medida, inclinación y azimut. Puede cargar varios (MWD, gyro, plan, otro relevamiento).</small><input id="fAdd" type="file" accept=".csv,.txt,.las,.dat,.prn" multiple></label>
           <div class="field" style="grid-template-columns:1fr 110px"><label for="cUnit">Unidad de profundidad<small>Si el archivo no la indica</small></label><select id="cUnit"><option value="m" selected>Metros</option><option value="ft">Pies</option></select></div>
-          <p class="note" id="fInfo" style="margin:0"></p>
+          <div id="fList"></div>
         </div>
+        <div class="field" style="grid-template-columns:1fr 170px"><label for="cRef"><b>Referencia</b><small>El pozo real</small></label><select id="cRef"></select></div>
+        <div class="field" style="grid-template-columns:1fr 170px"><label for="cDes"><b>Diseñar con</b></label><select id="cDes"></select></div>
       </div>
       <div class="panel">
         <h2>Sarta de varillas</h2>
         <div class="field"><label for="cPump">Profundidad de bomba<small>m, profundidad medida</small></label><input id="cPump" type="number" min="50" step="10" value="1500"></div>
-        <div class="field" style="grid-template-columns:1fr 110px"><label for="cRod">Diámetro de varilla<small>Sarta de un solo diámetro</small></label><select id="cRod"><option value="1.135">5/8″</option><option value="1.634">3/4″</option><option value="2.224" selected>7/8″</option><option value="2.904">1″</option></select></div>
+        <p class="note" style="margin:0 0 4px;font-weight:700;color:var(--head)">Tramos, de superficie a la bomba</p>
+        <div id="cTaper"></div>
+        <button type="button" class="ej lnk" id="cAddT" style="margin:2px 0 8px">+ Agregar tramo</button>
         <div class="field"><label for="cRl">Largo de varilla<small>m (25 ft = 7,62 m)</small></label><input id="cRl" type="number" min="1" step="0.01" value="7.62"></div>
         <div class="field" style="grid-template-columns:1fr 110px"><label for="cPl">Diámetro de pistón</label><select id="cPl"><option value="1.25">1 1/4″</option><option value="1.5">1 1/2″</option><option value="1.75" selected>1 3/4″</option><option value="2">2″</option><option value="2.25">2 1/4″</option><option value="2.75">2 3/4″</option></select></div>
         <div class="field"><label for="cSg">Gravedad específica del fluido<small>Agua = 1,00</small></label><input id="cSg" type="number" min="0.6" max="1.3" step="0.01" value="1.00"></div>
+        <div class="field"><label for="cPprl">Carga máxima en barra pulida<small>lbf, del dinamómetro (opcional)</small></label><input id="cPprl" type="number" min="0" step="100" value="" placeholder="estática"></div>
+        <div class="field"><label for="cStk">Carrera<small>m</small></label><input id="cStk" type="number" min="0.5" max="8" step="0.1" value="3"></div>
+        <div class="field"><label for="cSpm">Golpes por minuto</label><input id="cSpm" type="number" min="1" max="20" step="0.5" value="6"></div>
         <div class="calc" id="cTen"></div>
       </div>
       <div class="panel">
         <h2>Centralización</h2>
         <div class="field"><label for="cF">Carga lateral admisible por guía<small>lbf</small></label><input id="cF" type="number" min="1" step="5" value="50"></div>
         <div class="field"><label for="cMax">Máximo de guías por varilla</label><input id="cMax" type="number" min="1" max="20" step="1" value="10"></div>
-        <p class="note" style="margin:0 0 6px;font-weight:700;color:var(--head)">Diseñar con el dato de</p>
-        <div class="seg" role="group" aria-label="Dato de diseño" style="margin:0 0 8px"><button id="cDM" aria-pressed="true">MWD</button><button id="cDG" aria-pressed="false">Gyro</button></div>
         <div class="field" style="grid-template-columns:1fr 96px"><label for="cK"><b>Guías a instalar</b><small id="cKs"></small></label><input id="cK" type="number" min="0" step="1" value=""></div>
         <input id="cKr" type="range" min="0" max="100" step="1" value="0" aria-label="Guías a instalar" style="width:100%;accent-color:var(--brand)">
-        <div class="field" style="grid-template-columns:80px 1fr;margin-top:6px"><label for="cDist">Ubicación</label><select id="cDist"><option value="d" selected>Según el dato de diseño</option><option value="u">Uniforme en toda la sarta</option></select></div>
+        <div class="field" style="grid-template-columns:80px 1fr;margin-top:6px"><label for="cDist">Ubicación</label><select id="cDist"><option value="d" selected>Según el survey de diseño</option><option value="u">Uniforme en toda la sarta</option></select></div>
         <div class="recs" id="cRecs"></div>
       </div>
     </aside>
@@ -578,9 +591,13 @@ $("infForm").addEventListener("submit",async ev=>{
   btn.disabled=false;
 });
 
+const CEN_LIB={};
 /* ================= Simulación de centralización ================= */
 const CEN=(()=>{
 const D2R=Math.PI/180,LBF=0.2248089,DS=0.5,G0=9.80665;
+// peso en aire (lb/ft): varillas API y barra de peso (acero, área × 3,40 lb/ft por pulg²)
+const ROD={"1":["1″",2.904,1],"0.875":["7/8″",2.224,.875],"0.75":["3/4″",1.634,.75],"0.625":["5/8″",1.135,.625],"sb15":["Barra de peso 1 1/2″",6.01,1.5]};
+const LIB=(typeof CEN_LIB!=="undefined")?CEN_LIB:{};
 const vec=(i,a)=>[Math.sin(i*D2R)*Math.cos(a*D2R),Math.sin(i*D2R)*Math.sin(a*D2R),Math.cos(i*D2R)];
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const ang=(a,b)=>Math.acos(Math.max(-1,Math.min(1,dot(a,b))));
@@ -598,7 +615,9 @@ function ilustrativo(){
   }
   return out;
 }
-const every30=sv=>{const o=[];for(let m=0;m<=sv[sv.length-1].md+1e-6;m+=30){let j=0;while(j<sv.length-1&&sv[j+1].md<=m)j++;const a=sv[j],b=sv[Math.min(j+1,sv.length-1)],f=b.md>a.md?(m-a.md)/(b.md-a.md):0;o.push({md:m,inc:a.inc+(b.inc-a.inc)*f,az:a.az+((((b.az-a.az)%360)+540)%360-180)*f})}return o};
+// remuestreo de un survey cada "step" m (simula un survey de menor densidad)
+function every(sv,step){const o=[],last=sv[sv.length-1].md;let j=0;for(let m=0;m<=last+1e-6;m+=step){while(j<sv.length-2&&sv[j+1].md<=m)j++;const a=sv[j],b=sv[Math.min(j+1,sv.length-1)],f=b.md>a.md?Math.max(0,Math.min(1,(m-a.md)/(b.md-a.md))):0;o.push({md:m,inc:a.inc+(b.inc-a.inc)*f,az:a.az+((((b.az-a.az)%360)+540)%360-180)*f})}if(o[o.length-1].md<last-1e-6)o.push(sv[sv.length-1]);return o}
+const toSv=a=>a.map(([md,inc,az])=>({md,inc,az}));
 
 // ---- lectura de archivos (CSV, TXT, LAS) ----
 function parse(txt,unitSel){
@@ -613,7 +632,7 @@ function parse(txt,unitSel){
     if(v.some(isNaN)){if(!head&&!rows.length&&!isLas){head=parts.map(s=>s.trim().toUpperCase());if(head.some(h=>/\(FT\)|\bFT\b|PIES/.test(h)))ft=true}continue}
     rows.push(v)}
   const names=isLas?curves:head;let iM=0,iI=1,iA=2;
-  if(names){const f=re=>names.findIndex(n=>re.test(n));const a=f(/^(MD|DEPT|DEPTH|PROF|PM\b|MEAS|PROFUNDIDAD)/),b=f(/^(INC|INCL|INCLIN)/),c=f(/^(AZ|AZI|AZIM|AZIMUT|AZM|AZIMUTH|DIR)/);if(a>=0)iM=a;if(b>=0)iI=b;if(c>=0)iA=c}
+  if(names){const f=re=>names.findIndex(n=>re.test(n));const a=f(/^(MD|DEPT|DEPTH|PROF|PM\b|MEAS|PROFUNDIDAD)/),b=f(/^(INC|INCL|INCLIN|DEVI)/),c=f(/^(AZ|AZI|AZIM|AZIMUT|AZM|AZIMUTH|HAZI|DIR)/);if(a>=0)iM=a;if(b>=0)iI=b;if(c>=0)iA=c}
   const k=ft?.3048:1;let sv=rows.filter(v=>v.length>Math.max(iM,iI,iA)&&![v[iM],v[iI],v[iA]].includes(nul)).map(v=>({md:v[iM]*k,inc:v[iI],az:((v[iA]%360)+360)%360})).filter(s=>s.inc>=0&&s.inc<=180&&isFinite(s.md));
   sv.sort((a,b)=>a.md-b.md);sv=sv.filter((s,i)=>i===0||s.md>sv[i-1].md+1e-6);
   return{sv,ft};
@@ -631,14 +650,17 @@ function grid(sv,L){
 
 // ---- carga lateral por varilla (soft-string, tramos de una varilla) ----
 function rods(G,par){
-  const {T,n}=G,w=par.w,nR=Math.floor((par.L-1e-6)/par.Lr)+0,idx=m=>Math.min(n-1,Math.round(m/DS));
-  const Tn=new Float64Array(n);Tn[n-1]=par.Fp;for(let k=n-1;k>0;k--)Tn[k-1]=Tn[k]+w*DS*(T[k][2]+T[k-1][2])/2;
-  const out=[];const N=Math.max(1,Math.floor(par.L/par.Lr));
-  for(let i=0;i<N;i++){const a=idx(i*par.Lr),b=idx(Math.min(par.L,(i+1)*par.Lr)),t1=T[a],t2=T[b],T1=Tn[a],T2=Tn[b],len=(b-a)*DS;
+  const {T,n}=G,idx=m=>Math.min(n-1,Math.round(m/DS)),W=k=>par.wAt(k*DS);
+  const Tn=new Float64Array(n);
+  if(par.pprl>0){Tn[0]=par.pprl;for(let k=1;k<n;k++)Tn[k]=Tn[k-1]-(W(k)+W(k-1))/2*DS*(T[k][2]+T[k-1][2])/2}
+  else{Tn[n-1]=par.Fp;for(let k=n-1;k>0;k--)Tn[k-1]=Tn[k]+(W(k)+W(k-1))/2*DS*(T[k][2]+T[k-1][2])/2}
+  let comp=null;for(let k=0;k<n;k++)if(Tn[k]<0){comp=k*DS;break}
+  const out=[],N=Math.max(1,Math.floor(par.L/par.Lr));
+  for(let i=0;i<N;i++){const a=idx(i*par.Lr),b=idx(Math.min(par.L,(i+1)*par.Lr)),t1=T[a],t2=T[b],T1=Math.max(0,Tn[a]),T2=Math.max(0,Tn[b]),len=(b-a)*DS,w=W((a+b)>>1);
     let r=[-(T2*t2[0]-T1*t1[0]),-(T2*t2[1]-T1*t1[1]),-(T2*t2[2]-T1*t1[2]+w*len)];
     const tb=[t1[0]+t2[0],t1[1]+t2[1],t1[2]+t2[2]],q=Math.hypot(...tb)||1,u=tb.map(v=>v/q),d=dot(r,u);r=[r[0]-d*u[0],r[1]-d*u[1],r[2]-d*u[2]];
-    out.push({top:a*DS,bot:b*DS,sl:Math.hypot(...r)*LBF,dls:len>0?ang(t1,t2)/D2R*30/len:0,ten:T1*LBF})}
-  return{rods:out,Ttop:Tn[0]*LBF};
+    out.push({top:i*par.Lr,bot:Math.min(par.L,(i+1)*par.Lr),sl:Math.hypot(...r)*LBF,dls:len>0?ang(t1,t2)/D2R*30/len:0,ten:Tn[a]*LBF,sec:par.secAt((a+b)/2*DS)})}
+  return{rods:out,Ttop:Tn[0]*LBF,Tbot:Tn[n-1]*LBF,comp};
 }
 
 // ---- diseño ----
@@ -654,52 +676,91 @@ function alloc(design,K,F,mx,mode){
 }
 
 // ---- estado ----
-const S={src:"il",design:"m",win:60,wc:null,mwd:null,gyr:null,ilu:null,K:null,lastAuto:null};
+const S={src:"il",ref:0,des:null,win:60,wc:null,K:null,lastAuto:null,files:[],taper:[{d:"0.875",L:""}],run:false,ilu:null,libc:{}};
 const $c=id=>document.getElementById(id),nm=(id,d)=>{const v=parseFloat($c(id).value);return isFinite(v)?v:d};
-function data(){
-  if(S.src==="il"){if(!S.ilu){const g=ilustrativo();S.ilu={gyr:g,mwd:every30(g)}}return S.ilu}
-  const g=S.gyr,m=$c("cFromG").checked&&g?every30(g):S.mwd;return{gyr:g,mwd:m};
+function surveys(){
+  if(S.src==="il"){if(!S.ilu){const g=ilustrativo();S.ilu=[{n:"Gyro continuo",k:"g",sv:g},{n:"MWD cada 30 m",k:"m",sv:every(g,30)}]}return S.ilu}
+  if(S.src==="re")return S.files;
+  if(!S.libc[S.src]){const L=LIB[S.src];S.libc[S.src]=[{n:"Gyro (entregable)",k:"g",sv:toSv(L.g)},{n:"MWD",k:"m",sv:toSv(L.m)}]}
+  return S.libc[S.src];
 }
+function fillSel(){
+  const sv=surveys(),ref=$c("cRef"),des=$c("cDes");
+  if(S.ref>=sv.length||S.ref<0)S.ref=Math.max(0,sv.findIndex(s=>s.k==="g"));
+  if(S.des===null||(typeof S.des==="number"&&S.des>=sv.length)){const m=sv.findIndex((s,i)=>s.k==="m"&&i!==S.ref);S.des=m>=0?m:sv.length>1?(S.ref===0?1:0):"r30"}
+  ref.innerHTML=sv.map((s,i)=>`<option value="${i}">${s.n}</option>`).join("");ref.value=String(S.ref);
+  des.innerHTML=sv.map((s,i)=>`<option value="${i}">${s.n}</option>`).join("")+`<optgroup label="Referencia remuestreada">`+[10,30,60].map(v=>`<option value="r${v}">Referencia cada ${v} m</option>`).join("")+`</optgroup>`;des.value=String(S.des);
+}
+function srcOptions(){
+  const codes=Object.keys(LIB).sort();
+  $c("cSrc").innerHTML=`<option value="il">Pozo ilustrativo</option>`+(codes.length?`<optgroup label="Biblioteca: pozos reales anonimizados">`+codes.map(c=>`<option value="${c}">${c}</option>`).join("")+`</optgroup>`:"")+`<option value="re">Mis surveys (cargar archivos)</option>`;
+  $c("cSrc").value=S.src;
+}
+function srcNote(){
+  const t=S.src==="il"?"Pozo dirigido de 1.800 m con tramos de micro dog leg, generado para ilustrar el método. No corresponde a un pozo real.":S.src==="re"?"Cargue dos o más surveys del mismo pozo.":`Pozo real de la Cuenca Neuquina, anonimizado: survey MWD y entregable del gyro del mismo tramo. Son pozos en perforación (no en bombeo mecánico): se usan como trayectorias reales de ejemplo.`;
+  $c("cSrcNote").textContent=t;$c("cReal").hidden=S.src!=="re";
+}
+function taperUI(){
+  const box=$c("cTaper"),L=Math.max(50,nm("cPump",1500)),n=S.taper.length;let used=0;
+  box.innerHTML=S.taper.map((t,i)=>{const last=i===n-1,len=last?Math.max(0,L-used):(+t.L||0);if(!last)used+=len;
+    return `<div class="tp"><select data-i="${i}" class="tpD" aria-label="Diámetro del tramo ${i+1}">${Object.entries(ROD).map(([k,v])=>`<option value="${k}"${k===t.d?" selected":""}>${v[0]}</option>`).join("")}</select><input data-i="${i}" class="tpL" type="number" min="0" step="10" aria-label="Largo del tramo ${i+1} en m" ${last?`disabled value="${Math.round(len)}" title="Completa hasta la bomba"`:`value="${t.L}"`}><span>m</span>${n>1?`<button type="button" data-i="${i}" class="tpX" aria-label="Quitar tramo ${i+1}">×</button>`:"<i></i>"}</div>`}).join("");
+  box.querySelectorAll(".tpD").forEach(e=>e.onchange=()=>{S.taper[+e.dataset.i].d=e.value;S.K=null;calc(true)});
+  box.querySelectorAll(".tpL").forEach(e=>e.oninput=()=>{S.taper[+e.dataset.i].L=e.value;S.K=null;const v=e.value;taperUI();calc(true);const n2=$c("cTaper").querySelector(`.tpL[data-i="${e.dataset.i}"]`);if(n2){n2.focus();n2.value=v}});
+  box.querySelectorAll(".tpX").forEach(e=>e.onclick=()=>{S.taper.splice(+e.dataset.i,1);S.K=null;taperUI();calc(true)});
+}
+function secAtFn(L){const cuts=[];let acc=0;S.taper.forEach((t,i)=>{acc=i===S.taper.length-1?L:Math.min(L,acc+(+t.L||0));cuts.push([acc,t.d])});return m=>{for(const [c,d] of cuts)if(m<=c+1e-9)return d;return cuts[cuts.length-1][1]}}
+
 let R=null;
-function calc(){
-  const D=data(),warn=$c("cWarn");
-  if(!D.gyr||!D.mwd){R=null;["ckBad","ckG","ckM","ckY"].forEach(k=>$c(k).textContent="–");$c("cResP").hidden=true;$c("cRecs").innerHTML="";$c("chD").innerHTML=`<text x="380" y="300" text-anchor="middle" font-size="15" fill="${C_('--muted')}">${!D.gyr&&!D.mwd?"Cargue el relevamiento gyro y el survey MWD":!D.gyr?"Cargue el relevamiento gyro":"Cargue el survey MWD o marque «Sin survey MWD»"}</text>`;warn.hidden=true;return}
+function calc(keepTaper){
+  stopRun();
+  const sv=surveys(),warn=$c("cWarn");
+  if(!keepTaper)taperUI();
+  if(!sv.length){R=null;["ckBad","ckG","ckM","ckY"].forEach(k=>$c(k).textContent="–");$c("cResP").hidden=true;$c("cRecs").innerHTML="";$c("cRef").innerHTML="";$c("cDes").innerHTML="";$c("chD").innerHTML=`<text x="380" y="300" text-anchor="middle" font-size="15" fill="${C_('--muted')}">Cargue los surveys del pozo</text>`;warn.hidden=true;return}
+  fillSel();
+  const ref=sv[S.ref],desS=typeof S.des==="string"?{n:"Referencia cada "+S.des.slice(1)+" m",sv:every(ref.sv,+S.des.slice(1))}:sv[S.des];
   $c("cResP").hidden=false;
-  const lastG=D.gyr[D.gyr.length-1].md,lastM=D.mwd[D.mwd.length-1].md;
-  let L=Math.max(50,nm("cPump",1500));const Lr=Math.max(1,nm("cRl",7.62)),F=Math.max(1,nm("cF",50)),mx=Math.max(1,Math.round(nm("cMax",10)));
-  const wa=nm("cRod",2.224)*14.5939,sg=Math.max(0,nm("cSg",1)),w=wa*(1-sg*1000/7850),Ap=Math.PI/4*(nm("cPl",1.75)*.0254)**2,Fp=sg*1000*G0*L*Ap;
-  const ws=[];if(L>lastG+1)ws.push(`la profundidad de bomba supera el último dato del gyro (${es(lastG)} m)`);if(L>lastM+30)ws.push(`supera el último dato del MWD (${es(lastM)} m)`);
-  warn.hidden=!ws.length;warn.textContent=ws.length?"Atención: "+ws.join(" y ")+". Por debajo se extiende la última dirección medida.":"";
-  const par={L,Lr,w,Fp},GG=grid(D.gyr,L),GM=grid(D.mwd,L),rg=rods(GG,par),rm=rods(GM,par);
-  $c("cTen").innerHTML=`Peso de la sarta en el fluido: <b>${es(w*L*LBF)} lbf</b> · carga de fluido en el pistón: <b>${es(Fp*LBF)} lbf</b> · tensión estática en superficie: <b>${es(rg.Ttop)} lbf</b>`;
-  const real=rg.rods.map(r=>r.sl),mw=rm.rods.map(r=>r.sl),N=real.length;
+  const lastR=ref.sv[ref.sv.length-1].md,lastD=desS.sv[desS.sv.length-1].md;
+  const L=Math.max(50,nm("cPump",1500)),Lr=Math.max(1,nm("cRl",7.62)),F=Math.max(1,nm("cF",50)),mx=Math.max(1,Math.round(nm("cMax",10)));
+  const sg=Math.max(0,nm("cSg",1)),secAt=secAtFn(L),wAt=m=>ROD[secAt(m)][1]*14.5939*(1-sg*1000/7850),Ap=Math.PI/4*(nm("cPl",1.75)*.0254)**2,Fp=sg*1000*G0*L*Ap,pprl=nm("cPprl",0)/LBF;
+  const ws=[];if(S.ref===S.des)ws.push("la referencia y el survey de diseño son el mismo: elija otro survey para diseñar o la referencia remuestreada");
+  if(L>lastR+1)ws.push(`la profundidad de bomba supera el último dato de la referencia (${es(lastR)} m)`);if(L>lastD+30)ws.push(`supera el último dato del survey de diseño (${es(lastD)} m)`);
+  const par={L,Lr,wAt,secAt,Fp,pprl},GG=grid(ref.sv,L),GM=grid(desS.sv,L),rg=rods(GG,par),rm=rods(GM,par);
+  if(rg.comp!==null)ws.push(`con la carga en barra pulida ingresada, la sarta queda en compresión desde ${es(rg.comp)} m: ese tramo se calcula con tensión nula`);
+  warn.hidden=!ws.length;warn.textContent=ws.length?"Atención: "+ws.join("; ")+".":"";
+  let wt=0;for(let m=0;m<L;m+=DS)wt+=wAt(m)*DS;
+  $c("cTen").innerHTML=`Peso de la sarta en el fluido: <b>${es(wt*LBF)} lbf</b> · carga de fluido en el pistón: <b>${es(Fp*LBF)} lbf</b> · tensión en superficie: <b>${es(rg.Ttop)} lbf</b>${pprl>0?" (dinamómetro)":" (estática)"}`;
+  const real=rg.rods.map(r=>r.sl),mw=rm.rods.map(r=>r.sl);
   const KM=mw.reduce((a,v)=>a+Math.min(mx,need(v,F)),0),KG=real.reduce((a,v)=>a+Math.min(mx,need(v,F)),0);
-  const auto=S.design==="m"?KM:KG;
-  if(S.K===null||S.lastAuto!==null&&S.K===S.lastAuto)S.K=auto;S.lastAuto=auto;
-  const K=Math.max(0,Math.round(S.K)),design=S.design==="m"?mw:real,g=alloc(design,K,F,mx,$c("cDist").value);
+  if(S.K===null||S.lastAuto!==null&&S.K===S.lastAuto)S.K=KM;S.lastAuto=KM;
+  const K=Math.max(0,Math.round(S.K)),g=alloc(mw,K,F,mx,$c("cDist").value);
   const bad=real.map((v,i)=>v>cap(g[i],F)),nb=bad.filter(Boolean).length;
   const evalD=(des,k)=>{const gg=alloc(des,k,F,mx,"d");return real.filter((v,i)=>v>cap(gg[i],F)).length};
   const badM=evalD(mw,KM),badG=evalD(real,KG),over=real.filter(v=>need(v,F)>mx).length,hi=real.filter(v=>v>200).length;
   const zones=bad.reduce((a,b,i)=>a+(b&&!bad[i-1]?1:0),0);
   $c("cK").value=K;const kr=$c("cKr");kr.max=Math.max(20,Math.ceil(Math.max(KM,KG,K)*1.6/10)*10);kr.value=K;
-  $c("cKs").textContent=`Necesarias según ${S.design==="m"?"MWD":"gyro"}: ${es(auto)}`;
+  $c("cKs").textContent=`Necesarias según ${desS.n}: ${es(KM)}`;
   $c("ckBad").textContent=es(nb);$c("ckG").textContent=es(K);$c("ckM").textContent=es(KM);$c("ckY").textContent=es(KG);
-  $c("cRes").innerHTML=nb?`Con ${es(K)} guías ubicadas según el ${S.design==="m"?"MWD":"gyro"}${$c("cDist").value==="u"?" (distribución uniforme)":""}, en el pozo real quedan <b>${es(nb)} varilla${nb===1?"":"s"} con contacto sin proteger</b>, en ${es(zones)} tramo${zones===1?"":"s"}. Son tramos donde la carga lateral supera la capacidad de las guías instaladas.`:`Con ${es(K)} guías ubicadas según el ${S.design==="m"?"MWD":"gyro"}, todas las varillas del pozo real quedan protegidas.`;
-  $c("cCmp").innerHTML=`<div class="${S.design==="m"?"on":""}"><span>Diseño con MWD</span><b>${es(KM)} guías</b><small>${es(badM)} varilla${badM===1?"":"s"} sin proteger en el pozo real</small></div><div class="${S.design==="g"?"on":""}"><span>Diseño con gyro</span><b>${es(KG)} guías</b><small>${es(badG)} varilla${badG===1?"":"s"} sin proteger en el pozo real</small></div>`+
-    `<p>Carga lateral máxima por varilla: <b>${es(Math.max(...mw))} lbf</b> según MWD y <b>${es(Math.max(...real))} lbf</b> en el pozo real (gyro).${hi?` ${es(hi)} varilla${hi===1?" supera":"s superan"} los 200 lbf por varilla recomendados.`:""}${over?` En ${es(over)} varilla${over===1?"":"s"} la carga requiere más de ${es(mx)} guías.`:""}</p>`;
-  $c("cRecs").innerHTML=`<button type="button" class="rec" data-k="m" aria-pressed="${S.design==="m"&&K===KM}"><span><span class="k">Diseño con MWD</span>Guías necesarias según el survey cada 30 m.</span><b>${es(KM)}</b></button><button type="button" class="rec" data-k="g" aria-pressed="${S.design==="g"&&K===KG}"><span><span class="k">Diseño con gyro</span>Guías necesarias según el relevamiento continuo.</span><b>${es(KG)}</b></button>`;
-  $c("cRecs").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.design=b.dataset.k;S.K=null;setD();calc()});
+  $c("ckMl").textContent="Guías necesarias según "+desS.n+" (diseño)";$c("ckYl").textContent="Guías necesarias según "+ref.n+" (referencia)";
+  $c("lgRef").textContent=ref.n+" (referencia)";$c("lgDes").textContent=desS.n+" (diseño)";
+  const dist=$c("cDist").value==="u"?" (distribución uniforme)":"";
+  $c("cRes").innerHTML=nb?`Con ${es(K)} guías ubicadas según ${desS.n}${dist}, en el pozo real (${ref.n}) quedan <b>${es(nb)} varilla${nb===1?"":"s"} con contacto sin proteger</b>, en ${es(zones)} tramo${zones===1?"":"s"}: tramos donde la carga lateral supera la capacidad de las guías instaladas.`:`Con ${es(K)} guías ubicadas según ${desS.n}${dist}, todas las varillas del pozo real (${ref.n}) quedan protegidas.`;
+  $c("cCmp").innerHTML=`<div class="on"><span>Diseño con ${desS.n}</span><b>${es(KM)} guías</b><small>${es(badM)} varilla${badM===1?"":"s"} sin proteger en el pozo real</small></div><div><span>Diseño con ${ref.n}</span><b>${es(KG)} guías</b><small>${es(badG)} varilla${badG===1?"":"s"} sin proteger en el pozo real</small></div>`+
+    `<p>Carga lateral máxima por varilla: <b>${es(Math.max(...mw))} lbf</b> según ${desS.n} y <b>${es(Math.max(...real))} lbf</b> en el pozo real.${hi?` ${es(hi)} varilla${hi===1?" supera":"s superan"} los 200 lbf por varilla recomendados.`:""}${over?` En ${es(over)} varilla${over===1?"":"s"} la carga requiere más de ${es(mx)} guías.`:""}</p>`;
+  const st=(s,rr)=>{const a=s.sv.filter(x=>x.md<=L),sp=a.length>1?(a[a.length-1].md-a[0].md)/(a.length-1):0,d=rr.rods.map(r=>r.dls),m3=rr.rods.filter(r=>r.dls>3).reduce((x,r)=>x+(r.bot-r.top),0);return `<tr><td>${s.n}</td><td>${es(a.length)}</td><td>${es(sp,sp<10?1:0)} m</td><td>${es(Math.max(...d),1)}</td><td>${es(d.reduce((x,y)=>x+y,0)/d.length,2)}</td><td>${es(m3)} m</td></tr>`};
+  $c("cStats").innerHTML=`<div class="hscroll"><table class="stt"><thead><tr><th>Survey (hasta la bomba)</th><th>Estaciones</th><th>Espaciado medio</th><th>DLS máx.</th><th>DLS medio</th><th>Metros con DLS &gt; 3</th></tr></thead><tbody>${st(ref,rg)}${st(desS,rm)}</tbody></table></div><p class="note" style="margin:4px 0 0">DLS en °/30 m, calculado en tramos del largo de una varilla.</p>`;
+  $c("cRecs").innerHTML=`<button type="button" class="rec" data-k="d" aria-pressed="${K===KM}"><span><span class="k">Según ${desS.n}</span>Guías necesarias con el survey de diseño.</span><b>${es(KM)}</b></button><button type="button" class="rec" data-k="r" aria-pressed="${K===KG&&KG!==KM}"><span><span class="k">Según ${ref.n}</span>Guías necesarias en el pozo real, ubicadas según el survey de diseño.</span><b>${es(KG)}</b></button>`;
+  $c("cRecs").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.K=b.dataset.k==="d"?KM:KG;S.lastAuto=b.dataset.k==="d"?KM:null;calc(true)});
   if(S.wc===null||S.wc>L){let bi=0;real.forEach((v,i)=>{if(v/cap(g[i],F)>real[bi]/cap(g[bi],F))bi=i});S.wc=(rg.rods[bi].top+rg.rods[bi].bot)/2}
-  R={GG,GM,rg,rm,g,bad,F,L,Lr,real,mw};draw();
+  R={GG,GM,rg,rm,g,bad,F,L,Lr,real,mw,ref,desS};draw();
 }
 
 // ---- gráfico ----
+let V=null;
 function draw(){
-  if(!R)return;const {GG,rg,rm,g,bad,F,L,Lr}=R,W=760,T0=34,B=626,H=B-T0;
+  if(!R)return;const {GG,rg,rm,g,bad,F,L}=R,W=760,T0=34,B=626,H=B-T0;
   let w0=Math.max(0,Math.min(L-S.win,S.wc-S.win/2)),w1=Math.min(L,w0+S.win);if(w1-w0<S.win)w0=Math.max(0,w1-S.win);
   const yO=m=>T0+H*m/L,yW=m=>T0+H*(m-w0)/(w1-w0),mut=C_('--muted'),ln=C_('--line'),hd=C_('--head');let s="";
   const hdr=(x,t,a="start")=>`<text x="${x}" y="18" font-size="12.5" font-weight="700" text-anchor="${a}" fill="${hd}">${t}</text>`;
-  // --- pista general ---
   const ox0=48,ox1=122,dmax=Math.max(4,...rg.rods.map(r=>r.dls),...rm.rods.map(r=>r.dls)),xo=v=>ox0+(ox1-ox0)*Math.min(1,v/dmax);
   s+=hdr(ox0-40,"Pozo completo");
   const st=nice(L/8);for(let m=0;m<=L+1e-6;m+=st)s+=`<text x="${ox0-6}" y="${yO(m)+4}" text-anchor="end" font-size="11" fill="${mut}">${es(m)}</text><line x1="${ox0}" x2="${ox1}" y1="${yO(m)}" y2="${yO(m)}" stroke="${ln}"/>`;
@@ -710,34 +771,25 @@ function draw(){
   s+=`<rect x="${ox0-2}" y="${yO(w0)}" width="${ox1-ox0+14}" height="${Math.max(3,yO(w1)-yO(w0))}" fill="${C_('--brand')}" fill-opacity=".12" stroke="${C_('--brand')}" stroke-width="1.5"/>`;
   s+=`<text transform="translate(12 ${(T0+B)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="${C_('--text')}">Profundidad medida (m)</text>`;
   s+=`<text x="${ox0}" y="${B+14}" font-size="10.5" fill="${mut}">DLS 0–${es(dmax)} °/30 m</text>`;
-  // --- eje del tramo ---
   const ax=186;s+=`<line x1="${ax}" x2="${ax}" y1="${T0}" y2="${B}" stroke="${ln}"/>`;
   const sw=nice((w1-w0)/8);for(let m=Math.ceil(w0/sw)*sw;m<=w1+1e-6;m+=sw)s+=`<text x="${ax-4}" y="${yW(m)+4}" text-anchor="end" font-size="11" fill="${mut}">${es(m)}</text><line x1="${ax}" x2="${W}" y1="${yW(m)}" y2="${yW(m)}" stroke="${ln}" stroke-opacity=".6"/>`;
-  // --- esquema ---
   const sx0=196,sx1=330,cx=(sx0+sx1)/2;s+=hdr(cx,"Esquema del tramo","middle");
-  const k0=Math.round(w0/DS),k1=Math.min(GG.n-1,Math.round(w1/DS)),P=GG.P,u0=P[k0],ch=[P[k1][0]-u0[0],P[k1][1]-u0[1],P[k1][2]-u0[2]],cl=Math.hypot(...ch)||1,cu=ch.map(v=>v/cl);
-  const perp=[];let big=[0,0,0],bm=0;for(let k=k0;k<=k1;k++){const d=[P[k][0]-u0[0],P[k][1]-u0[1],P[k][2]-u0[2]],a=dot(d,cu),p=[d[0]-a*cu[0],d[1]-a*cu[1],d[2]-a*cu[2]],m=Math.hypot(...p);perp.push(p);if(m>bm){bm=m;big=p}}
-  const e1=bm>1e-6?big.map(v=>v/bm):[1,0,0],lat=perp.map(p=>dot(p,e1)),ex=bm>1e-4?Math.min(4000,22/bm):1;
-  const xs=k=>cx+lat[k-k0]*ex,Rc=40,Rt=21,Rr=6;
+  const stk=Math.max(.5,nm("cStk",3)),k0=Math.round(w0/DS),k1=Math.min(GG.n-1,Math.round(w1/DS)),e0=Math.max(0,k0-Math.ceil(stk/DS)-2),e1=Math.min(GG.n-1,k1+Math.ceil(stk/DS)+2),P=GG.P,u0=P[k0],ch=[P[k1][0]-u0[0],P[k1][1]-u0[1],P[k1][2]-u0[2]],cl=Math.hypot(...ch)||1,cu=ch.map(v=>v/cl);
+  const perp=k=>{const d=[P[k][0]-u0[0],P[k][1]-u0[1],P[k][2]-u0[2]],a=dot(d,cu);return[d[0]-a*cu[0],d[1]-a*cu[1],d[2]-a*cu[2]]};
+  let big=[0,0,0],bm=0;for(let k=k0;k<=k1;k++){const p=perp(k),m=Math.hypot(...p);if(m>bm){bm=m;big=p}}
+  const e1v=bm>1e-6?big.map(v=>v/bm):[1,0,0],lat=[];for(let k=e0;k<=e1;k++)lat.push(dot(perp(k),e1v));
+  const ex=bm>1e-4?Math.min(4000,22/bm):1,xs=k=>cx+lat[Math.max(e0,Math.min(e1,k))-e0]*ex,Rc=40,Rt=21,Rr=6;
+  s+=`<defs><clipPath id="clipS"><rect x="${sx0-6}" y="${T0}" width="${sx1-sx0+12}" height="${H}"/></clipPath></defs><g clip-path="url(#clipS)">`;
   const wall=(off,c,wd)=>{let p="";for(let k=k0;k<=k1;k+=2)p+=(k===k0?"M":"L")+(xs(k)+off).toFixed(1)+" "+yW(k*DS).toFixed(1);return`<path d="${p}" fill="none" stroke="${c}" stroke-width="${wd}"/>`};
-  s+=wall(-Rc,mut,3)+wall(Rc,mut,3)+wall(-Rt,C_('--text'),2)+wall(Rt,C_('--text'),2);
-  const rodsIn=rg.rods.map((r,i)=>[r,i]).filter(([r])=>r.bot>w0&&r.top<w1);
-  for(const [r,i] of rodsIn){const ka=Math.max(k0,Math.round(r.top/DS)),kb=Math.min(k1,Math.round(r.bot/DS));if(kb<=ka)continue;
-    const xa=xs(Math.round(r.top/DS)<k0?k0:ka),xb=xs(kb);let p="",hit=[];
-    for(let k=ka;k<=kb;k++){const f=(k-ka)/((kb-ka)||1),xl=xa+(xb-xa)*f,c=xs(k),lim=Rt-Rr,x=Math.max(c-lim,Math.min(c+lim,xl));if(Math.abs(xl-c)>=lim)hit.push([x+(xl>c?Rr:-Rr),yW(k*DS)]);p+=(k===ka?"M":"L")+x.toFixed(1)+" "+yW(k*DS).toFixed(1)}
-    s+=`<path d="${p}" fill="none" stroke="${bad[i]?C_('--down'):C_('--brand')}" stroke-width="${2*Rr*.55}" stroke-linecap="round" opacity=".9"/>`;
-    s+=`<line x1="${xs(ka)-Rt+3}" x2="${xs(ka)+Rt-3}" y1="${yW(r.top)}" y2="${yW(r.top)}" stroke="${mut}" stroke-width="1"/>`;
-    const n=g[i];for(let j=0;j<n;j++){const m=r.top+(r.bot-r.top)*(j+.5)/n,k=Math.round(m/DS);if(k<k0||k>k1)continue;const yy=yW(m);s+=`<rect x="${xs(k)-Rt+2}" y="${yy-3.5}" width="${2*Rt-4}" height="7" rx="2" fill="${hd}"/>`}
-    if(bad[i])hit.filter((_,q)=>q%3===0).forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="3.2" fill="${C_('--down')}"/>`)}
-  s+=`<text x="${cx}" y="${B+14}" text-anchor="middle" font-size="10.5" fill="${mut}">Lateral exagerado ×${es(ex,ex<10?1:0)}</text>`;
+  s+=wall(-Rc,mut,3)+wall(Rc,mut,3)+wall(-Rt,C_('--text'),2)+wall(Rt,C_('--text'),2)+`<g id="rodG"></g></g>`;
   s+=`<text x="${cx}" y="${T0-4}" text-anchor="middle" font-size="10.5" fill="${mut}">casing · tubing · varilla</text>`;
-  // --- DLS ---
-  const dx0=346,dx1=520,dIn=[...rg.rods,...rm.rods].filter(r=>r.bot>w0&&r.top<w1),dst=nice(Math.max(3,...dIn.map(r=>r.dls))*1.1/4),dm=dst*Math.ceil(Math.max(3,...dIn.map(r=>r.dls))*1.05/dst),xd=v=>dx0+(dx1-dx0)*Math.min(1,v/dm);
+  s+=`<text x="${cx}" y="${B+14}" text-anchor="middle" font-size="10.5" fill="${mut}">Lateral exagerado ×${es(ex,ex<10?1:0)}</text>`;
+  const dx0=346,dx1=520,dIn=[...rg.rods,...rm.rods].filter(r=>r.bot>w0&&r.top<w1),dmx=Math.max(3,...dIn.map(r=>r.dls)),dst=nice(dmx*1.1/4),dm=dst*Math.ceil(dmx*1.05/dst),xd=v=>dx0+(dx1-dx0)*Math.min(1,v/dm);
   s+=hdr(dx0,"Dog leg (°/30 m)");
   for(let v=0;v<=dm+1e-9;v+=dst)s+=`<line x1="${xd(v)}" x2="${xd(v)}" y1="${T0}" y2="${B}" stroke="${ln}"/><text x="${xd(v)}" y="${B+14}" text-anchor="middle" font-size="11" fill="${mut}">${es(v,v%1?1:0)}</text>`;
   const pathW=(rr,x,c,wd,dash)=>{let p="",f=1;rr.forEach(r=>{if(r.bot<=w0||r.top>=w1)return;const a=yW(Math.max(w0,r.top)),b=yW(Math.min(w1,r.bot));p+=(f?"M":"L")+x(r).toFixed(1)+" "+a.toFixed(1)+"V"+b.toFixed(1);f=0});return`<path d="${p}" fill="none" stroke="${c}" stroke-width="${wd}"${dash?` stroke-dasharray="${dash}"`:""}/>`};
   s+=pathW(rm.rods,r=>xd(r.dls),C_('--now'),2.4)+pathW(rg.rods,r=>xd(r.dls),C_('--brand'),2.4);
-  // --- carga lateral ---
+  const rodsIn=rg.rods.map((r,i)=>[r,i]).filter(([r])=>r.bot>w0&&r.top<w1);
   const lx0=536,lx1=748,lIn=rodsIn.map(([r,i])=>Math.max(r.sl,cap(g[i],F),R.mw[i])),lm=nice(Math.max(F*2,...lIn)*1.08),xl=v=>lx0+(lx1-lx0)*Math.min(1,v/lm);
   s+=hdr(lx0,"Carga lateral por varilla (lbf)");
   for(let v=0;v<=lm+1e-9;v+=lm/4)s+=`<line x1="${xl(v)}" x2="${xl(v)}" y1="${T0}" y2="${B}" stroke="${ln}"/><text x="${xl(v)}" y="${B+14}" text-anchor="middle" font-size="11" fill="${mut}">${es(v)}</text>`;
@@ -745,37 +797,66 @@ function draw(){
   s+=pathW(rm.rods,r=>xl(r.sl),C_('--now'),1.8,"4 3");
   s+=pathW(rg.rods.map((r,i)=>({...r,c:cap(g[i],F)})),r=>xl(r.c),C_('--gain'),2.4);
   s+=`<g id="hovD"></g>`;
-  $c("chD").innerHTML=s;R.view={w0,w1,yW,yO,ox0,ox1,lx0,ax,W,B,T0};
+  $c("chD").innerHTML=s;
+  V={w0,w1,yW,yO,ox0,ox1,lx0,ax,W,B,T0,k0,k1,e0,e1,xs,Rt,Rr,stk,H};rodsAt(0);
 }
+// sarta en el esquema desplazada "off" m (positivo = hacia abajo)
+function rodsAt(off){
+  if(!R||!V)return;const {g,bad,rg}=R,{w0,w1,yW,xs,Rt,Rr,e0,e1}=V,hd=C_('--head'),mut=C_('--muted');let s="";
+  const k=m=>Math.max(e0,Math.min(e1,Math.round(m/DS)));
+  for(let i=0;i<rg.rods.length;i++){const r=rg.rods[i],t=r.top+off,b=r.bot+off;if(b<w0-1||t>w1+1)continue;
+    const ka=k(t),kb=k(b);if(kb<=ka)continue;const xa=xs(ka),xb=xs(kb),rr=Rr*Math.min(1.25,Math.max(.6,ROD[r.sec][2]/.875));let p="",hit=[];
+    for(let q=ka;q<=kb;q++){const f=(q-ka)/((kb-ka)||1),xl=xa+(xb-xa)*f,c=xs(q),lim=Rt-rr,x=Math.max(c-lim,Math.min(c+lim,xl));if(Math.abs(xl-c)>=lim)hit.push([x+(xl>c?rr:-rr),yW(q*DS)]);p+=(q===ka?"M":"L")+x.toFixed(1)+" "+yW(q*DS).toFixed(1)}
+    s+=`<path d="${p}" fill="none" stroke="${bad[i]?C_('--down'):C_('--brand')}" stroke-width="${2*rr*.55}" stroke-linecap="round" opacity=".9"/>`;
+    s+=`<line x1="${xs(ka)-Rt+3}" x2="${xs(ka)+Rt-3}" y1="${yW(t)}" y2="${yW(t)}" stroke="${mut}" stroke-width="1"/>`;
+    const n=g[i];for(let j=0;j<n;j++){const m=t+(b-t)*(j+.5)/n;s+=`<rect x="${xs(k(m))-Rt+2}" y="${yW(m)-3.5}" width="${2*Rt-4}" height="7" rx="2" fill="${hd}"/>`}
+    if(bad[i])hit.filter((_,q)=>q%3===0).forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="3.2" fill="${C_('--down')}" class="spark"/>`)}
+  const el=$c("rodG");if(el)el.innerHTML=s;
+}
+let raf=0,t0=0;
+function loop(ts){if(!S.run)return;if(!t0)t0=ts;const per=60/Math.max(1,nm("cSpm",6)),ph=((ts-t0)/1000%per)/per,off=V?V.stk/2*(1-Math.cos(2*Math.PI*ph)):0;rodsAt(off);const sp=Math.abs(Math.sin(2*Math.PI*ph));document.querySelectorAll("#rodG .spark").forEach(c=>c.setAttribute("opacity",(.25+.75*sp).toFixed(2)));raf=requestAnimationFrame(loop)}
+function startRun(){if(!R)return;S.run=true;t0=0;const b=$c("cRun");b.setAttribute("aria-pressed","true");b.textContent="■ Detener";raf=requestAnimationFrame(loop)}
+function stopRun(){if(!S.run)return;S.run=false;cancelAnimationFrame(raf);const b=$c("cRun");b.setAttribute("aria-pressed","false");b.textContent="▶ Poner en marcha";rodsAt(0)}
+const redraw=()=>{const was=S.run;stopRun();draw();if(was)startRun()};
 function hov(e){
-  if(!R||!R.view)return;const s=$c("chD"),p=svgPt(s,e),v=R.view;
-  if(p.x<v.ox1+16){$c("hovD").innerHTML="";if(e.type==="pointerdown"){S.wc=Math.max(0,Math.min(R.L,(p.y-v.T0)/(v.B-v.T0)*R.L));draw()}return}
+  if(!R||!V)return;const s=$c("chD"),p=svgPt(s,e),v=V;
+  if(p.x<v.ox1+16){$c("hovD").innerHTML="";if(e.type==="pointerdown"){S.wc=Math.max(0,Math.min(R.L,(p.y-v.T0)/(v.B-v.T0)*R.L));redraw()}return}
   if(p.x<v.ax||p.y<v.T0||p.y>v.B){$c("hovD").innerHTML="";return}
   const m=v.w0+(p.y-v.T0)/(v.B-v.T0)*(v.w1-v.w0),i=R.rg.rods.findIndex(r=>m>=r.top&&m<r.bot);if(i<0){$c("hovD").innerHTML="";return}
   const r=R.rg.rods[i],rm=R.rm.rods[i],n=R.g[i],c=cap(n,R.F);
-  const lines=[{t:`Varilla ${i+1}: ${es(r.top,1)} a ${es(r.bot,1)} m`,b:1},{t:`Dog leg: gyro ${es(r.dls,1)} · MWD ${es(rm.dls,1)} °/30 m`},{t:`Carga lateral real (gyro): ${es(r.sl)} lbf`,b:1,c:R.bad[i]?'--down':null},{t:`Según MWD: ${es(rm.sl)} lbf`},{t:`Guías instaladas: ${n} · capacidad ${es(c)} lbf`,c:'--gain'},{t:R.bad[i]?"Contacto sin proteger":"Varilla protegida",b:1,c:R.bad[i]?'--down':'--gain'}];
+  const lines=[{t:`Varilla ${i+1} (${ROD[r.sec][0]}): ${es(r.top,1)} a ${es(r.bot,1)} m`,b:1},{t:`Dog leg: referencia ${es(r.dls,1)} · diseño ${es(rm.dls,1)} °/30 m`},{t:`Carga lateral real: ${es(r.sl)} lbf`,b:1,c:R.bad[i]?'--down':null},{t:`Según el survey de diseño: ${es(rm.sl)} lbf`},{t:`Guías instaladas: ${n} · capacidad ${es(c)} lbf`,c:'--gain'},{t:R.bad[i]?"Contacto sin proteger":"Varilla protegida",b:1,c:R.bad[i]?'--down':'--gain'}];
   $c("hovD").innerHTML=`<rect x="${v.ax}" y="${v.yW(Math.max(v.w0,r.top))}" width="${v.W-v.ax}" height="${Math.max(2,v.yW(Math.min(v.w1,r.bot))-v.yW(Math.max(v.w0,r.top)))}" fill="none" stroke="${C_('--head')}" stroke-width="1.2"/>`+tip(Math.min(p.x,v.W-300),p.y,lines,v.W,v.B);
 }
-function setD(){$c("cDM").setAttribute("aria-pressed",String(S.design==="m"));$c("cDG").setAttribute("aria-pressed",String(S.design==="g"))}
-function readF(inp,key){const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const r=parse(String(rd.result),$c("cUnit").value);S[key]=r.sv.length>=3?r.sv:null;S[key+"N"]=f.name;S.wc=null;S.K=null;info();if(key==="gyr"&&S.gyr){const l=S.gyr[S.gyr.length-1].md;if(nm("cPump",0)>l)$c("cPump").value=Math.floor(l)}calc()};rd.readAsText(f)}
-function info(){const t=(k,n)=>S[k]?`${n}: ${S[k+"N"]} · ${es(S[k].length)} estaciones, ${es(S[k][0].md)} a ${es(S[k][S[k].length-1].md)} m`:(S[k+"N"]?`${n}: no se pudieron leer datos de ${S[k+"N"]} (se esperan columnas de profundidad, inclinación y azimut)`:"");$c("fInfo").innerHTML=[t("mwd","MWD"),t("gyr","Gyro")].filter(Boolean).join("<br>")}
+function csv(){
+  if(!R)return;const f=(v,d=0)=>v.toFixed(d).replace(".",","),rows=[["Varilla","Desde (m)","Hasta (m)","Diámetro","DLS referencia (°/30 m)","DLS diseño (°/30 m)","Carga lateral real (lbf)","Carga lateral según diseño (lbf)","Guías","Capacidad (lbf)","Estado"]];
+  R.rg.rods.forEach((r,i)=>rows.push([i+1,f(r.top,2),f(r.bot,2),ROD[r.sec][0].replace("″"," pulg"),f(r.dls,2),f(R.rm.rods[i].dls,2),f(r.sl),f(R.rm.rods[i].sl),R.g[i],f(cap(R.g[i],R.F)),R.bad[i]?"Contacto sin proteger":"Protegida"]));
+  const head=`Pozo: ${$c("cSrc").selectedOptions[0].textContent}; Referencia: ${R.ref.n}; Diseño: ${R.desS.n}; Admisible por guía: ${R.F} lbf`;
+  const blob=new Blob(["\ufeff"+head+"\n"+rows.map(r=>r.join(";")).join("\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="diseno_centralizacion.csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function readFiles(fl){const list=[...fl],bads=[];let left=list.length;list.forEach(f=>{const rd=new FileReader();rd.onload=()=>{const r=parse(String(rd.result),$c("cUnit").value);if(r.sv.length>=3){const sp=(r.sv[r.sv.length-1].md-r.sv[0].md)/(r.sv.length-1);S.files.push({n:f.name.replace(/\.[^.]+$/,"").slice(0,40),k:/gyro|gir/i.test(f.name)||sp<10?"g":/mwd/i.test(f.name)||sp>=20?"m":"o",sv:r.sv})}else bads.push(f.name);if(--left===0){S.ref=Math.max(0,S.files.findIndex(x=>x.k==="g"));S.des=null;S.wc=null;S.K=null;fileList(bads);const ok=S.files[S.ref];if(ok){const l=ok.sv[ok.sv.length-1].md;if(nm("cPump",0)>l)$c("cPump").value=Math.floor(l)}calc()}};rd.readAsText(f)})}
+function fileList(bads=[]){$c("fList").innerHTML=S.files.map((x,i)=>`<p class="note" style="margin:0 0 2px">${x.n}: ${es(x.sv.length)} estaciones, ${es(x.sv[0].md)} a ${es(x.sv[x.sv.length-1].md)} m · <button type="button" class="ej lnk" data-rm="${i}">quitar</button></p>`).join("")+bads.map(n=>`<p class="note" style="margin:0;color:var(--down)">${n}: no se pudieron leer datos (se esperan columnas de profundidad, inclinación y azimut).</p>`).join("");$c("fList").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{S.files.splice(+b.dataset.rm,1);S.ref=0;S.des=null;S.K=null;fileList();calc()})}
 function init(){
-  $c("cIl").onclick=()=>{S.src="il";$c("cIl").setAttribute("aria-pressed","true");$c("cRe").setAttribute("aria-pressed","false");$c("cReal").hidden=true;$c("cIlNote").hidden=false;$c("cPump").value=1500;S.wc=null;S.K=null;calc()};
-  $c("cRe").onclick=()=>{S.src="re";$c("cRe").setAttribute("aria-pressed","true");$c("cIl").setAttribute("aria-pressed","false");$c("cReal").hidden=false;$c("cIlNote").hidden=true;S.wc=null;S.K=null;calc()};
-  $c("fMwd").onchange=e=>readF(e.target,"mwd");$c("fGyr").onchange=e=>readF(e.target,"gyr");
-  $c("cUnit").onchange=()=>{["fMwd","fGyr"].forEach((id,j)=>readF($c(id),j?"gyr":"mwd"))};
-  $c("cFromG").onchange=()=>{S.K=null;calc()};
-  $c("cDM").onclick=()=>{S.design="m";S.K=null;setD();calc()};$c("cDG").onclick=()=>{S.design="g";S.K=null;setD();calc()};
-  $c("cK").oninput=()=>{const v=parseFloat($c("cK").value);S.K=isFinite(v)&&v>=0?Math.round(v):0;S.lastAuto=null;calc()};
-  $c("cKr").oninput=()=>{S.K=+$c("cKr").value;S.lastAuto=null;calc()};
-  ["cPump","cRod","cRl","cPl","cSg","cF","cMax","cDist"].forEach(id=>$c(id).addEventListener("input",()=>{if(id!=="cDist")S.K=null;calc()}));
-  document.querySelectorAll("button[data-win]").forEach(b=>b.onclick=()=>{S.win=+b.dataset.win;document.querySelectorAll("button[data-win]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw()});
+  srcOptions();srcNote();
+  $c("cSrc").onchange=()=>{S.src=$c("cSrc").value;S.ref=0;S.des=null;S.wc=null;S.K=null;srcNote();if(S.src==="il")$c("cPump").value=1500;else if(S.src!=="re"){const L=LIB[S.src],l=Math.min(L.g[L.g.length-1][0],L.m[L.m.length-1][0]);$c("cPump").value=Math.floor(l/10)*10}calc()};
+  $c("fAdd").onchange=e=>{if(e.target.files.length)readFiles(e.target.files);e.target.value=""};
+  $c("cRef").onchange=()=>{S.ref=+$c("cRef").value;S.K=null;calc(true)};
+  $c("cDes").onchange=()=>{const v=$c("cDes").value;S.des=v[0]==="r"?v:+v;S.K=null;calc(true)};
+  $c("cAddT").onclick=()=>{const L=Math.max(50,nm("cPump",1500));S.taper.splice(S.taper.length-1,0,{d:S.taper.length===1?"1":"0.75",L:String(Math.round(L/(S.taper.length+1)/10)*10)});S.K=null;taperUI();calc(true)};
+  $c("cK").oninput=()=>{const v=parseFloat($c("cK").value);S.K=isFinite(v)&&v>=0?Math.round(v):0;S.lastAuto=null;calc(true)};
+  $c("cKr").oninput=()=>{S.K=+$c("cKr").value;S.lastAuto=null;calc(true)};
+  ["cRl","cPl","cSg","cF","cMax","cPprl"].forEach(id=>$c(id).addEventListener("input",()=>{S.K=null;calc(true)}));
+  $c("cPump").addEventListener("input",()=>{S.K=null;calc()});
+  $c("cDist").addEventListener("input",()=>calc(true));
+  ["cStk","cSpm"].forEach(id=>$c(id).addEventListener("input",redraw));
+  $c("cRun").onclick=()=>S.run?stopRun():startRun();
+  $c("cCsv").onclick=csv;
+  document.querySelectorAll("button[data-win]").forEach(b=>b.onclick=()=>{S.win=+b.dataset.win;document.querySelectorAll("button[data-win]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));redraw()});
   const el=$c("chD");el.addEventListener("pointermove",hov);el.addEventListener("pointerdown",hov);el.addEventListener("pointerleave",()=>{const h=$c("hovD");if(h)h.innerHTML=""});
 }
-return{init,calc,draw,_:{parse,ilustrativo,every30,grid,rods,alloc,S}};
+return{init,calc:()=>calc(),draw:redraw,stop:stopRun,_:{parse,ilustrativo,every,grid,rods,alloc,S}};
 })();
 
-function setTab(t){const c=t==="cen";$("eco").hidden=c;$("cen").hidden=!c;$("tbEco").setAttribute("aria-selected",String(!c));$("tbCen").setAttribute("aria-selected",String(c));try{history.replaceState(null,"",c?"#centralizacion":location.pathname+location.search)}catch(e){}if(c)CEN.calc();else calc(false)}
+function setTab(t){const c=t==="cen";if(!c)CEN.stop();if(!c)CEN.stop();$("eco").hidden=c;$("cen").hidden=!c;$("tbEco").setAttribute("aria-selected",String(!c));$("tbCen").setAttribute("aria-selected",String(c));try{history.replaceState(null,"",c?"#centralizacion":location.pathname+location.search)}catch(e){}if(c)CEN.calc();else calc(false)}
 $("tbEco").onclick=()=>setTab("eco");$("tbCen").onclick=()=>setTab("cen");
 CEN.init();if(location.hash==="#centralizacion")setTab("cen");
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(!$("cen").hidden)CEN.draw()});
