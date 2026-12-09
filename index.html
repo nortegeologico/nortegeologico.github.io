@@ -816,10 +816,9 @@ const spr=(x,v,T,w,dt)=>{const ac=w*w*(T-x)-2*w*v;v+=ac*dt;return [x+v*dt,v]};
 function frame(now){const y=scrollY,dy=y-last;last=y;const dt=Math.min(.05,Math.max(.001,(now-t0)/1000));t0=now;
  S.vs+=(dy/dt-S.vs)*Math.min(1,dt*5);
  S.ga+=dt*1000*D*(1+Math.min(1,Math.abs(S.vs)/1500));
- [S.be,S.vb]=spr(S.be,S.vb,cl(S.vs*0.02,30)*D,5,dt);
- [S.de,S.vd]=spr(S.de,S.vd,cl(-S.vs*0.028,38)*D,3.2,dt);
- [S.al,S.va]=spr(S.al,S.va,cl(S.vs*0.004,6)*D,6,dt);
- [S.H,S.vh]=spr(S.H,S.vh,cl(S.vs*0.003,5)*D,4,dt);
+ const f=cl(S.vs/1400,1),M=3;
+ [S.al,S.va]=spr(S.al,S.va,f*M*D,6,dt);[S.H,S.vh]=spr(S.H,S.vh,f*M*0.6*D,5,dt);
+ [S.be,S.vb]=spr(S.be,S.vb,f*M*3*D,5,dt);[S.de,S.vd]=spr(S.de,S.vd,f*M*6*D,3.6,dt);
  theme();draw();requestAnimationFrame(frame)}
 size();theme();
 const rs=()=>{size();if(RM.matches)draw()};addEventListener('resize',rs);a.querySelectorAll('img').forEach(i=>i.addEventListener('load',rs));if('ResizeObserver' in window)new ResizeObserver(rs).observe(a);
