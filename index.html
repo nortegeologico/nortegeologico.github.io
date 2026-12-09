@@ -630,7 +630,7 @@ window.aplicarNum=function(n){if(!n)return;
  Promise.all(['Textos','Números','Servicios','Fotos','Contacto'].map(get)).then(([tx,nu,sv,fo,co])=>{if(!tx||!tx.length)return;const D={tx,nu,sv,fo,co};use(D);try{localStorage.setItem('ng-sheet',JSON.stringify(D))}catch(e){}});
 })();
 </script>
-<script>(()=>{const pg=document.getElementById('p-inicio'),sv=pg&&pg.querySelector('svg.well');if(!sv)return;const RG0=sv.querySelector('.wrig'),RGq=q=>RG0.querySelector(q);
+<script>(()=>{const pg=document.getElementById('p-inicio'),sv=pg&&pg.querySelector('svg.well');if(!sv)return;const RG0=sv.querySelector('.wrig'),RGq=q=>RG0.querySelector(q);const TN=sv.querySelector('.wtool').nextSibling;
 const plan=sv.querySelector('.wplan'),done=sv.querySelector('.wdone'),tool=sv.querySelector('.wtool'),lab=sv.querySelector('.wlab'),head=(RGq('.whead'));
 let G=null;const SF={};
 function build(){if(!pg.classList.contains('on'))return;const W=pg.clientWidth,H=pg.offsetHeight,hero=pg.querySelector('.hero'),band=pg.querySelector('.vmband');if(!hero||!band)return;
@@ -677,10 +677,10 @@ function update(){if(!G||!SF.xs||!pg.classList.contains('on'))return;const V=win
  const fr=Math.min(1,pay/SF.ptot),rd=14-6*fr;SF.rot=(pay/(rd*SF.k))*57.2958;
  const rl=(RGq('.wreel'));rl.setAttribute('transform',`translate(${SF.rx} ${SF.ry}) rotate(${SF.rot}) scale(${SF.k})`);rl.querySelector('.wdrum').setAttribute('r',rd);
  (RGq('.wl2')).setAttribute('d',`M${SF.rx} ${SF.ry-rd*SF.k} L${SF.xs} ${SF.ys+SF.rs} A${SF.rs} ${SF.rs} 0 0 0 ${SF.xv-6*SF.k} ${SF.ys} L${SF.xv-6*SF.k} ${SF.shy} A${3*SF.k} ${3*SF.k} 0 0 1 ${SF.xv} ${SF.shy}`);
- tool.setAttribute('transform',`translate(${p.x} ${p.y+(inHole?0:dy)}) rotate(${ang}) scale(${G.sc})`);
+ {const TP=inHole?sv:RG0;if(tool.parentNode!==TP){if(inHole)sv.insertBefore(tool,TN);else RG0.appendChild(tool)}}tool.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${ang}) scale(${G.sc})`);
  done.style.strokeDasharray=`${inHole?Math.max(0,l-h):0} ${G.L}`;
 const Lv0=G.yk-G.y0,Lc=Math.PI*G.R/2,lh=Math.max(0,l-46*G.sc),Lh=Math.max(1,G.L-G.Lv);let md,inc,azi;if(lh<=Lv0){md=lh/Lv0*2650;inc=0.25+1.1*Math.pow(Math.sin(md/520),2)+0.25*Math.sin(md/97);azi=(205+70*Math.sin(md/610)+25*Math.sin(md/173)+360)%360}else if(lh<=Lv0+Lc){const f=(lh-Lv0)/Lc;md=2650+f*770;inc=1.4+(89.6-1.4)*(f*f*(3-2*f));const af=Math.min(1,f*2.2);azi=(1-af)*(205+70*Math.sin(2650/610))+af*(151.5+1.2*Math.sin(md/90))}else{const f=(lh-Lv0-Lc)/Lh;md=3420+f*2780;inc=89.6+1.1*Math.sin(md/260)+0.35*Math.sin(md/71);azi=151.5+1.6*Math.sin(md/430)+0.4*Math.sin(md/97)}md=Math.round(md);azi=((azi%360)+360)%360;
- lab.innerHTML=G.sm?`<tspan dy="0">MD ${md.toLocaleString('es-AR')}</tspan><tspan dy="11">INC ${inc.toFixed(1)}°</tspan><tspan dy="11">AZI ${Math.round(azi)}°</tspan>`:`<tspan dy="0">MD ${md.toLocaleString('es-AR')} m</tspan><tspan dy="13">INC ${inc.toFixed(1)}°</tspan><tspan dy="13">AZI ${azi.toFixed(1)}°</tspan>`;const hz=l>=G.Lv||inc>=45,VW=sv.viewBox.baseVal.width,half=(G.sm?28:46),lx=Math.max(half+6,Math.min(VW-half-6,p.x)),ly=hz?p.y+24:p.y+58*G.sc+14;lab.setAttribute('text-anchor','middle');lab.querySelectorAll('tspan').forEach(t=>t.setAttribute('x',lx));lab.setAttribute('x',lx);lab.setAttribute('y',ly);const labOn=inHole;lab.style.display=labOn?'':'none';
+ lab.innerHTML=G.sm?`<tspan dy="0">MD ${md.toLocaleString('es-AR')}</tspan><tspan dy="11">INC ${inc.toFixed(1)}°</tspan><tspan dy="11">AZI ${Math.round(azi)}°</tspan>`:`<tspan dy="0">MD ${md.toLocaleString('es-AR')} m</tspan><tspan dy="13">INC ${inc.toFixed(1)}°</tspan><tspan dy="13">AZI ${azi.toFixed(1)}°</tspan>`;const hz=l>=G.Lv||inc>=45,VW=sv.viewBox.baseVal.width,half=(G.sm?28:46),lx=Math.max(half+6,Math.min(VW-half-6,p.x)),ly=hz?p.y+24:p.y+58*G.sc+14;lab.setAttribute('text-anchor','middle');lab.querySelectorAll('tspan').forEach(t=>t.setAttribute('x',lx));lab.setAttribute('x',lx);lab.setAttribute('y',ly);const surf=!inHole&&phase===1&&RG0.parentNode===sv;if(surf){const ti=90*(1-ez(AN.a/0.6));lab.innerHTML=G.sm?`<tspan dy="0">INC ${ti.toFixed(1)}°</tspan><tspan dy="11">AZI 205°</tspan>`:`<tspan dy="0">INC ${ti.toFixed(1)}°</tspan><tspan dy="13">AZI 205.0°</tspan>`;const sx=Math.max(half+6,Math.min(VW-half-6,SF.restX));lab.querySelectorAll('tspan').forEach(t=>t.setAttribute('x',sx));lab.setAttribute('x',sx);lab.setAttribute('y',G.y0+(G.sm?18:22))}const labOn=inHole||surf;lab.style.display=labOn?'':'none';
  const un=sv.querySelector('.wunc'),al=sv.querySelector('.walert'),bg=sv.querySelector('.wlabbg');
  const sz=(6+Math.min(1,md/3400)*10)*G.sc;un.setAttribute('cx',p.x);un.setAttribute('cy',p.y);un.setAttribute('rx',sz*1.9);un.setAttribute('ry',sz);un.setAttribute('transform',`rotate(${ang+90} ${p.x} ${p.y})`);un.style.display=inHole?'':'none';
  let dist=1e9;if(G.nbPts)for(const q of G.nbPts){const dd=Math.hypot(p.x-q[0],p.y-q[1]);if(dd<dist)dist=dd}
@@ -699,7 +699,7 @@ if('ResizeObserver' in window)new ResizeObserver(()=>build()).observe(pg);setTim
  bars.forEach((b,i)=>{const ym=last-11+i,v=C.v[i]||0;b.querySelector('.ml').textContent=N[ym%12];b.querySelector('.mv').textContent=v;b.querySelector('i').style.setProperty('--h',Math.max(4,Math.round(v/mx*100))+'%')});
  const f=ym=>N[ym%12].toLowerCase()+' '+Math.floor(ym/12),r=document.querySelector('.crange');if(r)r.textContent='('+f(last-11)+' – '+f(last)+')'};
 pintarChart();</script>
-<script>(()=>{const pg=document.getElementById('p-mineria'),sv=pg&&pg.querySelector('svg.well');if(!sv)return;const RG0=sv.querySelector('.wrig'),RGq=q=>RG0.querySelector(q);
+<script>(()=>{const pg=document.getElementById('p-mineria'),sv=pg&&pg.querySelector('svg.well');if(!sv)return;const RG0=sv.querySelector('.wrig'),RGq=q=>RG0.querySelector(q);const TN=sv.querySelector('.wtool').nextSibling;
 const plan=sv.querySelector('.wplan'),done=sv.querySelector('.wdone'),tool=sv.querySelector('.wtool'),lab=sv.querySelector('.wlab'),head=(RGq('.whead')),imp=sv.querySelector('.pimp');
 const ZN=[[57,66,.06],[69,85,.14],[96,108,.08],[115,133,.18],[150,170,.10],[187,203,.12],[224,245,.15],[268,294,.09],[322,358,.08]],TD=380;
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -748,7 +748,7 @@ function update(){if(!G||!SF.xs||!pg.classList.contains('on'))return;const V=win
  const fr=Math.min(1,pay/SF.ptot),rd=14-6*fr,rot=(pay/(rd*SF.k))*57.2958;
  const rl=(RGq('.wreel'));rl.setAttribute('transform',`translate(${SF.rx} ${SF.ry}) rotate(${rot}) scale(${SF.k})`);rl.querySelector('.wdrum').setAttribute('r',rd);
  (RGq('.wl2')).setAttribute('d',`M${SF.rx} ${SF.ry-rd*SF.k} L${SF.xs} ${SF.ys+SF.rs} A${SF.rs} ${SF.rs} 0 0 0 ${SF.xv-6*SF.k} ${SF.ys} L${SF.xv-6*SF.k} ${SF.shy} A${3*SF.k} ${3*SF.k} 0 0 1 ${SF.xv} ${SF.shy}`);
- tool.setAttribute('transform',`translate(${p.x} ${p.y+(inHole?0:dy)}) rotate(${ang}) scale(${k})`);
+ {const TP=inHole?sv:RG0;if(tool.parentNode!==TP){if(inHole)sv.insertBefore(tool,TN);else RG0.appendChild(tool)}}tool.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${ang}) scale(${k})`);
  done.style.strokeDasharray=`${inHole?Math.max(0,l-Lt):0} ${G.L}`;
  // readings (spinner at tool bottom)
  const md=Math.max(0,(l-6*k)/G.L*TD);let q=0;for(const [a,b,c] of ZN){if(md<=a)q+=c;else if(md<b)q+=c*(b-md)/(b-a)}
