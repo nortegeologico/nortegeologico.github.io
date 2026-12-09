@@ -779,21 +779,21 @@ const Gyro=function(cv,opt){
   const T=v=>{let w=v;w=rot(w,nE,0);return w};
   const inner=v=>rot(rot(rot(v,aB,st.be),aA,st.al),[0,0,1],st.H);
   const outer=v=>rot(rot(v,aA,st.al),[0,0,1],st.H);
-  const spin=v=>rot(v,nE,st.ga);
+  const frm=v=>inner(rot(v,aA,st.de||0));
   const segs=[];
   function ring(n,r,xf,wf,kind){const [u,v]=basis(n);const N=140;let prev=null;for(let i=0;i<=N;i++){const t=i/N*2*Math.PI+(P.off[kind]||0);const p3=[0,1,2].map(j=>r*(u[j]*Math.cos(t)+v[j]*Math.sin(t)));const q=xf(p3);if(prev)segs.push({a:prev.q,b:q,t:(prev.t+t)/2,kind,wf});prev={q,t}}}
   // outer thin ring (face-on), inner outline (face-on), meridian, equator
   ring([0,0,1],P.Ro,outer,P.wOut,'out');
   ring([0,0,1],P.Ri,inner,P.wIn,'in');
-  ring(nM,P.Ri,inner,P.wGC,'mer');
-  ring(nE,P.Ri,inner,P.wGC,'eq');
+  ring(nM,P.Ri,frm,P.wGC,'mer');
+  ring(nE,P.Ri,frm,P.wGC,'eq');
   const back=[],front=[];for(const s of segs){const z=(s.a[2]+s.b[2])/2;(z<-0.3?back:front).push(Object.assign(s,{z}))}
   const line=(s,w,al)=>{ctx.globalAlpha=al;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(C.x+s.a[0],C.y+s.a[1]);ctx.lineTo(C.x+s.b[0],C.y+s.b[1]);ctx.stroke()};
   for(const s of back){const w=s.wf(s,false);if(w>0)line(s,w,P.backA)}
   // rotor disk
-  {const [u,v]=basis(nD);ctx.globalAlpha=1;ctx.beginPath();for(let i=0;i<=60;i++){const t=i/60*2*Math.PI;const p0=[0,1,2].map(j=>P.dR*(u[j]*Math.cos(t)+v[j]*Math.sin(t)));const pr=st.rm=='wob'?rot(p0,rot([1,0,0],nD,st.ga*0.5),0.13):p0;const p=[0,1,2].map(j=>P.dO[j]+pr[j]);const q=inner(p);i?ctx.lineTo(C.x+q[0],C.y+q[1]):ctx.moveTo(C.x+q[0],C.y+q[1])}ctx.fill();
-  if(st.rm=='spoke'||st.rm=='shine'){ctx.save();ctx.clip();const DP=a=>{const p=[0,1,2].map(j=>P.dO[j]+P.dR*(u[j]*Math.cos(a)+v[j]*Math.sin(a)));const q=inner(p);return [C.x+q[0],C.y+q[1]]};
-   const cq=inner(P.dO);const cx=C.x+cq[0],cy=C.y+cq[1];ctx.strokeStyle=opt.hi;ctx.fillStyle=opt.hi;
+  {const [u,v]=basis(nD);ctx.globalAlpha=1;ctx.beginPath();for(let i=0;i<=60;i++){const t=i/60*2*Math.PI;const p0=[0,1,2].map(j=>P.dR*(u[j]*Math.cos(t)+v[j]*Math.sin(t)));const pr=st.rm=='wob'?rot(p0,rot([1,0,0],nD,st.ga*0.5),0.13):p0;const p=[0,1,2].map(j=>P.dO[j]+pr[j]);const q=frm(p);i?ctx.lineTo(C.x+q[0],C.y+q[1]):ctx.moveTo(C.x+q[0],C.y+q[1])}ctx.fill();
+  if(st.rm=='spoke'||st.rm=='shine'){ctx.save();ctx.clip();const DP=a=>{const p=[0,1,2].map(j=>P.dO[j]+P.dR*(u[j]*Math.cos(a)+v[j]*Math.sin(a)));const q=frm(p);return [C.x+q[0],C.y+q[1]]};
+   const cq=frm(P.dO);const cx=C.x+cq[0],cy=C.y+cq[1];ctx.strokeStyle=opt.hi;ctx.fillStyle=opt.hi;
    if(st.rm=='spoke'){ctx.globalAlpha=.85;ctx.lineWidth=.9;for(const o of [0,Math.PI]){const a=DP(st.ga+o);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(a[0],a[1]);ctx.stroke()}}
    else{for(let k=0;k<3;k++){const a0=st.ga+k*2.094;ctx.globalAlpha=.55;ctx.beginPath();ctx.moveTo(cx,cy);for(let i=0;i<=8;i++){const a=DP(a0+i*0.06);ctx.lineTo(a[0],a[1])}ctx.closePath();ctx.fill()}}
    ctx.restore();ctx.fillStyle=col;ctx.strokeStyle=col}}
@@ -809,13 +809,17 @@ const a=document.querySelector('header.top a.brand'),cv=a&&a.querySelector('canv
 const opt={color:'#353335',hi:'#F4F7FA',P:GP},G=Gyro(cv,opt),D=Math.PI/180,RM=matchMedia('(prefers-reduced-motion: reduce)');
 const size=()=>{const r=cv.getBoundingClientRect(),d=Math.max(2,devicePixelRatio||1),n=Math.round(r.width*d);if(n&&cv.width!==n){cv.width=cv.height=n}};
 const theme=()=>{const dk=document.documentElement.getAttribute('data-theme')==='dark';opt.color=dk?'#ffffff':'#353335';opt.hi=dk?'#0B1620':'#F4F7FA'};
-const S={ga:0,al:0,va:0,be:0,vb:0,H:0,vh:0};let last=scrollY,pdy=0,t0=performance.now();
-const draw=()=>G.draw({ga:S.ga,al:S.al,be:S.be,H:S.H,rm:'shine'});
-function frame(now){const y=scrollY,dy=y-last;last=y;const dt=Math.min(.05,(now-t0)/1000);t0=now;const acc=dy-pdy;pdy=dy;
- S.ga+=dt*1000*D*(1+Math.min(1,Math.abs(dy)*0.05));
- S.va+=dy*0.035;S.vb+=acc*0.05+dy*0.012;S.vh+=dy*0.02;
- S.va+=(-S.al*14-S.va*3.2)*dt;S.vb+=(-S.be*20-S.vb*3.6)*dt;S.vh+=(-S.H*3-S.vh*2.2)*dt;
- S.al=Math.max(-50*D,Math.min(50*D,S.al+S.va*dt));S.be=Math.max(-28*D,Math.min(28*D,S.be+S.vb*dt));S.H=Math.max(-90*D,Math.min(90*D,S.H+S.vh*dt));
+const S={ga:0,vs:0,al:0,va:0,be:0,vb:0,de:0,vd:0,H:0,vh:0};let last=scrollY,t0=performance.now();
+const draw=()=>G.draw({ga:S.ga,al:S.al,be:S.be,de:S.de,H:S.H,rm:'shine'});
+const cl=(x,m)=>Math.max(-m,Math.min(m,x));
+const spr=(x,v,T,w,dt)=>{const ac=w*w*(T-x)-2*w*v;v+=ac*dt;return [x+v*dt,v]};
+function frame(now){const y=scrollY,dy=y-last;last=y;const dt=Math.min(.05,Math.max(.001,(now-t0)/1000));t0=now;
+ S.vs+=(dy/dt-S.vs)*Math.min(1,dt*5);
+ S.ga+=dt*1000*D*(1+Math.min(1,Math.abs(S.vs)/1500));
+ [S.be,S.vb]=spr(S.be,S.vb,cl(S.vs*0.02,30)*D,5,dt);
+ [S.de,S.vd]=spr(S.de,S.vd,cl(-S.vs*0.028,38)*D,3.2,dt);
+ [S.al,S.va]=spr(S.al,S.va,cl(S.vs*0.004,6)*D,6,dt);
+ [S.H,S.vh]=spr(S.H,S.vh,cl(S.vs*0.003,5)*D,4,dt);
  theme();draw();requestAnimationFrame(frame)}
 size();theme();
 const rs=()=>{size();if(RM.matches)draw()};addEventListener('resize',rs);a.querySelectorAll('img').forEach(i=>i.addEventListener('load',rs));if('ResizeObserver' in window)new ResizeObserver(rs).observe(a);
