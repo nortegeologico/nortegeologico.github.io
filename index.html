@@ -449,6 +449,69 @@ html:not([data-theme=dark]) .pagehead.grid-bg{background-color:#eef2f6!important
 <a href="#cotizar"><svg fill="none" height="22" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24" width="22"><path d="M6 3h9l3 3v15H6z"></path><path d="M9 11h6M9 15h6"></path></svg><span data-i="ui98">Cotizar</span></a>
 <a class="wa" href="https://wa.me/5491121662209" rel="noopener" target="_blank"><svg fill="none" height="22" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24" width="22"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"></path></svg><span data-i="ui99">WhatsApp</span></a>
 </nav>
+<script>(()=>{/* Registro de visitas → planilla (hoja «Visitas») */
+const UA=navigator.userAgent||'';if(navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp/i.test(UA))return;
+let VIS='';const q=new URLSearchParams(location.search);
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}};
+const SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+if(q.get('interno')==='1')LS('ng-int','1');if(q.get('interno')==='0')LS('ng-int',null);
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let vid=LS('ng-vid');if(!vid){vid='V-'+rid();LS('ng-vid',vid)}
+let sid=SS('ng-sid'),nueva=!sid;if(!sid){sid='S-'+rid();SS('ng-sid',sid)}
+let nv=+(LS('ng-vn')||0);if(nueva){nv++;LS('ng-vn',String(nv))}
+let pv=LS('ng-v1');if(!pv){pv=new Date().toISOString();LS('ng-v1',pv)}
+const PN={inicio:'Inicio','petroleo-gas':'Petróleo y Gas',direccional:'Gyro',produccion:'PLT · ILT',mineria:'Minería',nosotros:'Nosotros',cotizar:'Cotizar'};
+const pag=()=>{const h=(location.hash||'#inicio').slice(1).split(/[?/]/)[0];return PN[h]||PN.inicio};
+const so=()=>/Windows/.test(UA)?'Windows':/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)?'iOS':/Android/.test(UA)?'Android':/Mac OS X/.test(UA)?'macOS':/CrOS/.test(UA)?'ChromeOS':/Linux/.test(UA)?'Linux':'Otro';
+const nav=()=>{const m=UA.match(/(Edg|OPR|SamsungBrowser|Firefox|FxiOS|CriOS|Chrome|Version)\/([\d]+)/);if(!m)return'Otro';const n={Edg:'Edge',OPR:'Opera',SamsungBrowser:'Samsung Internet',Firefox:'Firefox',FxiOS:'Firefox',CriOS:'Chrome',Chrome:'Chrome',Version:/Safari/.test(UA)?'Safari':'Otro'}[m[1]];return n+' '+m[2]};
+const disp=()=>/iPad|Tablet/.test(UA)||(/Android/.test(UA)&&!/Mobile/.test(UA))||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)?'Tablet':/Mobi|iPhone|Android/.test(UA)?'Celular':'Computadora';
+let origen='Directo';try{if(document.referrer){const r=new URL(document.referrer);if(r.hostname!==location.hostname)origen=r.hostname.replace(/^www\./,'')}}catch(e){}
+const camp=['utm_source','utm_medium','utm_campaign'].map(k=>q.get(k)).filter(Boolean).join(' / ');
+const entrada=pag(),pagina=location.href.slice(0,300);
+/* estado de la visita */
+const T={total:0,vista:0},secT={},recorrido=[entrada],clics=[];let nClics=0,scrollMax=0,contacto=[],cotEnv='';
+let geo=null;try{geo=JSON.parse(SS('ng-geo')||'null')}catch(e){}
+function bloque(){const p=document.querySelector('.page.on')||document;const y=innerHeight*0.45;let best=null;
+ p.querySelectorAll('section').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>=y)best=s});
+ const pn=PN[(p.id||'').replace('p-','')]||pag();if(!best)return pn;const h=best.querySelector('h1,h2,h3');let t=h?(h.innerText||h.textContent).replace(/\s+/g,' ').trim():'';if(!t){const k=best.querySelector('.kicker');t=k?k.textContent.trim():''}
+ return pn+(t?' › '+t.slice(0,60):'')}
+const fmt=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function cot(){const s=[1,2,3].find(i=>{const e=document.getElementById('s'+i);return e&&e.offsetParent!==null});const sum=document.getElementById('sum');
+ const ind=document.querySelector('#indSel .ind.sel'),op=document.querySelector('#svcOpts .opt.sel,#svcOpts .opt.on');
+ if(!recorrido.includes('Cotizar')&&!ind&&!op)return'';
+ const paso=sum&&sum.offsetParent!==null&&sum.textContent.trim()?'Resumen':s?('Paso '+s):'';
+ return[paso,ind&&ind.textContent.trim(),op&&(op.querySelector('b,strong')||op).textContent.replace(/\s+/g,' ').trim().slice(0,40),cotEnv].filter(Boolean).join(' · ')}
+function campos(){const top=Object.entries(secT).sort((a,b)=>b[1]-a[1]);
+ return{'Sesión':sid,'Visitante':vid,'Sección de entrada':entrada,'Secciones recorridas':recorrido.join(' › '),'Dispositivo':disp(),'Origen':origen,'Campaña':camp,
+ 'Idioma del navegador':(navigator.languages||[navigator.language]).slice(0,3).join(', '),'Idioma elegido':(LS('ng-lang')||'es')==='en'?'Inglés':'Español',
+ 'Tema':document.documentElement.getAttribute('data-theme')==='dark'?'Oscuro':'Claro','IP':geo&&geo.ip||'','Ciudad':geo&&geo.city||'','Provincia':geo&&geo.region||'','País':geo&&geo.country||'',
+ 'Red / empresa':geo&&geo.org||'','Sistema operativo':so(),'Navegador':nav(),'Pantalla':screen.width+'×'+screen.height+' (ventana '+innerWidth+'×'+innerHeight+')',
+ 'Zona horaria':(Intl.DateTimeFormat().resolvedOptions().timeZone||''),'Página':pagina,'Primera visita':pv,'Visitas del visitante':nv,
+ 'Tiempo en la página':Math.round(T.total),'Tiempo con la página a la vista':Math.round(T.vista),'Sección con más atención':top[0]?top[0][0]:'',
+ 'Tiempo por sección':top.slice(0,8).map(([k,v])=>k+' '+fmt(v)).join(' | '),'Scroll máximo':Math.round(scrollMax*100)/100,
+ 'Clics':nClics?nClics+' · '+clics.join(' | '):'','Cotización':cot(),'Contacto':contacto.join(', '),'Interno':LS('ng-int')==='1'?'Sí':'No'}}
+let ultimo='';function enviar(forzar){if(!VIS)return;const c=campos(),j=JSON.stringify(c);if(j===ultimo&&!forzar)return;ultimo=j;
+ const body=JSON.stringify({campos:c});
+ try{if(document.visibilityState==='hidden'&&navigator.sendBeacon){navigator.sendBeacon(VIS,new Blob([body],{type:'text/plain'}));return}}catch(e){}
+ try{fetch(VIS,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body})}catch(e){}}
+/* geolocalización por IP (una vez por sesión) */
+function geoIP(){if(geo)return Promise.resolve();
+ return fetch('https://ipwho.is/').then(r=>r.json()).then(j=>{if(!j||j.success===false)throw 0;geo={ip:j.ip,city:j.city,region:j.region,country:j.country,org:(j.connection&&(j.connection.org||j.connection.isp))||''}})
+ .catch(()=>fetch('https://ipapi.co/json/').then(r=>r.json()).then(j=>{if(!j||j.error)throw 0;geo={ip:j.ip,city:j.city,region:j.region,country:j.country_name,org:j.org||''}}))
+ .then(()=>SS('ng-geo',JSON.stringify(geo))).catch(()=>{})}
+/* medición */
+let t0=performance.now();setInterval(()=>{const t=performance.now(),dt=Math.min(5,(t-t0)/1000);t0=t;T.total+=dt;
+ if(document.visibilityState==='visible'&&document.hasFocus()){T.vista+=dt;const b=bloque();secT[b]=(secT[b]||0)+dt}
+ const H=document.documentElement.scrollHeight-innerHeight;if(H>0)scrollMax=Math.max(scrollMax,Math.min(1,scrollY/H))},1000);
+addEventListener('hashchange',()=>{const p=pag();if(recorrido[recorrido.length-1]!==p)recorrido.push(p);enviar()});
+document.addEventListener('click',e=>{const a=e.target.closest('a,button,.opt,.ind,summary,[role=button]');if(!a)return;nClics++;
+ let t=(a.getAttribute('aria-label')||(a.querySelector&&a.querySelector('b,strong,h3')||a).innerText||a.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);if(t&&clics[clics.length-1]!==t){clics.push(t);if(clics.length>20)clics.shift()}
+ const h=a.getAttribute&&a.getAttribute('href')||'';const k=/wa\.me|whatsapp/i.test(h)?'WhatsApp':/^mailto:/.test(h)?'Correo':/linkedin/i.test(h)?'LinkedIn':/instagram/i.test(h)?'Instagram':/^tel:/.test(h)?'Teléfono':'';
+ if(k&&!contacto.includes(k))contacto.push(k);if(a.id==='wa')cotEnv='enviada por WhatsApp';if(a.id==='send')cotEnv='enviada por correo';if(k||a.id==='wa'||a.id==='send')enviar(true)},true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')enviar(true)});addEventListener('pagehide',()=>enviar(true));
+setInterval(enviar,20000);
+window.NG_VIS=u=>{u=String(u||'').trim();if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)||VIS===u)return;VIS=u;geoIP().then(()=>enviar(true))};
+})();</script>
 <script>
 /* Pegar acá la URL del script (Implementar > Aplicación web) */
 const API='';
@@ -580,6 +643,7 @@ window.aplicarNum=function(n){if(!n)return;
   const n={};(D.nu||[]).forEach(r=>{const c=(r[2]||'').trim(),v=String(r[1]||'').trim().replace(',','.');if(c&&v!=='')n[c]=v});
   (D.co||[]).forEach(r=>{const c=(r[2]||'').trim(),v=(r[1]||'').trim();if(!c||!v)return;
    if(c==='whatsapp')n.whatsapp=v;
+   else if(c==='visitas_url'){if(window.NG_VIS)NG_VIS(v)}
    else document.querySelectorAll('[data-ct="'+c+'"]').forEach(a=>{if(c==='mail'){a.href='mailto:'+v;a.childNodes.forEach(x=>{if(x.nodeType===3&&x.textContent.includes('@'))x.textContent=x.textContent.replace(/\S+@\S+/,v)})}else a.href=v})});
   if(window.aplicarNum)aplicarNum(n);
   if(LANG==='en')setLang('en')}
