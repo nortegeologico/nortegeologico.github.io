@@ -72,3 +72,16 @@ $('qs').onclick=e=>{const b=e.target.closest('button');if(b)ilt(b.dataset.q)};il
  Promise.all(['Textos','Números','Contacto'].map(get)).then(([tx,nu,co])=>{if(!tx)return;const d={tx,nu,co};use(d);try{localStorage.setItem('ng-sheet2',JSON.stringify(d))}catch(e){}});
 })();
 mods();upd();if(LANG==='en')setLang('en');
+// rosa de rumbos: magnitudes por industria
+const RING={og:[['Trayectoria','m · °','Trajectory'],['Orientación','°','Orientation'],['Tortuosidad','°/30 m','Tortuosity'],['Aporte','m³/d','Inflow'],['Admisión','m³/d','Intake']],
+ min:[['Trayectoria','m · °','Trajectory'],['Torre','°','Rig'],['Gamma','API','Gamma'],['Salmuera','m³/h','Brine']]};
+let rot=0;
+function ring(spin){const L=RING[B.dataset.ind],n=L.length,g=document.getElementById('rl');
+ g.innerHTML=L.map((m,i)=>{const a=(i/n)*2*Math.PI+Math.PI/n,x=Math.sin(a)*120,y=-Math.cos(a)*120,px=Math.sin(a)*150,py=-Math.cos(a)*150;
+  return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.5"/><text x="${x.toFixed(1)}" y="${(y-2).toFixed(1)}" text-anchor="middle">${esc(LANG==='en'?m[2]:m[0])}</text><text class="ru" x="${x.toFixed(1)}" y="${(y+15).toFixed(1)}" text-anchor="middle">${esc(m[1])}</text>`}).join('');
+ document.getElementById('rc').textContent=n+(LANG==='en'?' measurements':' mediciones');
+ if(spin){rot+=360/n*-1;const rg=document.getElementById('rg');rg.style.animation='none';rg.style.transform='rotate('+rot+'deg)';
+  g.querySelectorAll('text').forEach(t=>t.setAttribute('transform',`rotate(${-rot} ${t.getAttribute('x')} ${t.getAttribute('y')})`))}}
+document.querySelectorAll('.sw button').forEach(b=>b.addEventListener('click',()=>ring(true)));
+document.getElementById('lang').addEventListener('click',()=>ring(false));
+ring(false);
