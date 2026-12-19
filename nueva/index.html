@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Norte Geolog · Servicios en pozo</title>
+<meta name="description" content="Servicios en pozo para petróleo, gas y minería: survey gyro, orientaciones, tortuosidad, PLT · ILT, alineación de torre, gamma natural y barras para diamantina.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F7F9;--ink:#0B1620;--ink2:#3C4B5A;--mut:#5E6E7E;--line:#D5DEE7;--act:#2F74B5;--data:#74ACDF;--sol:#F1AF0D;--card:#FFFFFF;--mono:'Source Code Pro',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 'Source Sans 3',system-ui,sans-serif;font-feature-settings:"tnum" 1}
+a{color:var(--act)}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.k{font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.u{font:500 13px var(--mono);color:var(--act);white-space:nowrap}
+button{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* header */
+.hd{position:sticky;top:0;z-index:20;background:#F5F7F9F2;border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(8px)}
+.hd .w{display:flex;align-items:center;gap:20px;height:64px}
+.hd img{height:42px;width:auto;display:block}
+.nav{display:none;gap:28px;margin-left:auto;font-weight:600;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none;padding:12px 0}
+.lang{margin-left:auto;min-width:44px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;font:500 13px var(--mono);cursor:pointer}
+/* hero */
+.hero{padding:40px 0 24px}
+.north{display:flex;align-items:center;gap:12px}
+.north svg{width:34px;height:34px}
+.needle{transform-origin:17px 17px;animation:seek 900ms cubic-bezier(.2,.9,.2,1) both}
+@keyframes seek{from{transform:rotate(-120deg)}60%{transform:rotate(8deg)}to{transform:rotate(0)}}
+h1{margin:18px 0 0;font-weight:700;font-size:clamp(48px,11vw,112px);line-height:.95;letter-spacing:-.035em}
+.lead{margin:16px 0 0;font-size:clamp(18px,2.2vw,22px);line-height:1.45;color:var(--ink2);max-width:640px}
+/* switch */
+.sw{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw button{position:relative;text-align:left;min-height:120px;padding:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.sw button .t{display:block;font-size:22px;font-weight:700;line-height:1.1}
+.sw button .s{display:block;margin-top:8px;font-size:14px;color:var(--mut);line-height:1.35}
+.sw button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 -4px 0 var(--sol)}
+.sw button[aria-pressed="true"] .k{color:var(--ink)}
+/* magnitudes */
+.sec{padding:56px 0}
+.h2{margin:0;font-size:clamp(30px,4.4vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.mag{margin-top:24px;border-top:1px solid var(--ink)}
+.row{border-bottom:1px solid var(--line)}
+.rh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:16px 0}
+.rh .m{font-size:21px;font-weight:600;line-height:1.2}
+.rh .meta{grid-column:1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut)}
+.rh .meta b{font-weight:600;color:var(--ink2)}
+.rh .ops{grid-column:2;grid-row:1/span 2;display:flex;gap:6px}
+.ib{min-width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;padding:0 12px}
+.ib.add[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rd{display:none;padding:0 0 18px;color:var(--ink2);max-width:720px}
+.row.open .rd{display:block}
+.rd p{margin:0}
+.ins{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px;border:1px dashed var(--line);border-radius:12px;background:var(--card)}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:24px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 12px 18px 0;border-bottom:1px solid var(--line)}
+.nums b{display:block;font-weight:300;font-size:clamp(44px,7vw,76px);line-height:1;letter-spacing:-.03em}
+.nums span{display:block;margin-top:6px;font-size:15px;color:var(--mut)}
+.chart{margin-top:28px}
+.chart svg{width:100%;height:auto;display:block}
+.bar{transform-origin:bottom;transform-box:fill-box}
+.chart.go .bar{animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* how */
+.how{display:grid;grid-template-columns:1fr;gap:0;margin-top:24px;border-top:1px solid var(--ink)}
+.how li{list-style:none;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.how b{display:block;font-size:19px}
+.how p{margin:4px 0 0;color:var(--ink2);font-size:16px}
+/* proof + contact */
+.dark{background:var(--ink);color:#E8F0F7}
+.dark .k{color:#9FB6CC}
+.dark a{color:#9FC9EE}
+.dark a.cta2{color:var(--ink)}
+.proof{display:grid;gap:18px;align-items:end}
+.cta2{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;background:#E8F0F7;color:var(--ink);font-weight:700;text-decoration:none}
+.ct{display:grid;gap:16px;margin-top:24px}
+.ct .c{padding:20px;border:1px solid #74ACDF55;border-radius:12px}
+.ct .n{font-size:24px;font-weight:700;margin-top:6px}
+.ct a{display:block;padding:6px 0;font-size:17px}
+footer{padding:28px 0 120px;font-size:14px;color:var(--mut)}
+/* bottom bar */
+.bb{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#F5F7F9F2;border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.bb .w{display:flex;align-items:center;gap:12px;padding:0}
+.bb .sel{font-size:14px;color:var(--mut);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;background:var(--act);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+[data-ind="min"] .og,[data-ind="og"] .mi{display:none}
+@media (min-width:760px){
+ .w{padding:0 40px}
+ .nav{display:flex}.lang{margin-left:0}
+ .hero{padding:72px 0 32px}
+ .sw button{min-height:150px;padding:22px}
+ .sw button .t{font-size:30px}
+ .rh{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;padding:20px 0}
+ .rh .meta{grid-column:2;grid-row:1}
+ .rh .ops{grid-row:1;grid-column:3}
+ .nums{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .how{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+ .proof{grid-template-columns:1.4fr 1fr}
+ .ct{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.needle,.chart.go .bar{animation:none}}
+</style>
+</head>
+<body data-ind="og">
+<header class="hd"><div class="w">
+<img src="logo.webp" alt="Norte Geolog" width="120" height="42">
+<nav class="nav" aria-label="Principal"><a href="#medimos">Servicios</a><a href="#trabajo">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav>
+<button class="lang" type="button" aria-label="English">EN</button>
+</div></header>
+
+<main>
+<section class="hero"><div class="w">
+<div class="north"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#0B1620" stroke-width="1.2"/><g class="needle"><path d="M17 4 L21 17 L13 17 Z" fill="#F1AF0D"/><path d="M17 30 L21 17 L13 17 Z" fill="#0B1620" fill-opacity=".25"/></g></svg><span class="k">Servicios en pozo · desde 2016</span></div>
+<h1>Sabemos de pozos.</h1>
+<p class="lead">Medimos lo que pasa en el pozo, con base en Neuquén y en Mendoza. Elija su industria.</p>
+<div class="sw" role="group" aria-label="Industria">
+<button type="button" data-set="og" aria-pressed="true"><span class="k">Base Neuquén</span><span class="t" style="margin-top:10px">Petróleo y Gas</span><span class="s">Cuencas Neuquina, Cuyana, Golfo San Jorge y Noroeste</span></button>
+<button type="button" data-set="min" aria-pressed="false"><span class="k">Base Mendoza</span><span class="t" style="margin-top:10px">Minería</span><span class="s">Perforación diamantina y proyectos de litio</span></button>
+</div>
+</div></section>
+
+<section class="sec" id="medimos" style="padding-top:32px"><div class="w">
+<h2 class="h2">Qué medimos</h2>
+<div class="mag og" role="list">
+<div class="row" role="listitem" data-svc="Survey gyro"><div class="rh"><span class="m">Trayectoria del pozo <span class="u">m · °</span></span><span class="meta"><b>Survey gyro</b><span>Perforación · Terminación · Producción</span></span><span class="ops"><button class="ib more" type="button" aria-expanded="false" aria-label="Ver detalle">+</button><button class="ib add" type="button" aria-pressed="false">Agregar</button></span></div><div class="rd"><p>Norte verdadero en menos de 1 minuto, sin interferencia magnética. Continuo: un dato cada 0,2 m. Multishot: una estación cada 30 m.</p></div></div>
+<div class="row" role="listitem" data-svc="Orientaciones"><div class="rh"><span class="m">Orientación de herramientas <span class="u">°</span></span><span class="meta"><b>Orientaciones</b><span>Perforación · Terminación</span></span><span class="ops"><button class="ib more" type="button" aria-expanded="false" aria-label="Ver detalle">+</button><button class="ib add" type="button" aria-pressed="false">Agregar</button></span></div><div class="rd"><p>Whipstock, cañones, UBHO / mule shoe, gyro steering y coronas. Informe con offset, punto de partida y final y diagrama polar de toolface.</p></div></div>
+<div class="row" role="listitem" data-svc="Tortuosidad"><div class="rh"><span class="m">Tortuosidad <span class="u">°/30 m</span></span><span class="meta"><b>Tortuosidad</b><span>Producción</span></span><span class="ops"><button class="ib more" type="button" aria-expanded="false" aria-label="Ver detalle">+</button><button class="ib add" type="button" aria-pressed="false">Agregar</button></span></div><div class="rd"><p>Micro-doglegs que un survey convencional no registra, para ubicar varillas, centralizadores y bomba y reducir fallas por roce y desgaste.</p></div></div>
+<div class="row" role="listitem" data-svc="PLT"><div class="rh"><span class="m">Aporte de cada capa <span class="u">m³/d</span></span><span class="meta"><b>PLT</b><span>Pozos productores</span></span><span class="ops"><button class="ib more" type="button" aria-expanded="false" aria-label="Ver detalle">+</button><button class="ib add" type="button" aria-pressed="false">Agregar</button></span></div><div class="rd"><p>Presión, temperatura, gamma natural, CCL y caudal con spinner a lo largo del pozo, para saber qué zonas producen y cuánto.</p></div></div>
+<div class="row" role="listitem" data-svc="ILT"><div class="rh"><span class="m">Admisión de cada capa <span class="u">m³/d</span></span><span class="meta"><b>ILT</b><span>Pozos inyectores</span></span><span class="ops"><button class="ib more" type="button" aria-expanded="false" aria-label="Ver detalle">+</button><button class="ib add" type="button" aria-pressed="false">Agregar</button></span></div><div class="rd"><p>A qué profundidades y en qué proporción entra el fluido inyectado.</p></div></div>
+</div>
+<div class="mag mi" role="list">
+<div class="row" role="listitem" data-svc="Gyro en diamantina"><div class="rh"><span class="m">Trayectoria del pozo <span class="u">m · °</span></span><span class="meta"><b>Gyro en diamantina</b><span>Exploración</span></span><span class="ops"><button class="ib more" type="button" aria-expanded="false" aria-label="Ver detalle">+</button><button class="ib add" type="button" aria-pressed="false">Agregar</button></span></div><div class="rd"><p>Survey giroscópico North Seeking en perforación diamantina.</p></div></div>
+<div class="row" role="listitem" data-svc="Alineación de torre"><div class="rh"><span class="m">Rumbo e inclinación de la torre <span class="u">°</span></span><span class="meta"><b>Alineación de torre</b><span>Antes de perforar</span></span><span class="ops"><button class="ib more" type="button" aria-expanded="false" aria-label="Ver detalle">+</button><button class="ib add" type="button" aria-pressed="false">Agregar</button></span></div><div class="rd"><p>Verificación de rumbo e inclinación de la torre antes de perforar, con el mismo gyro.</p></div></div>
+<div class="row" role="listitem" data-svc="Gamma natural"><div class="rh"><span class="m">Radiación natural <span class="u">API</span></span><span class="meta"><b>Gamma natural</b><span>Exploración</span></span><span class="ops"><button class="ib more" type="button" aria-expanded="false" aria-label="Ver detalle">+</button><button class="ib add" type="button" aria-pressed="false">Agregar</button></span></div><div class="rd"><p>Correlación litológica, solo o combinado con el gyro.</p></div></div>
+<div class="row" role="listitem" data-svc="PLT · ILT en salmueras"><div class="rh"><span class="m">Aporte y admisión en salmuera <span class="u">m³/h</span></span><span class="meta"><b>PLT · ILT en salmueras</b><span>Proyectos de litio</span></span><span class="ops"><button class="ib more" type="button" aria-expanded="false" aria-label="Ver detalle">+</button><button class="ib add" type="button" aria-pressed="false">Agregar</button></span></div><div class="rd"><p>Aporte de cada capa en productores y admisión en pozos de reinyección.</p></div></div>
+<div class="ins"><span><span class="k">Insumos</span><br><b style="font-size:19px">Barras para perforación diamantina</b></span><button class="ib add" type="button" aria-pressed="false" data-svc="Barras para diamantina">Agregar</button></div>
+</div>
+</div></section>
+
+<section class="sec og" style="padding-top:8px"><div class="w">
+<h2 class="h2">Últimos 12 meses</h2>
+<div class="nums">
+<div><b data-n="pozos">117</b><span>pozos medidos</span></div>
+<div><b data-n="pads">31</b><span>PADs en Vaca Muerta</span></div>
+<div><b data-n="yacimientos">7</b><span>yacimientos</span></div>
+<div><b>&lt;4 h</b><span>respuesta en Neuquén</span></div>
+</div>
+<figure class="chart" id="chart" style="margin:28px 0 0">
+<figcaption class="k" style="margin-bottom:10px">Servicios gyro por mes</figcaption>
+<svg id="bars" viewBox="0 0 600 180" role="img" aria-label="Servicios gyro por mes, de diciembre a noviembre"></svg>
+</figure>
+</div></section>
+
+<section class="sec" id="trabajo" style="padding-top:8px"><div class="w">
+<h2 class="h2">Cómo trabajamos</h2>
+<ol class="how" style="padding:0;margin-top:24px">
+<li><span class="u">01</span><span><b>Procedimiento y ATS por operación</b><p>Cada servicio se planifica según el pozo antes de movilizar.</p></span></li>
+<li><span class="u">02</span><span><b>Adaptadores propios</b><p>Operamos con las principales compañías de cable y equipos de perforación.</p></span></li>
+<li><span class="u">03</span><span><b>Respaldo del fabricante</b><p>Trabajo directo con el fabricante de las herramientas y acceso a su soporte técnico.</p></span></li>
+<li><span class="u">04</span><span><b>Entrega en LAS más informe</b><p>Datos listos para su software y un informe para su equipo.</p></span></li>
+</ol>
+</div></section>
+
+<section class="dark sec" id="contacto"><div class="w">
+<div class="proof og"><div><span class="k">Campos maduros</span><h2 class="h2" style="margin-top:10px">Vea la intervención con gyro antes de planificarla.</h2></div><div><a class="cta2" href="https://apps.nortegeolog.com/simulmd">Abrir el simulador ↗</a></div></div>
+<div class="proof mi"><div><span class="k">Proyectos de litio</span><h2 class="h2" style="margin-top:10px">Un registro ILT en salmuera, a cinco caudales y trece capas.</h2></div><div><span class="k">Caso disponible en la página de Minería</span></div></div>
+<div class="ct" style="margin-top:56px">
+<div class="c og"><span class="k">Petróleo y Gas · Base Neuquén</span><div class="n">Lautaro Juaneda</div><a href="mailto:lautaro@nortegeolog.com">lautaro@nortegeolog.com</a><a href="tel:+5491121662209">+54 9 11 2166-2209</a></div>
+<div class="c mi"><span class="k">Minería · Base Mendoza</span><div class="n">Lucas Molina</div><a href="mailto:lucas.molina@nortegeolog.com">lucas.molina@nortegeolog.com</a><a href="tel:+5492616837381">+54 9 261 683-7381</a></div>
+<div class="c"><span class="k">General</span><div class="n">Norte Geolog</div><a href="mailto:info@nortegeolog.com">info@nortegeolog.com</a></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="w">© Norte Geolog · Argentina</div></footer>
+
+<div class="bb"><div class="w"><span class="sel" id="sel">Agregue servicios para cotizar en un solo pedido.</span><a id="cot" href="#cotizar">Solicitar cotización</a></div></div>
+
+<script>
+(()=>{
+const B=document.body,sel=new Set();
+const upd=()=>{const n=[...sel].filter(s=>document.querySelector(`[data-svc="${s}"]`)?.closest('.mag,.ins')?.offsetParent!==null);
+ const el=document.getElementById('sel'),a=document.getElementById('cot');
+ if(n.length){el.textContent=n.join(' · ');a.textContent=n.length===1?'Cotizar 1 servicio':`Cotizar ${n.length} servicios`}
+ else{el.textContent='Agregue servicios para cotizar en un solo pedido.';a.textContent='Solicitar cotización'}
+ a.href='#cotizar?ind='+B.dataset.ind+'&s='+encodeURIComponent(n.join('|'))};
+document.querySelectorAll('.sw button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));B.dataset.ind=b.dataset.set;upd()}));
+document.querySelectorAll('.row').forEach(r=>{const m=r.querySelector('.more');
+ m.addEventListener('click',()=>{const o=r.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'–':'+'})});
+document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{const s=b.dataset.svc||b.closest('.row').dataset.svc;
+ const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Agregado':'Agregar';on?sel.add(s):sel.delete(s);upd()}));
+// gráfico mensual
+const V=[2,5,13,5,20,10,5,11,18,13,10,8],M='DEFMAMJJASON',sv=document.getElementById('bars'),mx=Math.max(...V),bw=600/12;
+sv.innerHTML=V.map((v,i)=>{const h=v/mx*130,x=i*bw+8,y=150-h,last=i===11;
+ return `<rect class="bar" style="animation-delay:${i*40}ms" x="${x}" y="${y}" width="${bw-16}" height="${h}" fill="${last?'#F1AF0D':'#2F74B5'}"/><text x="${x+(bw-16)/2}" y="${y-6}" text-anchor="middle" font-family="Source Code Pro" font-size="12" fill="#3C4B5A">${v}</text><text x="${x+(bw-16)/2}" y="170" text-anchor="middle" font-family="Source Code Pro" font-size="12" fill="#5E6E7E">${M[i]}</text>`}).join('')+'<line x1="0" y1="150.5" x2="600" y2="150.5" stroke="#0B1620"/>';
+const ch=document.getElementById('chart');
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){ch.classList.add('go');o.disconnect()}},{threshold:.4}).observe(ch);
+})();
+</script>
+</body>
+</html>
