@@ -26,12 +26,12 @@ GY=[('ui260','ui261'),('ui22','ui230'),('ui24','ui232'),('ui25','ui26'),('ui262'
 GM=[('ui273','ui274'),('ui275','ui276'),('ui277','ui278'),('ui279','ui280'),('ui281','ui282'),('ui283','ui284'),('ui285','ui286'),('ui287','ui288'),('ui289','ui290'),('ui291','ui292'),('ui293','ui294'),('ui295','ui296')]
 def mod(m,t,d):
     return f'<div class="mc"><b>{K(t)}</b><span>{K(d)}</span><em data-m="{m}"><i class="mn">0</i> {W("w.srv","servicios realizados","jobs performed")}</em><em class="dsp" data-md="{m}">{W("w.disp","Disponible · consultar","Available · ask us")}</em></div>'
-tray=(K('direccional.texto2','p')+
- '<h4>'+W('w.hMod','Modalidades','Run modes')+'</h4><div class="mods">'+mod('wireline','direccional.modo1','direccional.span1')+mod('drop','direccional.modo3','direccional.span3')+mod('alambre','direccional.modo4','direccional.span4')+'</div>'+
- '<h4>'+K('direccional.k_cuando')+'</h4><div class="mods">'+''.join(f'<div class="mc"><b>{K(f"direccional.w{i}t")}</b><span>{K(f"direccional.w{i}d")}</span></div>' for i in (1,2,3))+'</div>'+K('direccional.w_n','p',' class="note"')+
- '<h4>'+I('ui35')+'</h4><ul class="pts">'+''.join(K(f'direccional.punto{i}','li') for i in (1,2,3,4))+'</ul>'+
- '<h4>'+K('direccional.h_spec')+'</h4>'+K('direccional.m1','p')+K('direccional.m2','p')+
- '<h4>'+I('ui21')+'</h4>'+dl(GY,'ui271'))
+tray=('<div class="g">'+K('direccional.texto2','p')+'</div>'+
+ '<div class="g"><h4>'+W('w.hMod','Modalidades','Run modes')+'</h4><div class="mods">'+mod('wireline','direccional.modo1','direccional.span1')+mod('drop','direccional.modo3','direccional.span3')+mod('alambre','direccional.modo4','direccional.span4')+'</div></div>'+
+ '<div class="g"><h4>'+K('direccional.k_cuando')+'</h4><div class="mods">'+''.join(f'<div class="mc"><b>{K(f"direccional.w{i}t")}</b><span>{K(f"direccional.w{i}d")}</span></div>' for i in (1,2,3))+'</div>'+K('direccional.w_n','p',' class="note"')+'</div>'+
+ '<div class="g"><h4>'+I('ui35')+'</h4><ul class="pts">'+''.join(K(f'direccional.punto{i}','li') for i in (1,2,3,4))+'</ul></div>'+
+ '<div class="g"><h4>'+K('direccional.h_spec')+'</h4>'+K('direccional.m1','p')+K('direccional.m2','p')+'</div>'+
+ '<div class="g"><h4>'+I('ui21')+'</h4>'+dl(GY,'ui271')+'</div>')
 ori=(K('direccional.texto3','p')+'<div class="chips">'+''.join(K(f'direccional.chip{i}') for i in range(1,6))+'</div><h4>'+I('ui36')+'</h4>'+K('direccional.texto4','p'))
 tor=(K('direccional.texto5','p')+'<h4>'+I('ui37')+'</h4><ul class="pts">'+''.join(K(f'direccional.punto{i}','li') for i in (5,6,7))+'</ul>'+
  '<div class="simb"><div>'+K('direccional.h_sim','b')+K('direccional.t_sim','p')+'</div><a class="btn2" href="https://apps.nortegeolog.com/simulmd" target="_blank" rel="noopener">'+K('direccional.b_sim')+' ↗</a></div>')
@@ -134,7 +134,7 @@ page=f'''<!doctype html>
 <label><span data-i="ui74">{I0['ui74']}</span><input id="nom" autocomplete="name"></label>
 <label><span data-i="ui75">{I0['ui75']}</span><input id="emp" autocomplete="organization"></label>
 <label><span data-i="ui316">{I0['ui316']}</span><input id="mail" type="email" autocomplete="email"></label>
-<label><span data-i="ui317">{I0['ui317']}</span><input id="tel" type="tel" autocomplete="tel"></label>
+<label class="wide"><span data-i="ui317">{I0['ui317']}</span><span class="telw"><select id="cc" aria-label="Código de país"><option value="+54">+54 Argentina</option><option value="+56">+56 Chile</option><option value="+591">+591 Bolivia</option><option value="+595">+595 Paraguay</option><option value="+598">+598 Uruguay</option><option value="+55">+55 Brasil</option><option value="+51">+51 Perú</option><option value="+57">+57 Colombia</option><option value="+593">+593 Ecuador</option><option value="+52">+52 México</option><option value="+1">+1 EE.UU. / Canadá</option><option value="+34">+34 España</option></select><input id="tel" type="tel" autocomplete="tel-national"></span></label>
 </div>
 <div class="acts"><a id="wa" href="#" target="_blank" rel="noopener">{I('ui81')}</a><a id="send" href="#">{W('w.bMail','Enviar por correo','Send by email')}</a></div>
 {I('ui83','p',' class="to"')}
