@@ -33,10 +33,12 @@ function mods(){document.querySelectorAll('[data-m]').forEach(e=>{const v=+MODN[
 const D=$('dlg');
 const val=i=>$(i).value.trim();
 function msg(){const ind=B.dataset.ind==='og'?'Petróleo y Gas':'Minería',n=chosen();
- return ['Solicitud de cotización · '+ind,n.length&&'Servicios: '+n.join(', '),val('pozo')&&'Pozo / proyecto: '+val('pozo'),val('ins')&&'Pedido de barras: '+val('ins'),val('zona')&&'Yacimiento / provincia: '+val('zona'),val('prof')&&'Profundidad aproximada: '+val('prof')+' m',B.dataset.ind==='og'&&val('idc')&&'Diámetro interno de cañería: '+val('idc')+' pulg.',val('temp')&&'Temperatura de fondo: '+val('temp')+' °C',val('fecha')&&'Fecha estimada: '+val('fecha'),val('com')&&'Comentarios: '+val('com'),'—',[val('nom'),val('emp')].filter(Boolean).join(' · '),val('mail'),val('tel')&&($('cc').value+' '+val('tel'))].filter(Boolean).join('\n')}
+ return ['Solicitud de cotización · '+ind,n.length&&'Servicios: '+n.join(', '),val('pozo')&&'Pozo / proyecto: '+val('pozo'),val('ins')&&'Pedido de barras: '+val('ins'),val('zona')&&'Yacimiento / provincia: '+val('zona'),val('prof')&&'Profundidad aproximada: '+val('prof')+' m',B.dataset.ind==='og'&&val('idc')&&'Diámetro interno de cañería: '+val('idc')+' pulg.',val('temp')&&'Temperatura de fondo: '+val('temp')+' °C',val('q')&&'Caudal estimado: '+val('q')+' m³/d',val('fecha')&&'Fecha estimada: '+val('fecha'),val('com')&&'Comentarios: '+val('com'),'—',[val('nom'),val('emp')].filter(Boolean).join(' · '),val('mail'),val('tel')&&($('cc').value+' '+val('tel'))].filter(Boolean).join('\n')}
 function fill(){const p=PEOPLE[B.dataset.ind];$('indN').textContent=B.dataset.ind==='og'?'Petróleo y Gas':'Minería';$('toN').textContent=p.n;
  $('svcOpts').innerHTML=rows().map(r=>{const s=r.dataset.svc;return `<button type="button" class="opt${sel.has(s)?' on':''}" data-s="${esc(s)}" aria-pressed="${sel.has(s)}">${esc(sn(s))}</button>`}).join('');
- $('insL').hidden=!sel.has('Barras para diamantina')||B.dataset.ind!=='min';links()}
+ $('insL').hidden=!sel.has('Barras para diamantina')||B.dataset.ind!=='min';needs();links()}
+const NEED={'Survey gyro':['prof','idc','temp'],'Orientaciones':['prof','idc','temp'],'Tortuosidad':['prof','idc','temp'],'PLT':['prof','idc','temp','q'],'ILT':['prof','idc','temp','q'],'Gyro en diamantina':['prof','temp'],'Alineación de torre':[],'Gamma natural':['prof','temp'],'PLT · ILT en salmueras':['prof','temp'],'Barras para diamantina':[]};
+function needs(){const n=chosen(),set=new Set(n.flatMap(s=>NEED[s]||[]));document.querySelectorAll('[data-need]').forEach(l=>{l.hidden=n.length?!set.has(l.dataset.need):false})}
 function links(){const p=PEOPLE[B.dataset.ind],m=msg();$('wa').href='https://wa.me/'+p.wa+'?text='+encodeURIComponent(m);$('send').href='mailto:'+p.m+'?subject='+encodeURIComponent('Solicitud de cotización')+'&body='+encodeURIComponent(m)}
 $('svcOpts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s;sel.has(s)?sel.delete(s):sel.add(s);upd();fill()};
 $('cot').onclick=()=>{fill();if(location.hash!=='#cotizar')history.pushState(null,'','#cotizar');dispatchEvent(new HashChangeEvent('hashchange'));D.showModal()};
@@ -77,11 +79,10 @@ const RING={og:[['Trayectoria','m · °','Trajectory'],['Orientación','°','Ori
  min:[['Trayectoria','m · °','Trajectory'],['Torre','°','Rig'],['Gamma','API','Gamma'],['Salmuera','m³/h','Brine']]};
 let rot=0;
 function ring(spin){const L=RING[B.dataset.ind],n=L.length,g=document.getElementById('rl');
+ if(spin){rot-=360/n;const rg=document.getElementById('rg');rg.style.animation='none';rg.style.transform='rotate('+rot+'deg)'}
  g.innerHTML=L.map((m,i)=>{const a=(i/n)*2*Math.PI+Math.PI/n,x=Math.sin(a)*120,y=-Math.cos(a)*120,px=Math.sin(a)*150,py=-Math.cos(a)*150;
-  return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.5"/><text x="${x.toFixed(1)}" y="${(y-2).toFixed(1)}" text-anchor="middle">${esc(LANG==='en'?m[2]:m[0])}</text><text class="ru" x="${x.toFixed(1)}" y="${(y+15).toFixed(1)}" text-anchor="middle">${esc(m[1])}</text>`}).join('');
- document.getElementById('rc').textContent=n+(LANG==='en'?' measurements':' mediciones');
- if(spin){rot+=360/n*-1;const rg=document.getElementById('rg');rg.style.animation='none';rg.style.transform='rotate('+rot+'deg)';
-  g.querySelectorAll('text').forEach(t=>t.setAttribute('transform',`rotate(${-rot} ${t.getAttribute('x')} ${t.getAttribute('y')})`))}}
+  return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.5"/><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${-rot})"><text y="-2" text-anchor="middle">${esc(LANG==='en'?m[2]:m[0])}</text><text class="ru" y="15" text-anchor="middle">${esc(m[1])}</text></g>`}).join('');
+ document.getElementById('rc').textContent=n+(LANG==='en'?' measurements':' mediciones')}
 document.querySelectorAll('.sw button').forEach(b=>b.addEventListener('click',()=>ring(true)));
 document.getElementById('lang').addEventListener('click',()=>ring(false));
 ring(false);

@@ -7,6 +7,9 @@ ENk=dict(EN0['k']);ENu=dict(EN0['ui'])
 for k,v in list(ENk.items()):
     ENk[k]=v.replace('guides and pumps','centralizers and pumps').replace('and guide design','and centralizer design').replace('rods, guides and pump','rods, centralizers and pump')
 ENk.update(ENw)
+ENk['produccion.h_ej']='Injection share by zone'
+ENk['produccion.texto3']=ENk['produccion.texto3'].replace(' enters the formation',' enters')
+ENu['ui93']='Data Fiscal'
 NEW={}
 def W(key,es,en,tag='span',a=''):
     ENk[key]=en;NEW[key]=(es,en);return f'<{tag} data-k="{key}"{a}>{es}</{tag}>'
@@ -41,9 +44,9 @@ OG=[row('Survey gyro','w.mTray','Trayectoria del pozo','Well trajectory','m · �
  row('PLT','w.mApo','Aporte de cada capa','Inflow from each zone','m³/d','w.sPlt','PLT · pozos productores','PLT · producing wells',K('produccion.texto2','p')),
  row('ILT','w.mAdm','Admisión de cada capa','Intake into each zone','m³/d','w.sIlt','ILT · pozos inyectores','ILT · injection wells',K('produccion.texto3','p'))]
 MI=[row('Gyro en diamantina','w.mTray2','Trayectoria del pozo','Well trajectory','m · °','w.sGd','Gyro · perforación diamantina','Gyro · diamond drilling',K('mineria.texto2','p')+'<h4>'+I('ui272')+'</h4>'+dl(GM,'ui297')),
- row('Alineación de torre','w.mRig','Rumbo e inclinación de la torre','Rig azimuth and inclination','°','w.sRig','Antes de perforar, con el mismo gyro','Before drilling, with the same gyro',K('mineria.texto6','p')),
- row('Gamma natural','w.mGam','Radiación natural','Natural radiation','API','w.sGam','Gamma natural · correlación litológica','Natural gamma · lithological correlation',K('mineria.texto4','p')),
- row('PLT · ILT en salmueras','w.mSal','Aporte y admisión en salmuera','Inflow and intake in brine','m³/h','w.sSal','PLT · ILT · proyectos de litio','PLT · ILT · lithium projects',K('mineria.texto5','p'))]
+ row('Alineación de torre','w.mRig','Rumbo e inclinación de la torre','Rig azimuth and inclination','°','w.sRig','Alineación de torre','Rig alignment',K('mineria.texto6','p')),
+ row('Gamma natural','w.mGam','Radiación natural','Natural gamma','API','w.sGam','Gamma natural · correlación litológica','Natural gamma · lithological correlation',K('mineria.texto4','p')),
+ row('PLT · ILT en salmueras','w.mSal','Aporte y admisión en salmuera','Brine inflow and injection profile','m³/h','w.sSal','PLT · ILT · proyectos de litio','PLT · ILT · lithium projects',K('mineria.texto5','p'))]
 PLTHOW='<div class="how og"><h3>'+W('w.hPltHow','PLT · ILT: cómo trabajamos','PLT · ILT: how we work')+'</h3><ul class="pts row5">'+''.join(K(f'produccion.punto{i}','li') for i in range(1,6))+'</ul></div>'
 P_ILT={"10":[18,10,2,2,0,4,11,24,8,21,0,0,0],"20":[39,1,2,1,2,8,5,23,8,4,7,0,0],"30":[38,3,4,5,0,1,10,18,5,9,3,4,0],"40":[53,0,4,0,1,5,6,20,1,8,2,0,0],"55":[54,6,1,3,1,3,6,15,3,5,3,0,0]}
 CSS=open('/home/claude/nueva/style.css').read()
@@ -104,12 +107,12 @@ page=f'''<!doctype html>
 <section class="sec" id="nosotros"><div class="w two">
 <div>{K('nosotros.titulo1','h2',' class="h2"')}{K('nosotros.texto1','p',' class="lead sm"')}</div>
 <div>{K('nosotros.subtitulo1','h3')}{K('nosotros.texto2','p')}<ul class="pts">{''.join(K(f"nosotros.punto{i}","li") for i in (1,2,3))}</ul>
-<h3>{K('inicio.h_por')}</h3><ul class="pts"><li><b>{K('inicio.por2t')}.</b> {K('inicio.por2d')}</li><li><b>{K('inicio.por4t')}.</b> {K('inicio.por4d')}</li></ul>
-<h3>{I('ui50')}</h3>{K('nosotros.texto3','p')}</div>
+<h3 class="og">{K('inicio.h_por')}</h3><ul class="pts og"><li><b>{K('inicio.por2t')}.</b> {K('inicio.por2d')}</li><li><b>{K('inicio.por4t')}.</b> {K('inicio.por4d')}</li></ul>
+<h3>{I('ui50')}</h3>{W('w.baseOg','Base operativa en Neuquén. Operaciones en las cuencas Neuquina, Cuyana, Golfo San Jorge y Noroeste.','Operations base in Neuquén. Operations in the Neuquén, Cuyo, Golfo San Jorge and Northwest basins.','p',' class="og"')}{W('w.baseMi','Base en Mendoza para minería.','Mendoza base for mining.','p',' class="mi"')}</div>
 </div></section>
 
 <section class="dark sec" id="contacto"><div class="w">
-{W('w.hCt','Hable con quien opera.','Talk to whoever runs the job.','h2',' class="h2"')}
+{W('w.hCt','Hable con quien opera.','Talk to the people who run the job.','h2',' class="h2"')}
 <div class="ct og">{W('w.cOg','Base Neuquén','Neuquén base','div',' class="k"')}<div class="n">Lautaro Juaneda</div><a href="mailto:lautaro@nortegeolog.com">lautaro@nortegeolog.com</a><a href="tel:+5491121662209">+54 9 11 2166-2209</a></div>
 <div class="ct mi">{W('w.cMin','Base Mendoza','Mendoza base','div',' class="k"')}<div class="n">Lucas Molina</div><a href="mailto:lucas.molina@nortegeolog.com">lucas.molina@nortegeolog.com</a><a href="tel:+5492616837381">+54 9 261 683-7381</a></div>
 </div></section>
@@ -122,18 +125,19 @@ page=f'''<!doctype html>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="dh">{K('cotizar.titulo1','h2',' id="dlgT"')}<button class="x" type="button" id="dx" aria-label="Cerrar">×</button></div>
 <div class="db" id="s1"><div id="indSel" hidden><span class="ind sel" id="indN"></span></div>
 <div class="chips" id="svcOpts"></div>
-<p class="to">{W('w.cotTo','Lo recibe','Goes to')}: <b id="toN"></b></p>
+<p class="to">{W('w.cotTo','Lo recibe:','Goes to:')} <b id="toN"></b></p>
 <div class="f">
 <label class="wide"><span data-i="ui66">{I0['ui66']}</span><input id="pozo" autocomplete="off"></label>
 <label class="wide" id="insL" hidden>{K('cotizar.lab_ins')}<input id="ins"></label>
 <label><span data-i="ui67">{I0['ui67']}</span><input id="zona"></label>
-<label><span data-i="ui68">{I0['ui68']}</span><input id="prof" inputmode="numeric"></label>
-<label class="og">{K('cotizar.lab_id')}<input id="idc" inputmode="decimal"></label>
-<label>{K('cotizar.lab_temp')}<input id="temp" inputmode="numeric"></label>
+<label data-need="prof"><span data-i="ui68">{I0['ui68']}</span><input id="prof" inputmode="numeric"></label>
+<label class="og" data-need="idc">{K('cotizar.lab_id')}<input id="idc" inputmode="decimal"></label>
+<label data-need="temp">{K('cotizar.lab_temp')}<input id="temp" inputmode="numeric"></label>
+<label data-need="q" class="og">{W('w.fQ','Caudal estimado (m³/d)','Estimated rate (m³/d)')}<input id="q" inputmode="decimal"></label>
 <label><span data-i="ui69">{I0['ui69']}</span><input id="fecha" type="date"></label>
 <label class="wide"><span data-i="ui70">{I0['ui70']}</span><textarea id="com" rows="3"></textarea></label>
-<label><span data-i="ui74">{I0['ui74']}</span><input id="nom" autocomplete="name"></label>
-<label><span data-i="ui75">{I0['ui75']}</span><input id="emp" autocomplete="organization"></label>
+<label class="req"><span data-i="ui74">{I0['ui74']}</span><input id="nom" autocomplete="name"></label>
+<label class="req"><span data-i="ui75">{I0['ui75']}</span><input id="emp" autocomplete="organization"></label>
 <label><span data-i="ui316">{I0['ui316']}</span><input id="mail" type="email" autocomplete="email"></label>
 <label class="wide"><span data-i="ui317">{I0['ui317']}</span><span class="telw"><select id="cc" aria-label="Código de país"><option value="+54">+54 Argentina</option><option value="+56">+56 Chile</option><option value="+591">+591 Bolivia</option><option value="+595">+595 Paraguay</option><option value="+598">+598 Uruguay</option><option value="+55">+55 Brasil</option><option value="+51">+51 Perú</option><option value="+57">+57 Colombia</option><option value="+593">+593 Ecuador</option><option value="+52">+52 México</option><option value="+1">+1 EE.UU. / Canadá</option><option value="+34">+34 España</option></select><input id="tel" type="tel" autocomplete="tel-national"></span></label>
 </div>
