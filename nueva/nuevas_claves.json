@@ -1,0 +1,138 @@
+{
+"w.hMod": [
+"Modalidades",
+"Run modes"
+],
+"w.srv": [
+"servicios realizados",
+"jobs performed"
+],
+"w.disp": [
+"Disponible · consultar",
+"Available · ask us"
+],
+"w.mTray": [
+"Trayectoria del pozo",
+"Well trajectory"
+],
+"w.sTray": [
+"Survey gyro · perforación, terminación y producción",
+"Gyro survey · drilling, completion and production"
+],
+"w.mOri": [
+"Orientación de herramientas",
+"Tool orientation"
+],
+"w.sOri": [
+"Whipstock, cañones, UBHO / mule shoe, coronas",
+"Whipstock, perforating guns, UBHO / mule shoe, cores"
+],
+"w.mTor": [
+"Tortuosidad",
+"Tortuosity"
+],
+"w.sTor": [
+"Gyro continuo · bombeo mecánico",
+"Continuous gyro · rod pumping"
+],
+"w.mApo": [
+"Aporte de cada capa",
+"Inflow from each zone"
+],
+"w.sPlt": [
+"PLT · pozos productores",
+"PLT · producing wells"
+],
+"w.mAdm": [
+"Admisión de cada capa",
+"Intake into each zone"
+],
+"w.sIlt": [
+"ILT · pozos inyectores",
+"ILT · injection wells"
+],
+"w.mTray2": [
+"Trayectoria del pozo",
+"Well trajectory"
+],
+"w.sGd": [
+"Gyro · perforación diamantina",
+"Gyro · diamond drilling"
+],
+"w.mRig": [
+"Rumbo e inclinación de la torre",
+"Rig azimuth and inclination"
+],
+"w.sRig": [
+"Antes de perforar, con el mismo gyro",
+"Before drilling, with the same gyro"
+],
+"w.mGam": [
+"Radiación natural",
+"Natural radiation"
+],
+"w.sGam": [
+"Gamma natural · correlación litológica",
+"Natural gamma · lithological correlation"
+],
+"w.mSal": [
+"Aporte y admisión en salmuera",
+"Inflow and intake in brine"
+],
+"w.sSal": [
+"PLT · ILT · proyectos de litio",
+"PLT · ILT · lithium projects"
+],
+"w.hPltHow": [
+"PLT · ILT: cómo trabajamos",
+"PLT · ILT: how we work"
+],
+"w.navS": [
+"Servicios",
+"Services"
+],
+"w.lead": [
+"Medimos lo que pasa en el pozo, con base en Neuquén y en Mendoza.",
+"We measure what happens in the well, from our bases in Neuquén and Mendoza."
+],
+"w.ogCuencas": [
+"Cuencas Neuquina, Cuyana, Golfo San Jorge y Noroeste",
+"Neuquén, Cuyo, Golfo San Jorge and Northwest basins"
+],
+"w.minSub": [
+"Perforación diamantina y proyectos de litio",
+"Diamond drilling and lithium projects"
+],
+"w.hMed": [
+"Qué medimos",
+"What we measure"
+],
+"w.hint": [
+"Toque un servicio para ver el detalle. Agregue los que necesite y cotícelos en un solo pedido.",
+"Tap a service to see the details. Add the ones you need and get them quoted in a single request."
+],
+"w.hCt": [
+"Hable con quien opera.",
+"Talk to whoever runs the job."
+],
+"w.cOg": [
+"Base Neuquén",
+"Neuquén base"
+],
+"w.cMin": [
+"Base Mendoza",
+"Mendoza base"
+],
+"w.bar1": [
+"Cotizar",
+"Get a quote"
+],
+"w.cotTo": [
+"Lo recibe",
+"Goes to"
+],
+"w.bMail": [
+"Enviar por correo",
+"Send by email"
+]
+}

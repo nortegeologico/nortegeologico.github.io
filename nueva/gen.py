@@ -1,0 +1,150 @@
+# Generador de la web nueva (index.html). Ejecutar: python3 gen.py
+import json,re,html as H
+D=json.load(open('/tmp/keys.json'));K0,I0,EN0=D['K'],D['I'],D['EN']
+ENw=json.load(open('/tmp/enw.json'))['ENw']
+tracker=open('/tmp/tracker.js').read();lgy=open('/tmp/lgy2.js').read()
+ENk=dict(EN0['k']);ENu=dict(EN0['ui'])
+for k,v in list(ENk.items()):
+    ENk[k]=v.replace('guides and pumps','centralizers and pumps').replace('and guide design','and centralizer design').replace('rods, guides and pump','rods, centralizers and pump')
+ENk.update(ENw)
+NEW={}
+def W(key,es,en,tag='span',a=''):
+    ENk[key]=en;NEW[key]=(es,en);return f'<{tag} data-k="{key}"{a}>{es}</{tag}>'
+def K(key,tag='span',a=''):
+    return f'<{tag} data-k="{key}"{a}>{K0[key]}</{tag}>'
+def I(key,tag='span',a=''):
+    return f'<{tag} data-i="{key}"{a}>{I0[key]}</{tag}>'
+PLUS='<svg viewBox="0 0 20 20" aria-hidden="true"><path class="pl" d="M10 4v12M4 10h12"/><path class="ck" d="M4 10.5l4 4 8-9"/></svg>'
+def row(svc,mk,mes,men,unit,sk,ses,sen,detail):
+    return (f'<div class="row" data-svc="{svc}"><div class="rh"><button class="rt" type="button" aria-expanded="false">'
+            f'<span class="m">{W(mk,mes,men)}<span class="u">{unit}</span></span>{W(sk,ses,sen,"span",chr(32)+"class=\"meta\"")}</button>'
+            f'<button class="ad" type="button" aria-pressed="false" aria-label="Agregar {svc} al pedido">{PLUS}</button></div>'
+            f'<div class="rd">{detail}</div></div>')
+def dl(pairs,note):
+    return '<dl class="spec">'+''.join(f'<div>{I(a,"dt")}{I(b,"dd")}</div>' for a,b in pairs)+'</dl>'+I(note,'p',' class="note"')
+GY=[('ui260','ui261'),('ui22','ui230'),('ui24','ui232'),('ui25','ui26'),('ui262','ui263'),('ui264','ui265'),('ui27','ui28'),('ui29','ui266'),('ui298','ui299'),('ui267','ui268')]
+GM=[('ui273','ui274'),('ui275','ui276'),('ui277','ui278'),('ui279','ui280'),('ui281','ui282'),('ui283','ui284'),('ui285','ui286'),('ui287','ui288'),('ui289','ui290'),('ui291','ui292'),('ui293','ui294'),('ui295','ui296')]
+def mod(m,t,d):
+    return f'<div class="mc"><b>{K(t)}</b><span>{K(d)}</span><em data-m="{m}"><i class="mn">0</i> {W("w.srv","servicios realizados","jobs performed")}</em><em class="dsp" data-md="{m}">{W("w.disp","Disponible · consultar","Available · ask us")}</em></div>'
+tray=(K('direccional.texto2','p')+
+ '<h4>'+W('w.hMod','Modalidades','Run modes')+'</h4><div class="mods">'+mod('wireline','direccional.modo1','direccional.span1')+mod('drop','direccional.modo3','direccional.span3')+mod('alambre','direccional.modo4','direccional.span4')+'</div>'+
+ '<h4>'+K('direccional.k_cuando')+'</h4><div class="mods">'+''.join(f'<div class="mc"><b>{K(f"direccional.w{i}t")}</b><span>{K(f"direccional.w{i}d")}</span></div>' for i in (1,2,3))+'</div>'+K('direccional.w_n','p',' class="note"')+
+ '<h4>'+I('ui35')+'</h4><ul class="pts">'+''.join(K(f'direccional.punto{i}','li') for i in (1,2,3,4))+'</ul>'+
+ '<h4>'+K('direccional.h_spec')+'</h4>'+K('direccional.m1','p')+K('direccional.m2','p')+
+ '<h4>'+I('ui21')+'</h4>'+dl(GY,'ui271'))
+ori=(K('direccional.texto3','p')+'<div class="chips">'+''.join(K(f'direccional.chip{i}') for i in range(1,6))+'</div><h4>'+I('ui36')+'</h4>'+K('direccional.texto4','p'))
+tor=(K('direccional.texto5','p')+'<h4>'+I('ui37')+'</h4><ul class="pts">'+''.join(K(f'direccional.punto{i}','li') for i in (5,6,7))+'</ul>'+
+ '<div class="simb"><div>'+K('direccional.h_sim','b')+K('direccional.t_sim','p')+'</div><a class="btn2" href="https://apps.nortegeolog.com/simulmd" target="_blank" rel="noopener">'+K('direccional.b_sim')+' ↗</a></div>')
+OG=[row('Survey gyro','w.mTray','Trayectoria del pozo','Well trajectory','m · °','w.sTray','Survey gyro · perforación, terminación y producción','Gyro survey · drilling, completion and production',tray),
+ row('Orientaciones','w.mOri','Orientación de herramientas','Tool orientation','°','w.sOri','Whipstock, cañones, UBHO / mule shoe, coronas','Whipstock, perforating guns, UBHO / mule shoe, cores',ori),
+ row('Tortuosidad','w.mTor','Tortuosidad','Tortuosity','°/30 m','w.sTor','Gyro continuo · bombeo mecánico','Continuous gyro · rod pumping',tor),
+ row('PLT','w.mApo','Aporte de cada capa','Inflow from each zone','m³/d','w.sPlt','PLT · pozos productores','PLT · producing wells',K('produccion.texto2','p')),
+ row('ILT','w.mAdm','Admisión de cada capa','Intake into each zone','m³/d','w.sIlt','ILT · pozos inyectores','ILT · injection wells',K('produccion.texto3','p'))]
+MI=[row('Gyro en diamantina','w.mTray2','Trayectoria del pozo','Well trajectory','m · °','w.sGd','Gyro · perforación diamantina','Gyro · diamond drilling',K('mineria.texto2','p')+'<h4>'+I('ui272')+'</h4>'+dl(GM,'ui297')),
+ row('Alineación de torre','w.mRig','Rumbo e inclinación de la torre','Rig azimuth and inclination','°','w.sRig','Antes de perforar, con el mismo gyro','Before drilling, with the same gyro',K('mineria.texto6','p')),
+ row('Gamma natural','w.mGam','Radiación natural','Natural radiation','API','w.sGam','Gamma natural · correlación litológica','Natural gamma · lithological correlation',K('mineria.texto4','p')),
+ row('PLT · ILT en salmueras','w.mSal','Aporte y admisión en salmuera','Inflow and intake in brine','m³/h','w.sSal','PLT · ILT · proyectos de litio','PLT · ILT · lithium projects',K('mineria.texto5','p'))]
+PLTHOW='<div class="how og"><h3>'+W('w.hPltHow','PLT · ILT: cómo trabajamos','PLT · ILT: how we work')+'</h3><ul class="pts row5">'+''.join(K(f'produccion.punto{i}','li') for i in range(1,6))+'</ul></div>'
+P_ILT={"10":[18,10,2,2,0,4,11,24,8,21,0,0,0],"20":[39,1,2,1,2,8,5,23,8,4,7,0,0],"30":[38,3,4,5,0,1,10,18,5,9,3,4,0],"40":[53,0,4,0,1,5,6,20,1,8,2,0,0],"55":[54,6,1,3,1,3,6,15,3,5,3,0,0]}
+CSS=open('/home/claude/nueva/style.css').read()
+JS=open('/home/claude/nueva/app.js').read()
+page=f'''<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Norte Geolog · Servicios en pozo</title>
+<meta name="claude:search" content="Vista previa de la nueva web de una empresa de servicios en pozo para petróleo, gas y minería. Se elige la industria, se ven los servicios por lo que miden con su detalle técnico, se arma un pedido de varios servicios y se envía por WhatsApp o correo. Diseño claro y tipográfico con un caso interactivo de salmuera.">
+<meta name="description" content="Servicios en pozo para petróleo, gas y minería: survey gyro, orientaciones, tortuosidad, PLT · ILT, alineación de torre, gamma natural y barras para diamantina.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+<style>{CSS}</style>
+</head>
+<body data-ind="og">
+<header class="hd"><div class="w">
+<a class="brand" href="#" aria-label="Inicio"><img src="logo-base.webp" alt="Norte Geolog" width="69" height="42"><canvas class="lgy" aria-hidden="true"></canvas></a>
+<nav class="nav" aria-label="Principal"><a href="#medimos">{W('w.navS','Servicios','Services')}</a><a href="#nosotros">{I('ui3')}</a><a href="#contacto">{I('ui90')}</a></nav>
+<button class="lang" id="lang" type="button" aria-label="English">EN</button>
+</div></header>
+<main>
+<section class="hero"><div class="w">
+<svg class="north" viewBox="0 0 40 40" role="img" aria-label="Norte"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#0B1620" stroke-width="1.2"/><g class="needle"><path d="M20 5 L24.5 20 L15.5 20 Z" fill="#F1AF0D"/><path d="M20 35 L24.5 20 L15.5 20 Z" fill="#0B1620" fill-opacity=".22"/></g></svg>
+<h1 data-k="inicio.titulo1">Sabemos de pozos.</h1>
+{W('w.lead','Medimos lo que pasa en el pozo, con base en Neuquén y en Mendoza.','We measure what happens in the well, from our bases in Neuquén and Mendoza.','p',' class="lead"')}
+<div class="sw" role="group" aria-label="Industria">
+<button type="button" data-set="og" aria-pressed="true">{I('ui200','span',' class="t"')}{W('w.ogCuencas','Cuencas Neuquina, Cuyana, Golfo San Jorge y Noroeste','Neuquén, Cuyo, Golfo San Jorge and Northwest basins','span',' class="s"')}</button>
+<button type="button" data-set="min" aria-pressed="false">{I('ui201','span',' class="t"')}{W('w.minSub','Perforación diamantina y proyectos de litio','Diamond drilling and lithium projects','span',' class="s"')}</button>
+</div></div></section>
+
+<section class="sec" id="medimos"><div class="w">
+{W('w.hMed','Qué medimos','What we measure','h2',' class="h2"')}
+{W('w.hint','Toque un servicio para ver el detalle. Agregue los que necesite y cotícelos en un solo pedido.','Tap a service to see the details. Add the ones you need and get them quoted in a single request.','p',' class="hint"')}
+<div class="mag og">{''.join(OG)}</div>
+{PLTHOW}
+<div class="mag mi">{''.join(MI)}</div>
+</div></section>
+
+<section class="sec mi"><div class="w">
+{K('produccion.h_ej','h2',' class="h2"')}
+{K('produccion.t_ej','p',' class="lead sm"')}
+<div class="ilt"><div class="qs" id="qs" role="group" aria-label="Caudal"></div><div id="lays" role="img" aria-label="Distribución de la inyección por capa"></div></div>
+<div class="insu"><div>{K('mineria.h_ins','b')}{K('mineria.t_ins','p')}</div>
+<div class="row" data-svc="Barras para diamantina" style="border:0"><button class="ad" type="button" aria-pressed="false" aria-label="Agregar barras para diamantina al pedido">{PLUS}</button></div></div>
+</div></section>
+
+<section class="sec og"><div class="w">
+{I('ui319','h2',' class="h2"')}
+<div class="nums">
+<div><b data-n="pozos">117</b>{K('inicio.stat2')}</div>
+<div><b data-n="pads">31</b>{K('inicio.f1')}</div>
+<div><b data-n="yacimientos">7</b>{I('ui322')}</div>
+</div></div></section>
+
+<section class="sec" id="nosotros"><div class="w two">
+<div>{K('nosotros.titulo1','h2',' class="h2"')}{K('nosotros.texto1','p',' class="lead sm"')}</div>
+<div>{K('nosotros.subtitulo1','h3')}{K('nosotros.texto2','p')}<ul class="pts">{''.join(K(f"nosotros.punto{i}","li") for i in (1,2,3))}</ul>
+<h3>{K('inicio.h_por')}</h3><ul class="pts"><li><b>{K('inicio.por2t')}.</b> {K('inicio.por2d')}</li><li><b>{K('inicio.por4t')}.</b> {K('inicio.por4d')}</li></ul>
+<h3>{I('ui50')}</h3>{K('nosotros.texto3','p')}</div>
+</div></section>
+
+<section class="dark sec" id="contacto"><div class="w">
+{W('w.hCt','Hable con quien opera.','Talk to whoever runs the job.','h2',' class="h2"')}
+<div class="ct og">{W('w.cOg','Base Neuquén','Neuquén base','div',' class="k"')}<div class="n">Lautaro Juaneda</div><a href="mailto:lautaro@nortegeolog.com">lautaro@nortegeolog.com</a><a href="tel:+5491121662209">+54 9 11 2166-2209</a></div>
+<div class="ct mi">{W('w.cMin','Base Mendoza','Mendoza base','div',' class="k"')}<div class="n">Lucas Molina</div><a href="mailto:lucas.molina@nortegeolog.com">lucas.molina@nortegeolog.com</a><a href="tel:+5492616837381">+54 9 261 683-7381</a></div>
+</div></section>
+</main>
+<footer><div class="w">
+<nav class="fl" aria-label="Contacto y redes"><a href="mailto:info@nortegeolog.com" data-ct="mail">info@nortegeolog.com</a><a href="https://www.linkedin.com/company/nortegeolog" data-ct="linkedin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/nortegeolog/" data-ct="instagram" target="_blank" rel="noopener">Instagram</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSfPAPsbl0R8DUSbSixyL4jSybDURtO_lVMGLEicfAdAswkfVA/viewform" data-ct="escuchamos" target="_blank" rel="noopener">{I('ui91')}</a></nav>
+<div class="fl">{I('ui92')}<a href="http://qr.afip.gob.ar/?qr=rtEJd09W7rceUFa7V7hbRA,," target="_blank" rel="noopener">{I('ui93')}</a><a href="https://www.nortegeolog.com/interno" data-ct="interno" target="_blank" rel="noopener">{I('ui94')}</a></div>
+</div></footer>
+<div class="bb" id="bb"><button type="button" id="cot"><span id="bbn">1 servicio</span>{W('w.bar1','Cotizar','Get a quote')}</button></div>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dh">{K('cotizar.titulo1','h2',' id="dlgT"')}<button class="x" type="button" id="dx" aria-label="Cerrar">×</button></div>
+<div class="db" id="s1"><div id="indSel" hidden><span class="ind sel" id="indN"></span></div>
+<div class="chips" id="svcOpts"></div>
+<p class="to">{W('w.cotTo','Lo recibe','Goes to')}: <b id="toN"></b></p>
+<div class="f">
+<label class="wide"><span data-i="ui66">{I0['ui66']}</span><input id="pozo" autocomplete="off"></label>
+<label class="wide" id="insL" hidden>{K('cotizar.lab_ins')}<input id="ins"></label>
+<label><span data-i="ui67">{I0['ui67']}</span><input id="zona"></label>
+<label><span data-i="ui68">{I0['ui68']}</span><input id="prof" inputmode="numeric"></label>
+<label class="og">{K('cotizar.lab_id')}<input id="idc" inputmode="decimal"></label>
+<label>{K('cotizar.lab_temp')}<input id="temp" inputmode="numeric"></label>
+<label><span data-i="ui69">{I0['ui69']}</span><input id="fecha" type="date"></label>
+<label class="wide"><span data-i="ui70">{I0['ui70']}</span><textarea id="com" rows="3"></textarea></label>
+<label><span data-i="ui74">{I0['ui74']}</span><input id="nom" autocomplete="name"></label>
+<label><span data-i="ui75">{I0['ui75']}</span><input id="emp" autocomplete="organization"></label>
+<label><span data-i="ui316">{I0['ui316']}</span><input id="mail" type="email" autocomplete="email"></label>
+<label><span data-i="ui317">{I0['ui317']}</span><input id="tel" type="tel" autocomplete="tel"></label>
+</div>
+<div class="acts"><a id="wa" href="#" target="_blank" rel="noopener">{I('ui81')}</a><a id="send" href="#">{W('w.bMail','Enviar por correo','Send by email')}</a></div>
+{I('ui83','p',' class="to"')}
+</div></dialog>
+<script>{tracker}</script>
+<script>{lgy}</script>
+<script>{{const EN={json.dumps({'k':ENk,'ui':ENu},ensure_ascii=False)};const P_ILT={json.dumps(P_ILT)};
+{JS}}}</script>
+</body>
+</html>'''
+open('/home/claude/nueva/index.html','w').write(page)
+json.dump(NEW,open('/home/claude/nueva/nuevas_claves.json','w'),ensure_ascii=False,indent=0)
+print(len(page),'claves nuevas',len(NEW))
