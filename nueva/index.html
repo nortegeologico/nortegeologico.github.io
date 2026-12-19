@@ -26,14 +26,14 @@ a{color:var(--act)}button{font:inherit;color:inherit}
 <style>
 .hd{position:sticky;top:0;z-index:20;background:#F5F7F9F2;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
 .hd .w{display:flex;align-items:center;gap:20px;height:64px}
-.hd img{height:42px;width:auto;display:block}
+.hd img{height:42px;width:auto;display:block}.brand{position:relative;display:block;flex:none}.brand canvas.lgy{position:absolute;left:47.778%;top:2.752%;width:48.889%;height:auto;aspect-ratio:1/1;pointer-events:none}
 .nav{display:none;gap:28px;margin-left:auto;font-weight:600;font-size:15px}
 .nav a{color:var(--ink);text-decoration:none;padding:12px 0}
 .lang{margin-left:auto;min-width:44px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;font:500 13px var(--mono);cursor:pointer}
 @media (min-width:760px){.w{padding:0 40px}.nav{display:flex}.lang{margin-left:0}}
 </style>
 <header class="hd"><div class="w">
-<img src="logo.webp" alt="Norte Geolog" width="120" height="42">
+<a class="brand" href="#" aria-label="Inicio"><img src="logo-base.webp" alt="Norte Geolog" width="69" height="42"><canvas class="lgy" aria-hidden="true"></canvas></a>
 <nav class="nav" aria-label="Principal"><a href="#medimos" data-k="w.navS">Servicios</a><a href="#contacto" data-k="w.navC">Contacto</a></nav>
 <button class="lang" id="lang" type="button" aria-label="English">EN</button>
 </div></header>
@@ -108,15 +108,14 @@ h1{margin:20px 0 0;font-weight:700;font-size:clamp(52px,11vw,120px);line-height:
 .chart.go .bar{animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .how{margin:40px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:17px;color:var(--ink2);max-width:860px}
-@media (min-width:760px){.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:760px){.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <section class="sec og" style="padding-top:16px"><div class="w">
-<h2 class="h2" data-k="w.h12">Últimos 12 meses</h2>
+<h2 class="h2" data-k="w.h12">Nuestro último año en números</h2>
 <div class="nums">
-<div><b data-n="pozos">117</b><span data-k="w.nPoz">pozos medidos</span></div>
+<div><b data-n="pozos">117</b><span data-k="w.nPoz">pozos medidos en el último año</span></div>
 <div><b data-n="pads">31</b><span data-k="w.nPad">PADs en Vaca Muerta</span></div>
 <div><b data-n="yacimientos">7</b><span data-k="w.nYac">yacimientos</span></div>
-<div><b>&lt;4 h</b><span data-k="w.nResp">respuesta en Neuquén</span></div>
 </div>
 <figure class="chart" id="chart"><figcaption data-k="w.chart">Servicios gyro por mes</figcaption>
 <svg id="bars" viewBox="0 0 600 180" role="img" aria-label="Servicios gyro por mes"></svg></figure>
@@ -162,7 +161,7 @@ h1{margin:20px 0 0;font-weight:700;font-size:clamp(52px,11vw,120px);line-height:
 
 <style>
 footer{padding:28px 0 calc(110px + env(safe-area-inset-bottom));font-size:14px;color:var(--mut)}
-footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer .w{display:grid;gap:14px}.fl{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}.fl a{padding:10px 0;color:var(--ink2)}
 .bb{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .bb.on{transform:none}.bb:not(.on){visibility:hidden}
 .bb button{width:100%;max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 20px;border:0;border-radius:14px;background:var(--act);color:#fff;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 10px 30px -10px #0B162099}
@@ -183,7 +182,10 @@ dialog::backdrop{background:#0B162099}
 .acts a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;font-weight:700;text-decoration:none}
 #wa{background:var(--act);color:#fff}#send{background:var(--card);border:1px solid var(--ink);color:var(--ink)}
 </style>
-<footer><div class="w"><span>© Norte Geolog · Argentina</span><a href="mailto:info@nortegeolog.com" data-ct="mail">info@nortegeolog.com</a></div></footer>
+<footer><div class="w">
+<nav class="fl" aria-label="Contacto y redes"><a href="mailto:info@nortegeolog.com" data-ct="mail">info@nortegeolog.com</a><a href="https://www.linkedin.com/company/nortegeolog" data-ct="linkedin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/nortegeolog/" data-ct="instagram" target="_blank" rel="noopener">Instagram</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSfPAPsbl0R8DUSbSixyL4jSybDURtO_lVMGLEicfAdAswkfVA/viewform" data-ct="escuchamos" data-k="w.fSug" target="_blank" rel="noopener">Sugerencias</a></nav>
+<div class="fl"><span>© Norte Geolog · Argentina</span><a href="http://qr.afip.gob.ar/?qr=rtEJd09W7rceUFa7V7hbRA,," target="_blank" rel="noopener">Data Fiscal</a><a href="https://www.nortegeolog.com/interno" data-ct="interno" data-k="w.fInt" target="_blank" rel="noopener">Acceso personal</a></div>
+</div></footer>
 
 <div class="bb" id="bb"><button type="button" id="cot"><span id="bbn">1 servicio</span><span data-k="w.bar1">Cotizar</span></button></div>
 
@@ -271,7 +273,7 @@ window.NG_VIS=u=>{u=String(u||'').trim();if(!/^https:\/\/script\.google(usercont
 {
 document.documentElement.classList.add('js');
 const $=i=>document.getElementById(i),B=document.body;
-const EN={"w.kicker": "Well services · since 2016", "w.lead": "We measure what happens in the well, from our bases in Neuquén and Mendoza.", "w.baseNq": "Neuquén base", "w.og": "Oil & Gas", "w.ogCuencas": "Neuquén, Cuyo, Golfo San Jorge and Northwest basins", "w.baseMz": "Mendoza base", "w.min": "Mining", "w.minSub": "Diamond drilling and lithium projects", "w.hMed": "What we measure", "w.mTray": "Well trajectory", "w.mOri": "Tool orientation", "w.mTor": "Tortuosity", "w.mApo": "Inflow from each zone", "w.mAdm": "Intake into each zone", "w.mRig": "Rig azimuth and inclination", "w.mGam": "Natural radiation", "w.mSal": "Inflow and intake in brine", "w.eAll": "Drilling · Completion · Production", "w.eDT": "Drilling · Completion", "w.eP": "Production", "w.ePr": "Producing wells", "w.eIn": "Injection wells", "w.eEx": "Exploration", "w.eAp": "Before drilling", "w.eLi": "Lithium projects", "w.dTray": "True north in under 1 minute, with no magnetic interference. Continuous: one data point every 0.2 m. Multishot: one station every 30 m.", "w.dOri": "With gyroscopic reference. Report with offset, start and end points, toolface polar diagram and a record of every verification station.", "w.dTor": "Micro-doglegs that a conventional survey does not record, to place rods, centralizers and pump and reduce friction and wear failures.", "w.dPlt": "Pressure, temperature, natural gamma, CCL and spinner flow along the well, to know which zones produce and how much.", "w.dIlt": "At what depths and in what proportion the injected fluid enters.", "w.dGd": "North-seeking gyroscopic survey in diamond drilling.", "w.dRig": "Rig check before starting the hole.", "w.dGam": "Alone or combined with the gyro.", "w.dSal": "Inflow from each zone in producers and intake in reinjection wells.", "w.ins": "Supplies", "w.barras": "Diamond drilling rods", "w.h12": "Last 12 months", "w.nPoz": "wells surveyed", "w.nPad": "Vaca Muerta PADs", "w.nYac": "fields", "w.nResp": "response time in Neuquén", "w.chart": "Gyro jobs per month", "w.hHow": "How we work", "w.h1t": "Job-specific procedure and JSA", "w.h1d": "Each job is planned for the well before mobilizing.", "w.h2t": "Our own adapters", "w.h2d": "We work with the main wireline companies and drilling rigs.", "w.h3t": "Manufacturer support", "w.h3d": "Direct work with the tool manufacturer and access to its technical support.", "w.h4t": "LAS delivery plus report", "w.h4d": "Data ready for your software and a report for your team.", "w.kSim": "Mature fields", "w.hSim": "See the gyro intervention before planning it.", "w.bSim": "Open the simulator ↗", "w.cOg": "Oil & Gas · Neuquén base", "w.cMin": "Mining · Mendoza base", "w.cGen": "General", "w.mTray2": "Well trajectory", "w.sTray": "Gyro survey · drilling, completion and production", "w.sOri": "Whipstock, perforating guns, UBHO / mule shoe, cores", "w.sTor": "Continuous gyro · rod pumping", "w.sPlt": "PLT · producing wells", "w.sIlt": "ILT · injection wells", "w.sGd": "Gyro · diamond drilling", "w.sRig": "Before drilling, with the same gyro", "w.sGam": "Natural gamma · lithological correlation", "w.sSal": "PLT · ILT · lithium projects", "w.how": "Job-specific procedure and JSA · our own adapters for any wireline company or rig · direct manufacturer support · LAS delivery plus report.", "w.hIlt": "How much each zone takes", "w.tIlt": "ILT logged in a brine injection well at five rates. Choose a rate to see how injection is distributed across the 13 screened zones.", "w.kIlt": "Lithium projects · case", "w.insT": "Diamond drilling rods", "w.insD": "Supply of rods and accessories. Add them to your request with the size, quantity and meters you need.", "w.hCot": "Your request", "w.fPozo": "Well, pad or project", "w.fZona": "Field / province", "w.fFecha": "Estimated date", "w.fCom": "Comments", "w.fNom": "Name", "w.fEmp": "Company", "w.fMail": "Email", "w.fTel": "Phone (optional)", "w.bWa": "Send via WhatsApp", "w.bMail": "Send by email", "w.cotTo": "Goes to", "w.add": "Add", "w.added": "Added", "w.bar1": "Quote", "w.svc": "service", "w.svcs": "services", "w.hCt": "Talk to whoever runs the job.", "w.close": "Close"};
+const EN={"w.kicker": "Well services · since 2016", "w.lead": "We measure what happens in the well, from our bases in Neuquén and Mendoza.", "w.baseNq": "Neuquén base", "w.og": "Oil & Gas", "w.ogCuencas": "Neuquén, Cuyo, Golfo San Jorge and Northwest basins", "w.baseMz": "Mendoza base", "w.min": "Mining", "w.minSub": "Diamond drilling and lithium projects", "w.hMed": "What we measure", "w.mTray": "Well trajectory", "w.mOri": "Tool orientation", "w.mTor": "Tortuosity", "w.mApo": "Inflow from each zone", "w.mAdm": "Intake into each zone", "w.mRig": "Rig azimuth and inclination", "w.mGam": "Natural radiation", "w.mSal": "Inflow and intake in brine", "w.eAll": "Drilling · Completion · Production", "w.eDT": "Drilling · Completion", "w.eP": "Production", "w.ePr": "Producing wells", "w.eIn": "Injection wells", "w.eEx": "Exploration", "w.eAp": "Before drilling", "w.eLi": "Lithium projects", "w.dTray": "True north in under 1 minute, with no magnetic interference. Continuous: one data point every 0.2 m. Multishot: one station every 30 m.", "w.dOri": "With gyroscopic reference. Report with offset, start and end points, toolface polar diagram and a record of every verification station.", "w.dTor": "Micro-doglegs that a conventional survey does not record, to place rods, centralizers and pump and reduce friction and wear failures.", "w.dPlt": "Pressure, temperature, natural gamma, CCL and spinner flow along the well, to know which zones produce and how much.", "w.dIlt": "At what depths and in what proportion the injected fluid enters.", "w.dGd": "North-seeking gyroscopic survey in diamond drilling.", "w.dRig": "Rig check before starting the hole.", "w.dGam": "Alone or combined with the gyro.", "w.dSal": "Inflow from each zone in producers and intake in reinjection wells.", "w.ins": "Supplies", "w.barras": "Diamond drilling rods", "w.h12": "Our last year in numbers", "w.nPoz": "wells surveyed in the last year", "w.nPad": "Vaca Muerta PADs", "w.nYac": "fields", "w.chart": "Gyro jobs per month", "w.hHow": "How we work", "w.h1t": "Job-specific procedure and JSA", "w.h1d": "Each job is planned for the well before mobilizing.", "w.h2t": "Our own adapters", "w.h2d": "We work with the main wireline companies and drilling rigs.", "w.h3t": "Manufacturer support", "w.h3d": "Direct work with the tool manufacturer and access to its technical support.", "w.h4t": "LAS delivery plus report", "w.h4d": "Data ready for your software and a report for your team.", "w.kSim": "Mature fields", "w.hSim": "See the gyro intervention before planning it.", "w.bSim": "Open the simulator ↗", "w.cOg": "Oil & Gas · Neuquén base", "w.cMin": "Mining · Mendoza base", "w.cGen": "General", "w.mTray2": "Well trajectory", "w.sTray": "Gyro survey · drilling, completion and production", "w.sOri": "Whipstock, perforating guns, UBHO / mule shoe, cores", "w.sTor": "Continuous gyro · rod pumping", "w.sPlt": "PLT · producing wells", "w.sIlt": "ILT · injection wells", "w.sGd": "Gyro · diamond drilling", "w.sRig": "Before drilling, with the same gyro", "w.sGam": "Natural gamma · lithological correlation", "w.sSal": "PLT · ILT · lithium projects", "w.how": "Job-specific procedure and JSA · our own adapters for any wireline company or rig · direct manufacturer support · LAS delivery plus report.", "w.hIlt": "How much each zone takes", "w.tIlt": "ILT logged in a brine injection well at five rates. Choose a rate to see how injection is distributed across the 13 screened zones.", "w.kIlt": "Lithium projects · case", "w.insT": "Diamond drilling rods", "w.insD": "Supply of rods and accessories. Add them to your request with the size, quantity and meters you need.", "w.hCot": "Your request", "w.fPozo": "Well, pad or project", "w.fZona": "Field / province", "w.fFecha": "Estimated date", "w.fCom": "Comments", "w.fNom": "Name", "w.fEmp": "Company", "w.fMail": "Email", "w.fTel": "Phone (optional)", "w.bWa": "Send via WhatsApp", "w.bMail": "Send by email", "w.cotTo": "Goes to", "w.add": "Add", "w.added": "Added", "w.bar1": "Quote", "w.svc": "service", "w.svcs": "services", "w.hCt": "Talk to whoever runs the job.", "w.close": "Close", "w.fSug": "Suggestions", "w.fInt": "Staff access"};
 let LANG='es';try{if(localStorage.getItem('ng-lang')==='en')LANG='en'}catch(e){}
 const ES=new Map();document.querySelectorAll('[data-k]').forEach(e=>ES.set(e,e.textContent));
 const tr=k=>LANG==='en'&&EN[k]?EN[k]:null;
@@ -323,7 +325,7 @@ $('qs').onclick=e=>{const b=e.target.closest('button');if(b)ilt(b.dataset.q)};il
   document.querySelectorAll('[data-n]').forEach(e=>{const v=n[e.dataset.n];if(v&&!isNaN(+v))e.textContent=v});
   const g=[...Array(12)].map((_,i)=>+n['g'+String(i+1).padStart(2,'0')]);if(g.every(x=>!isNaN(x))){V=g;if(+n.g_mes)GM=+n.g_mes-1;chart()}
   (d.co||[]).forEach(r=>{const c=(r[2]||'').trim(),v=(r[1]||'').trim();if(c==='visitas_url'&&v&&window.NG_VIS)NG_VIS(v);
-   if(c==='mail'&&v)document.querySelectorAll('[data-ct="mail"]').forEach(a=>{a.href='mailto:'+v;a.textContent=v})});
+   if(!v)return;document.querySelectorAll('[data-ct="'+c+'"]').forEach(a=>{if(c==='mail'){a.href='mailto:'+v;a.textContent=v}else a.href=v})});
   if(LANG==='en')setLang('en')}
  try{use(JSON.parse(localStorage.getItem('ng-sheet2')||'null'))}catch(e){}
  Promise.all(['Textos','Números','Contacto'].map(get)).then(([tx,nu,co])=>{if(!tx)return;const d={tx,nu,co};use(d);try{localStorage.setItem('ng-sheet2',JSON.stringify(d))}catch(e){}});
@@ -331,5 +333,73 @@ $('qs').onclick=e=>{const b=e.target.closest('button');if(b)ilt(b.dataset.q)};il
 if(LANG==='en')setLang('en');
 }
 </script>
+<script>(()=>{const GP=(()=>{const nz=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)};
+const dirW=(t,dx,dy)=>{const x=-Math.sin(t),y=Math.cos(t);return x*dx+y*dy};
+const d1=nz([0.6,-0.8]);
+return {Ro:36.5,Ri:29,pin:1.8,backA:.9,
+ aA:[27,-70],nM:[0.878,0.307,0.36],nE:[0.245,-0.921,0.3],nD:[0,-0.963,0.27],dO:[9,1,0],dR:13,off:{},
+ wOut:(s)=>0.35+0.95*Math.max(0,dirW(s.t,d1[0],d1[1])),
+ wIn:(s)=>3.6-3*Math.pow(Math.max(0,dirW(s.t,1,0.1)),2.2),
+ wGC:(s,f)=>f?0.8+3.4*Math.pow(Math.max(0,s.z)/29,0.45):(s.z<-9?0.7:0)}})();
+
+const Gyro=function(cv,opt){
+ const C={x:44,y:45};let col=opt.color;
+ const nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const rot=(v,k,t)=>{k=nrm(k);const c=Math.cos(t),s=Math.sin(t),kv=cr(k,v),d=dot(k,v);return [0,1,2].map(i=>v[i]*c+kv[i]*s+k[i]*d*(1-c))};
+ const basis=n=>{n=nrm(n);let t=Math.abs(n[2])<.9?[0,0,1]:[1,0,0];const u=nrm(cr(n,t)),v=cr(n,u);return [u,v]};
+ const P=opt.P;
+ const nM=nrm(P.nM),nE=nrm(P.nE),nD=nrm(P.nD);
+ const aA=nrm([P.aA[0],P.aA[1],0]),aB=nrm([-aA[1],aA[0],0]);
+ const ctx=cv.getContext('2d');
+ function draw(st){col=opt.color;
+  const dpr=cv.width/88;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,88,88);ctx.lineCap='round';ctx.strokeStyle=col;ctx.fillStyle=col;
+  const T=v=>{let w=v;w=rot(w,nE,0);return w};
+  const inner=v=>rot(rot(rot(v,aB,st.be),aA,st.al),[0,0,1],st.H);
+  const outer=v=>rot(rot(v,aA,st.al),[0,0,1],st.H);
+  const frm=v=>inner(rot(v,aA,st.de||0));
+  const segs=[];
+  function ring(n,r,xf,wf,kind){const [u,v]=basis(n);const N=140;let prev=null;for(let i=0;i<=N;i++){const t=i/N*2*Math.PI+(P.off[kind]||0);const p3=[0,1,2].map(j=>r*(u[j]*Math.cos(t)+v[j]*Math.sin(t)));const q=xf(p3);if(prev)segs.push({a:prev.q,b:q,t:(prev.t+t)/2,kind,wf});prev={q,t}}}
+  // outer thin ring (face-on), inner outline (face-on), meridian, equator
+  ring([0,0,1],P.Ro,outer,P.wOut,'out');
+  ring([0,0,1],P.Ri,inner,P.wIn,'in');
+  ring(nM,P.Ri,frm,P.wGC,'mer');
+  ring(nE,P.Ri,frm,P.wGC,'eq');
+  const back=[],front=[];for(const s of segs){const z=(s.a[2]+s.b[2])/2;(z<-0.3?back:front).push(Object.assign(s,{z}))}
+  const line=(s,w,al)=>{ctx.globalAlpha=al;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(C.x+s.a[0],C.y+s.a[1]);ctx.lineTo(C.x+s.b[0],C.y+s.b[1]);ctx.stroke()};
+  for(const s of back){const w=s.wf(s,false);if(w>0)line(s,w,P.backA)}
+  // rotor disk
+  {const [u,v]=basis(nD);ctx.globalAlpha=1;ctx.beginPath();for(let i=0;i<=60;i++){const t=i/60*2*Math.PI;const p0=[0,1,2].map(j=>P.dR*(u[j]*Math.cos(t)+v[j]*Math.sin(t)));const pr=st.rm=='wob'?rot(p0,rot([1,0,0],nD,st.ga*0.5),0.13):p0;const p=[0,1,2].map(j=>P.dO[j]+pr[j]);const q=frm(p);i?ctx.lineTo(C.x+q[0],C.y+q[1]):ctx.moveTo(C.x+q[0],C.y+q[1])}ctx.fill();
+  if(st.rm=='spoke'||st.rm=='shine'){ctx.save();ctx.clip();const DP=a=>{const p=[0,1,2].map(j=>P.dO[j]+P.dR*(u[j]*Math.cos(a)+v[j]*Math.sin(a)));const q=frm(p);return [C.x+q[0],C.y+q[1]]};
+   const cq=frm(P.dO);const cx=C.x+cq[0],cy=C.y+cq[1];ctx.strokeStyle=opt.hi;ctx.fillStyle=opt.hi;
+   if(st.rm=='spoke'){ctx.globalAlpha=.85;ctx.lineWidth=.9;for(const o of [0,Math.PI]){const a=DP(st.ga+o);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(a[0],a[1]);ctx.stroke()}}
+   else{for(let k=0;k<3;k++){const a0=st.ga+k*2.094;ctx.globalAlpha=.55;ctx.beginPath();ctx.moveTo(cx,cy);for(let i=0;i<=8;i++){const a=DP(a0+i*0.06);ctx.lineTo(a[0],a[1])}ctx.closePath();ctx.fill()}}
+   ctx.restore();ctx.fillStyle=col;ctx.strokeStyle=col}}
+  for(const s of front)line(s,s.wf(s,true),1);
+  // pins
+  ctx.globalAlpha=1;for(const [ax,xf] of [[aA,v=>rot(v,[0,0,1],st.H)],[aB,outer]])for(const sg of [1,-1]){const p=xf(ax.map(x=>x*P.Ro*sg));ctx.beginPath();ctx.arc(C.x+p[0],C.y+p[1],P.pin,0,7);ctx.fill()}
+ }
+ return {draw};
+};
+
+
+const a=document.querySelector('header a.brand'),cv=a&&a.querySelector('canvas.lgy');if(!cv)return;
+const opt={color:'#353335',hi:'#F4F7FA',P:GP},G=Gyro(cv,opt),D=Math.PI/180,RM=matchMedia('(prefers-reduced-motion: reduce)');
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.max(2,devicePixelRatio||1),n=Math.round(r.width*d);if(n&&cv.width!==n){cv.width=cv.height=n}};
+const theme=()=>{const dk=document.documentElement.getAttribute('data-theme')==='dark';opt.color=dk?'#ffffff':'#353335';opt.hi=dk?'#0B1620':'#F4F7FA'};
+const S={ga:0,vs:0,al:0,va:0,be:0,vb:0,de:0,vd:0,H:0,vh:0};let last=scrollY,t0=performance.now();
+const draw=()=>G.draw({ga:S.ga,al:S.al,be:S.be,de:S.de,H:S.H,rm:'shine'});
+const cl=(x,m)=>Math.max(-m,Math.min(m,x));
+const spr=(x,v,T,w,dt)=>{const ac=w*w*(T-x)-2*w*v;v+=ac*dt;return [x+v*dt,v]};
+function frame(now){const y=scrollY,dy=y-last;last=y;const dt=Math.min(.05,Math.max(.001,(now-t0)/1000));t0=now;
+ S.vs+=(dy/dt-S.vs)*Math.min(1,dt*5);
+ S.ga+=dt*1000*D*(1+Math.min(1,Math.abs(S.vs)/1500));
+ const f=cl(S.vs/1400,1),M=3;
+ [S.al,S.va]=spr(S.al,S.va,f*M*D,6,dt);[S.H,S.vh]=spr(S.H,S.vh,f*M*0.6*D,5,dt);
+ [S.be,S.vb]=spr(S.be,S.vb,f*M*3*D,5,dt);[S.de,S.vd]=spr(S.de,S.vd,f*M*6*D,3.6,dt);
+ theme();draw();requestAnimationFrame(frame)}
+size();theme();
+const rs=()=>{size();if(RM.matches)draw()};addEventListener('resize',rs);a.querySelectorAll('img').forEach(i=>i.addEventListener('load',rs));if('ResizeObserver' in window)new ResizeObserver(rs).observe(a);
+if(RM.matches){draw();new MutationObserver(()=>{theme();draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}else requestAnimationFrame(frame);
+})()</script>
 </body>
 </html>
