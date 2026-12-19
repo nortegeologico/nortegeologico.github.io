@@ -19,19 +19,19 @@ def row(svc,mk,mes,men,unit,sk,ses,sen,detail):
     return (f'<div class="row" data-svc="{svc}"><div class="rh"><button class="rt" type="button" aria-expanded="false">'
             f'<span class="m">{W(mk,mes,men)}<span class="u">{unit}</span></span>{W(sk,ses,sen,"span",chr(32)+"class=\"meta\"")}</button>'
             f'<button class="ad" type="button" aria-pressed="false" aria-label="Agregar {svc} al pedido">{PLUS}</button></div>'
-            f'<div class="rd">{detail}</div></div>')
+            f'<div class="rd"><div class="rdi">{detail}</div></div></div>')
 def dl(pairs,note):
     return '<dl class="spec">'+''.join(f'<div>{I(a,"dt")}{I(b,"dd")}</div>' for a,b in pairs)+'</dl>'+I(note,'p',' class="note"')
 GY=[('ui260','ui261'),('ui22','ui230'),('ui24','ui232'),('ui25','ui26'),('ui262','ui263'),('ui264','ui265'),('ui27','ui28'),('ui29','ui266'),('ui298','ui299'),('ui267','ui268')]
 GM=[('ui273','ui274'),('ui275','ui276'),('ui277','ui278'),('ui279','ui280'),('ui281','ui282'),('ui283','ui284'),('ui285','ui286'),('ui287','ui288'),('ui289','ui290'),('ui291','ui292'),('ui293','ui294'),('ui295','ui296')]
 def mod(m,t,d):
     return f'<div class="mc"><b>{K(t)}</b><span>{K(d)}</span><em data-m="{m}"><i class="mn">0</i> {W("w.srv","servicios realizados","jobs performed")}</em><em class="dsp" data-md="{m}">{W("w.disp","Disponible · consultar","Available · ask us")}</em></div>'
-tray=('<div class="g">'+K('direccional.texto2','p')+'</div>'+
+tray=('<div class="c2"><div><div class="g">'+K('direccional.texto2','p')+'</div>'+
  '<div class="g"><h4>'+W('w.hMod','Modalidades','Run modes')+'</h4><div class="mods">'+mod('wireline','direccional.modo1','direccional.span1')+mod('drop','direccional.modo3','direccional.span3')+mod('alambre','direccional.modo4','direccional.span4')+'</div></div>'+
- '<div class="g"><h4>'+K('direccional.k_cuando')+'</h4><div class="mods">'+''.join(f'<div class="mc"><b>{K(f"direccional.w{i}t")}</b><span>{K(f"direccional.w{i}d")}</span></div>' for i in (1,2,3))+'</div>'+K('direccional.w_n','p',' class="note"')+'</div>'+
+ '<div class="g"><h4>'+K('direccional.k_cuando')+'</h4><div class="mods">'+''.join(f'<div class="mc"><b>{K(f"direccional.w{i}t")}</b><span>{K(f"direccional.w{i}d")}</span></div>' for i in (1,2,3))+'</div>'+K('direccional.w_n','p',' class="note"')+'</div></div><div>'+
  '<div class="g"><h4>'+I('ui35')+'</h4><ul class="pts">'+''.join(K(f'direccional.punto{i}','li') for i in (1,2,3,4))+'</ul></div>'+
  '<div class="g"><h4>'+K('direccional.h_spec')+'</h4>'+K('direccional.m1','p')+K('direccional.m2','p')+'</div>'+
- '<div class="g"><h4>'+I('ui21')+'</h4>'+dl(GY,'ui271')+'</div>')
+ '<div class="g"><h4>'+I('ui21')+'</h4>'+dl(GY,'ui271')+'</div></div></div>')
 ori=(K('direccional.texto3','p')+'<div class="chips">'+''.join(K(f'direccional.chip{i}') for i in range(1,6))+'</div><h4>'+I('ui36')+'</h4>'+K('direccional.texto4','p'))
 tor=(K('direccional.texto5','p')+'<h4>'+I('ui37')+'</h4><ul class="pts">'+''.join(K(f'direccional.punto{i}','li') for i in (5,6,7))+'</ul>'+
  '<div class="simb"><div>'+K('direccional.h_sim','b')+K('direccional.t_sim','p')+'</div><a class="btn2" href="https://apps.nortegeolog.com/simulmd" target="_blank" rel="noopener">'+K('direccional.b_sim')+' ↗</a></div>')
@@ -93,7 +93,7 @@ page=f'''<!doctype html>
 <div class="row" data-svc="Barras para diamantina" style="border:0"><button class="ad" type="button" aria-pressed="false" aria-label="Agregar barras para diamantina al pedido">{PLUS}</button></div></div>
 </div></section>
 
-<section class="sec og"><div class="w">
+<section class="sec og band"><div class="w">
 {I('ui319','h2',' class="h2"')}
 <div class="nums">
 <div><b data-n="pozos">117</b>{K('inicio.stat2')}</div>
