@@ -21,10 +21,10 @@ h3{margin:28px 0 8px;font-size:21px;line-height:1.2}
 [data-ind="min"] .og,[data-ind="og"] .mi{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* cabecera */
-.hd{position:sticky;top:0;z-index:20;background:#F5F7F9F2;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.hd .w{display:flex;align-items:center;gap:20px;height:64px}
-.brand{position:relative;display:block;flex:none}.brand img{height:42px;width:auto;display:block}
-.brand canvas.lgy{position:absolute;left:47.778%;top:2.752%;width:48.889%;height:auto;aspect-ratio:1/1;pointer-events:none}
+.hd{position:sticky;top:0;z-index:20;background:#FFFFFFF5;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.hd .w{display:flex;align-items:center;gap:20px;height:100px}
+.brand{position:relative;display:block;flex:none}.brand img{height:76px;width:auto;display:block}
+.brand canvas.lgy{position:absolute;left:47.5%;top:-7.7%;width:57.7%;height:auto;aspect-ratio:1/1;pointer-events:none}
 .nav{display:none;gap:28px;margin-left:auto;font-weight:600;font-size:15px}.nav a{color:var(--ink);text-decoration:none;padding:12px 0}
 .lang{margin-left:auto;min-width:44px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;font:500 13px var(--mono);cursor:pointer}
 /* portada */
@@ -133,13 +133,13 @@ dialog::backdrop{background:#0B162099}
 @media (max-width:380px){.sw .t{font-size:21px}.rt .m{font-size:19px}.ad{padding:0 10px}}
 
 .req>span::after{content:' *'}
-@media (max-width:759px){.brand img{height:48px}}
+html{scroll-padding-top:112px}@media (max-width:759px){html{scroll-padding-top:90px}.brand img{height:62px}.hd .w{height:78px}}
 .f label[hidden]{display:none}
 </style>
 </head>
 <body data-ind="og">
 <header class="hd"><div class="w">
-<a class="brand" href="#" aria-label="Inicio"><img src="media/logo-base.webp" alt="Norte Geolog" width="69" height="42"><canvas class="lgy" aria-hidden="true"></canvas></a>
+<a class="brand" href="#" aria-label="Inicio"><img src="media/logo-hd-base.webp" alt="Norte Geolog" width="101" height="60"><canvas class="lgy" aria-hidden="true"></canvas></a>
 <nav class="nav" aria-label="Principal"><a href="#medimos"><span data-k="w.navS">Servicios</span></a><a href="#nosotros"><span data-i="ui3">Nosotros</span></a><a href="#contacto"><span data-i="ui90">Contacto</span></a></nav>
 <button class="lang" id="lang" type="button" aria-label="English">EN</button>
 </div></header>
