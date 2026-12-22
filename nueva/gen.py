@@ -66,7 +66,7 @@ page=f'''<!doctype html>
 </head>
 <body data-ind="og">
 <header class="hd"><div class="w">
-<a class="brand" href="#" aria-label="Inicio"><img src="media/logo-hd-base.webp" alt="Norte Geolog" width="101" height="60"><canvas class="lgy" aria-hidden="true"></canvas></a>
+<a class="brand" href="#" aria-label="Inicio"><img src="media/logo-hd-base.webp" alt="Norte Geolog" width="101" height="60"><canvas class="lgy" width="160" height="160" aria-hidden="true"></canvas></a>
 <nav class="nav" aria-label="Principal"><a href="#medimos">{W('w.navS','Servicios','Services')}</a><a href="#nosotros">{I('ui3')}</a><a href="#contacto">{I('ui90')}</a></nav>
 <button class="lang" id="lang" type="button" aria-label="English">EN</button>
 </div></header>
